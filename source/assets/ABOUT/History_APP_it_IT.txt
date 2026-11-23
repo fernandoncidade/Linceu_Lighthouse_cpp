@@ -1,0 +1,47 @@
+Storia e Giustificazione del Nome: Linceu Lighthouse
+
+1. La Fusione Mitologica e Concettuale: Visione e Orientamento
+
+Il nome Linceu Lighthouse (Faro di Lynceus) non è stato scelto a caso. Sintetizza l'unione di due pilastri fondamentali della sorveglianza e della navigabilità digitale: la percezione dell'impercettibile e la chiarezza dell'orientamento strategico.
+
+La Visione di Lynceus: Vedere l'Occulto e l'Impercettibile
+Nella mitologia greca, Lynceus era la leggendaria vedetta della nave degli Argonauti, dotato di un'acutezza visiva sovrumana. La sua vista non si limitava a scorgere distanze infinite: possedeva il dono singolare di penetrare attraverso ostacoli solidi, mura, fitti boschi e persino nel profondo della terra. Nulla sfuggiva al suo sguardo attento; era la sentinella pionieristica che identificava movimenti occulti e pericoli imminenti prima che qualsiasi altro membro dell'equipaggio potesse notarli.
+
+Linceu Lighthouse riproduce questa acutezza nel file system del computer. Agendo direttamente nel cuore del sistema operativo (Windows), monitora directory, sottocartelle e unità con precisione microscopica. Eventi che sarebbero effimeri, impercettibili o silenziosi — rapide modifiche di processi in background, ridenominazioni a cascata, spostamenti tra cartelle, cancellazioni involontarie o creazioni di file temporanei — vengono catturati istantaneamente. Il nostro motore è il Lynceus del vostro disco: vede ciò che è nascosto e garantisce che nessuna alterazione passi inosservata.
+
+La Luce del Faro (Lighthouse): Illuminare il Caos in Intelligenza Azionabile
+Tuttavia, limitarsi a vedere l'evento non basta; è imperativo comprendere la rotta e agire in sicurezza. È da questa necessità che nasce il concetto del "Faro" (Lighthouse). Nel buio della tempesta e nell'incertezza dei mari, il faro proietta un fascio di luce potente e inconfondibile, dissipando la nebbia e fungendo da bussola incrollabile per chi naviga.
+
+Linceu Lighthouse svolge esattamente questo ruolo davanti al turbine di dati del file system:
+* Segnalazione Visiva e Semantica: Ogni operazione riceve un'immediata distinzione cromatica e una categorizzazione precisa, agendo come la firma luminosa di un faro nautico.
+* Messa a Fuoco e Filtraggio Mirato: Strumenti avanzati di filtraggio consentono di dirigere il fascio di luce esattamente sull'intervallo di date, l'estensione, il processo o la cartella desiderata, eliminando il rumore operativo.
+* Intelligenza Visiva e Statistica: Con 17 tipi di visualizzazioni grafiche e un'analisi approfondita di oltre 30 categorie di metadati, l'applicazione trasforma i log grezzi in intelligenza visiva e deterministica.
+* Universalità e Accessibilità: Proprio come la luce di un faro guida qualsiasi marinaio, il supporto nativo in 6 lingue garantisce un'accessibilità globale immediata.
+
+
+2. L'Origine e la Motivazione del Progetto
+
+Linceu Lighthouse è nato dall'individuazione di una lacuna critica nell'ecosistema del software desktop. Storicamente, utenti e professionisti si sono trovati di fronte a due estremi insoddisfacenti:
+
+Da un lato, utility gratuite semplicistiche ed effimere che mostrano cambiamenti passeggeri senza persistenza storica, senza contesto di metadati, senza correlazione di ridenominazioni/spostamenti e con interfacce datate.
+Dall'altro lato, giganteschi software aziendali (FIM/SIEM per server) e strumenti di diagnostica a basso livello (come Process Monitor), eccessivamente complessi, costosi (licenze da centinaia di dollari) o che impongono l'invio di dati a server cloud.
+
+Mancava una piattaforma desktop locale, moderna, visiva e accessibile, dedicata a rispondere alla domanda più elementare e frequente di chiunque si trovi davanti a un computer:
+"Cosa è successo ai miei file?"
+
+
+3. L'Evoluzione Tecnologica: Dall'Idea al Motore Nativo C++23/Qt 6.11.1
+
+Il progetto ha iniziato il suo percorso concettuale come prototipo incentrato sull'audit dell'integrità. Tuttavia, la necessità di elaborare centinaia di migliaia di eventi in tempo reale, senza congelare l'interfaccia grafica e garantendo una registrazione istantanea e affidabile, ha richiesto un'evoluzione radicale nell'ingegneria del software.
+
+Linceu Lighthouse è stato interamente riscritto come applicazione desktop nativa in C++23 con Qt 6.11.1, integrando le API native asincrone di Windows (ReadDirectoryChangesW), code e buffer protetti da mutex, thread di elaborazione parallela con QtConcurrent, archiviazione persistente in SQLite locale e un sottosistema proprietario di rendering grafico accelerato via hardware (OpenGL / Qt Quick).
+
+
+4. L'Impegno per la Privacy Sovrana (Local-First)
+
+In un'epoca dominata dalla dipendenza dal cloud, dalla telemetria invasiva e dall'invio indiscriminato di dati a server remoti, Linceu Lighthouse assume una posizione etica non negoziabile:
+* 100% Offline e Locale: Tutti i database, metadati, analisi e prove risiedono esclusivamente sul computer dell'utente (%LOCALAPPDATA%\LinceuLighthouse).
+* Nessun Cloud, Nessun Account, Nessuna Telemetria: Nessuna raccolta di dati analitici né autenticazione remota forzata.
+* Intelligenza Deterministica senza IA: Tutte le classificazioni, le analisi dei pattern e i punteggi di integrità derivano da algoritmi matematici e statistici deterministici, senza modelli di linguaggio (LLM) o inferenze esterne.
+
+Linceu Lighthouse è la fusione perfetta tra la vista penetrante di Lynceus e la luce guida del Faro — il guardiano digitale sovrano che vede tutto, illumina tutto e protegge l'integrità del vostro ambiente di lavoro.

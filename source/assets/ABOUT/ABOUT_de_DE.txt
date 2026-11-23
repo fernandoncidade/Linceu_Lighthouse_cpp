@@ -1,0 +1,85 @@
+Projekt: LINCEU LIGHTHOUSE
+Version: 2026.11.22.0
+Autoren: Fernando Nillsson Cidade
+
+Beschreibung: Lokale Plattform für Datei-Intelligenz, Verlauf und Audit
+„Erfahren Sie genau, was mit Ihren Dateien geschehen ist — lokal, visuell und mit durchsuchbarem Verlauf.“
+
+Linceu Lighthouse ist eine native C++23-Desktopanwendung mit Qt 6.11.1, die entwickelt wurde, um vollständige Transparenz, einen strukturierten Verlauf und deterministische Audits für das Windows-Dateisystem bereitzustellen. Anstatt als einfacher flüchtiger Monitor oder als eingeschränktes Sicherheitswerkzeug zu agieren, vereint Linceu Lighthouse drei wesentliche Ebenen in einem einzigen, nahtlosen und modernen Benutzererlebnis:
+
+1. Kontinuierliche Dateiaktivitätsüberwachung: Echtzeit-Erfassung von Dateisystemereignissen (Erstellung, Bearbeitung, Löschung, Umbenennung, Verschiebung und Initialscan) mit präziser semantischer Korrelation komplexer Ereignisse (wie der tatsächlichen Erkennung von RENAMED und MOVED ohne fälschliche Löscheinträge).
+2. Durchsuchbarer Verlauf und Datei-Intelligenz ohne KI: Automatischer Aufbau einer lokalen historischen SQLite-Datenbank, angereichert mit über 30 Metadatenkategorien vor und nach jeder Änderung, begleitet von 17 nativen Diagrammvisualisierungen und detaillierten Statistiken.
+3. Sicherheit, Audit und Beweissicherung: Kryptografische Baseline, deterministische Risikobewertungsberechnung, lokale Regel-Engine, Quarantäne, Wiederherstellung und Export forensischer Beweispakete sowie Managementberichte (XLSX, CSV, JSON, XML, TXT und SQLite).
+
+Absolutes Bekenntnis zum Datenschutz (Local-First):
+Ihre Daten verlassen niemals Ihren Computer. Linceu Lighthouse arbeitet zu 100% offline, ohne Cloud-Abhängigkeit, ohne Erfassung von Telemetriedaten, ohne Erstellung von Benutzerkonten und ohne Modelle für künstliche Intelligenz oder Sprachverarbeitung (LLM/RAG). Die gesamte analytische Intelligenz basiert auf deterministischen statistischen und rechnerischen Algorithmen, die direkt auf Ihrem Prozessor ausgeführt werden.
+
+
+Die 5 Betriebsmodi von Linceu Lighthouse
+
+* Überwachungsmodus: Visuelle Echtzeit-Verfolgung von Arbeitsordnern, Quellcode oder kritischen Verzeichnissen mit sofortiger farblicher Signalisierung.
+* Verlaufsmodus (File History / What Changed?): Zeitliche Abfrage zur Beantwortung der Frage „Was ist mit meiner Datei geschehen?“, welche den gesamten Stammbaum von Bearbeitungen, Umbenennungen und Verschiebungen nachzeichnet.
+* Intelligenz- & Analytics-Modus: Erkennung betrieblicher Muster, von Spitzenzeiten der Aktivität, der am häufigsten geänderten Dateitypen und zeitlicher Heatmaps.
+* Sicherheits- & Integritätsmodus: Deterministische Anomalieerkennung, Prüfung kryptografischer Hashes, Integritätswahrung und Sitzungsverwaltung.
+* Beweissicherungsmodus: Erstellung konsolidierter Berichte und exportierter Datenbanken für Compliance-Zwecke, interne Audits oder Vorfallanalysen.
+
+
+Wichtigste Anwendungsfälle und Zielgruppen
+
+- Softwareentwickler und Ingenieure: Genau nachvollziehen, welche Dateien durch Kompilierungsprozesse, Automatisierungsskripte, IDEs oder Versionskontrollsysteme erstellt, geändert oder gelöscht wurden.
+- Systemadministratoren und Technischer Support: Verschwundene Dateien und unbefugte Änderungen in freigegebenen Ordnern diagnostizieren sowie Fehlerursachen in der lokalen Umgebung isolieren.
+- Fachleute mit sensiblen Daten (Recht, Gesundheit, Finanzen, Ingenieurwesen): Vertrauliche Dateibewegungen auditieren, ohne Daten an externe Server oder Drittanbieter-Dienste zu übertragen.
+- Content Creator (Designer, Video-Editoren, Fotografen): Eine strikte Kontrolle über große Medienvolumina, rechenintensive Projekte und Rendering-Pipelines aufrechterhalten.
+- Allgemeine Benutzer: Vorbeugende Kontrolle gegen versehentlichen Dateiverlust in Download-Ordnern, Dokumenten oder Backup-Laufwerken.
+
+
+Wie Linceu Lighthouse Funktioniert
+
+1. Erstellung der Baseline (Snapshot): Bei der Auswahl eines Ordners führt der Scanner einen rekursiven Scan durch und erstellt einen anfänglichen Snapshot mit detaillierten Metadaten für jedes Element.
+2. Asynchrone Überwachung mit Nativen APIs: Die ReadDirectoryChangesW-Engine erfasst Windows-Benachrichtigungen im Hintergrund und bewältigt Lastspitzen über threadsichere Puffer und parallele Worker.
+3. Normalisierung und Ereigniskorrelation: Rohereignisse werden korreliert, um Umbenennungen und Verschiebungen von isolierten Erstellungen/Löschungen präzise zu unterscheiden.
+4. Metadaten-Anreicherung: Spezifische Attribute werden extrahiert (echter MIME-Typ, Dimensionen, Dauer, Autoren, Bitraten, Signaturen und Hashes).
+5. Batch-Persistenz in SQLite: Asynchrones Schreiben stellt eine kontinuierliche Speicherung sicher, ohne die grafische Benutzeroberfläche einzufrieren.
+6. Präsentation, Filterung und Visualisierung: Die Qt6-Oberfläche ermöglicht Sofortsuche, kombinierte Filterung, Generierung von 17 nativen Diagrammen und vollständigen Export.
+
+
+Analysewerkzeuge und Verfügbare Funktionen
+
+- Schnelle und Erweiterte Filter: Filtern Sie nach Ereignistyp, Datumsbereich, Text, Dateiendung oder Direktauswahl in der Tabelle.
+- Native Visuelle Statistiken (17 Diagramme): Kreis-, Balken-, Zeitachsen- (Timeline), Baumkarten- (Treemap), Histogramm-, Pareto-Kurven-, Linien-, Boxplot-, Radar-, Zeit-Heatmap-, Streu- (Scatter), Sankey-Diagramme, Punktdiagramme (Dotplot) und Verzeichnisbaum-Visualisierung.
+- Vollständiger Beweisexport: Exportieren Sie Berichte nach Excel (.xlsx), CSV (.csv), Text (.txt), JSON (.json), XML (.xml) und SQLite-Datenbank (.db).
+- Vollständige Mehrsprachigkeit: Benutzeroberfläche und Handbücher nativ verfügbar auf Portugiesisch (pt_BR), Englisch (en_US), Spanisch (es_ES), Französisch (fr_FR), Italienisch (it_IT) und Deutsch (de_DE).
+
+---
+
+SCHNELLSTARTANLEITUNG:
+
+1. Starten Sie die Anwendung über die Verknüpfung oder die ausführbare Datei.
+2. Klicken Sie auf „Verzeichnis auswählen“ und wählen Sie den Ordner, den Sie auditieren möchten.
+3. Klicken Sie auf „Starten/Stoppen“, um den Initialscan durchzuführen und die kontinuierliche Überwachung zu starten.
+4. Nutzen Sie die Schaltflächen der Seitenleiste und die oberen Menüs, um Ereignisse zu filtern, Statistikdiagramme anzuzeigen und Sicherheitsfunktionen zu verwalten.
+5. Doppelklicken Sie auf ein beliebiges Element in der Tabelle, um es mit der Standardanwendung zu öffnen oder ein benutzerdefiniertes Werkzeug auszuwählen.
+6. Öffnen Sie „Speichern unter“, um Beweise und Berichte im Format Ihrer Wahl zu exportieren.
+
+DETAILLIERTES BENUTZERHANDBUCH:
+
+Systemanforderungen:
+- Betriebssystem: Windows 10 (64-Bit) oder höher (Windows 11).
+- Leseberechtigung für die überwachten Verzeichnisse.
+- Schreibberechtigung in %LOCALAPPDATA%\LinceuLighthouse.
+
+Konfiguration und Bedienung:
+1. Überwachtes Verzeichnis: Der ausgewählte Pfad wird rekursiv überwacht (einschließlich aller Unterordner).
+2. Daten- und Metadatentabelle:
+   - Operation: Visuell hervorgehoben mit anpassbarem Farbcode.
+   - Name und Pfade: Vorheriger und aktueller Pfad für Verschiebe-/Umbenennungsereignisse eindeutig dargestellt.
+   - Datumsangaben: Erstellungs-, Änderungs- und Zugriffsdaten bleiben auch für Ordner und Unterordner erhalten.
+   - Typ und MIME: Präzise Inhaltsklassifizierung basierend auf echten Dateisignaturen.
+3. Erweiterte Filter:
+   - Einstellungen → Filter → Erweiterte Filter aufrufen, um mehrere Kriterien mit Unterstützung eines visuellen Kalenders zu kombinieren.
+4. Statistiken und Diagramme:
+   - Über das Menü Datei → Statistiken aufrufen, um eine der 17 verfügbaren grafischen Analysen zu generieren und hochauflösend zu speichern.
+5. Export und Archivierung:
+   - Gefilterte Daten oder die gesamte Datenbank können jederzeit in marktüblichen Standardformaten exportiert werden.
+6. Sprache:
+   - Sprache unter Optionen → Sprache mit sofortigem dynamischem Neuladen ändern.

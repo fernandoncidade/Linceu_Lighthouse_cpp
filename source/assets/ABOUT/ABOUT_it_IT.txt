@@ -1,0 +1,85 @@
+Progetto: LINCEU LIGHTHOUSE
+Versione: 2026.11.22.0
+Autori: Fernando Nillsson Cidade
+
+Descrizione: Piattaforma Locale di Intelligenza, Cronologia e Audit dei File
+"Scopri esattamente cosa è successo ai tuoi file — localmente, visivamente e con cronologia consultabile."
+
+Linceu Lighthouse è un'applicazione desktop nativa in C++23 con Qt 6.11.1 progettata per offrire visibilità totale, cronologia strutturata e audit deterministico sul file system di Windows. Invece di operare come un semplice monitor effimero o uno strumento di sicurezza limitato, Linceu Lighthouse integra tre livelli essenziali in un'unica esperienza fluida e moderna:
+
+1. Monitoraggio Continuo delle Attività: Tracciamento in tempo reale degli eventi nel file system (creazione, modifica, cancellazione, ridenominazione, spostamento e scansione iniziale), con correlazione semantica accurata di eventi complessi (come l'identificazione reale di RENAMED e MOVED senza falsi record di eliminazione).
+2. Cronologia Consultabile e Intelligenza dei File senza IA: Costruzione automatica di un database storico locale in SQLite, arricchito con oltre 30 categorie di metadati prima e dopo ogni modifica, accompagnato da 17 tipi di visualizzazioni grafiche e statistiche dettagliate.
+3. Sicurezza, Audit e Generazione di Prove: Baseline crittografica, calcolo deterministico del punteggio di rischio, motore di regole locali, quarantena, ripristino ed esportazione di pacchetti di prove forensi e report esecutivi (XLSX, CSV, JSON, XML, TXT e SQLite).
+
+Impegno Assoluto per la Privacy (Local-First):
+I tuoi dati non lasciano mai il tuo computer. Linceu Lighthouse opera al 100% offline, senza dipendenza dal cloud, senza raccolta di telemetria, senza creazione di account e senza modelli di intelligenza artificiale o di linguaggio (LLM/RAG). Tutta l'intelligenza analitica deriva da algoritmos statistici e computazionali deterministici eseguiti direttamente sul tuo processore.
+
+
+I 5 Modi di Utilizzo di Linceu Lighthouse
+
+* Modo Monitoraggio: Tracciamento visivo in tempo reale di cartelle di lavoro, codice sorgente o directory critiche con segnalazione cromatica istantanea.
+* Modo Cronologia (File History / What Changed?): Query temporale per rispondere a "Cosa è successo al mio file?", tracciando il suo albero genealogico di modifiche, ridenominazioni e spostamenti.
+* Modo Intelligenza & Analytics: Comprensione dei pattern operativi, degli orari di massima attività, dei tipi di file più modificati e mappe di calore temporali.
+* Modo Sicurezza & Integrità: Rilevamento deterministico delle anomalie, audit degli hash crittografici, preservazione dell'integrità e gestione delle sessioni.
+* Modo Prove: Generazione di report consolidati e database esportati a fini di conformità, audit interno o risoluzione di incidenti.
+
+
+Principali Casi d'Uso e Destinatari
+
+- Sviluppatori e Ingegneri del Software: Tracciare esattamente quali file sono stati creati, modificati o eliminati da processi di compilazione, script di automazione, IDE o strumenti di controllo versione.
+- Amministratori di Sistema e Supporto Tecnico: Diagnosticare file scomparsi, modifiche indebite in cartelle condivise e rintracciare le cause primarie di anomalie nell'ambiente locale.
+- Professionisti con Dati Riservati (Legale, Sanitario, Finanziario, Ingegneria): Eseguire l'audit dei movimenti di file confidenziali senza esporre dati a server esterni o servizi di terze parti.
+- Creator di Contenuti (Designer, Video Editor, Fotografi): Mantenere un controllo rigoroso su grandi volumi di media, progetti pesanti e pipeline di rendering.
+- Utenti Generici: Controllo preventivo contro perdite accidentali di file nelle cartelle di download, documenti o unità di backup.
+
+
+Come Funziona Linceu Lighthouse
+
+1. Creazione della Baseline (Snapshot): Quando si seleziona una cartella, lo scanner esegue una scansione ricorsiva creando uno snapshot iniziale con metadati dettagliati per ciascun elemento.
+2. Monitoraggio Asincrono con API Native: Il motore ReadDirectoryChangesW cattura le notifiche di Windows in background, gestendo i picchi tramite buffer thread-safe e worker paralleli.
+3. Normalizzazione e Correlazione degli Eventi: Gli eventi grezzi vengono correlati per differenziare ridenominazioni e spostamenti da creazioni/eliminazioni isolate.
+4. Arricchimento con Metadati: Vengono estratti attributi specifici (MIME reale, dimensioni, durata, autori, bitrate, firme e hash).
+5. Persistenza Batch in SQLite: La scrittura asincrona garantisce una persistenza continua senza bloccare l'interfaccia grafica.
+6. Presentazione, Filtraggio e Visualizzazione: L'interfaccia Qt6 consente ricerca istantanea, filtraggio combinato, generazione di 17 diagrammi nativi ed esportazione completa.
+
+
+Strumenti di Analisi e Risorse Disponibili
+
+- Filtri Rapidi e Avanzati: Filtra per tipo di evento, intervallo di date, testo, estensione file o selezione diretta nella tabella.
+- Statistiche Visive Native (17 Grafici): Grafici a Torta, a Barre, Cronologia (Timeline), Mappa ad Albero (Treemap), Istogramma, Curva di Pareto, Linee, Boxplot, Radar, Mappa Termica Temporale, Dispersione (Scatter), Diagrammi di Sankey, Dotplot e visualizzazione ad Albero delle Directory.
+- Esportazione Completa delle Prove: Esporta report in Excel (.xlsx), CSV (.csv), Testo (.txt), JSON (.json), XML (.xml) e Database SQLite (.db).
+- Internazionalizzazione Completa: Interfaccia e manuali disponibili nativamente in Portoghese (pt_BR), Inglese (en_US), Spagnolo (es_ES), Francese (fr_FR), Italiano (it_IT) e Tedesco (de_DE).
+
+---
+
+MANUALE DI UTILIZZO RAPIDO:
+
+1. Esegui l'applicazione tramite il collegamento o l'eseguibile.
+2. Clicca su "Seleziona Directory" e scegli la cartella che desideri sottoporre ad audit.
+3. Clicca su "Avvia/Arresta" per eseguire la scansione iniziale e avviare l'osservazione continua.
+4. Usa i pulsanti della barra laterale e i menu superiori per filtrare gli eventi, visualizzare grafici statistici e gestire la sicurezza.
+5. Fai doppio clic su qualsiasi elemento della tabella per aprirlo con l'applicazione predefinita o scegliere uno strumento personalizzato.
+6. Accedi a "Salva con nome" per esportare prove e report nel formato che preferisci.
+
+MANUALE DI UTILIZZO DETTAGLIATO:
+
+Requisiti di Sistema:
+- Sistema Operativo: Windows 10 (64-bit) o superiore (Windows 11).
+- Autorizzazione di lettura sulle directory monitorate.
+- Autorizzazione di scrittura in %LOCALAPPDATA%\LinceuLighthouse.
+
+Configurazione e Funzionamento:
+1. Directory Monitorata: Il percorso selezionato viene monitorato ricorsivamente (incluse tutte le sottocartelle).
+2. Tabella Dati e Metadati:
+   - Operazione: Indicata visivamente con codice colore personalizzabile.
+   - Nome e Percorsi: Percorso precedente e percorso attuale chiaramente indicati per gli eventi di spostamento/ridenominazione.
+   - Date: Creazione, modifica e ultimo accesso preservate anche per cartelle e sottocartelle.
+   - Tipo e MIME: Classificazione accurata del contenuto basata sulle firme reali dei file.
+3. Filtri Avanzati:
+   - Accedi a Impostazioni → Filtri → Filtri Avanzati per combinare criteri multipli con supporto al calendario visivo.
+4. Statistiche e Grafici:
+   - Accedi dal menu File → Statistiche per generare una qualsiasi delle 17 analisi grafiche disponibili e salvarla in alta risoluzione.
+5. Esportazione e Archiviazione:
+   - I dati filtrati o l'intero database possono essere esportati in qualsiasi momento nei formati standard di mercato.
+6. Lingua:
+   - Modifica la lingua in Opzioni → Lingua con ricaricamento dinamico istantaneo.

@@ -1,0 +1,47 @@
+Geschichte und Namensbegründung: Linceu Lighthouse
+
+1. Die mythologische und konzeptionelle Fusion: Vision und Orientierung
+
+Der Name Linceu Lighthouse (Lynkeus-Leuchtturm) wurde nicht zufällig gewählt. Er synthetisiert die Vereinigung zweier fundamentaler Säulen digitaler Überwachung und Navigierbarkeit: die Wahrnehmung des Unscheinbaren und die Klarheit strategischer Orientierung.
+
+Die Vision von Lynkeus: Das Verborgene und Unscheinbare sehen
+In der griechischen Mythologie war Lynkeus der legendäre Ausguck des Schiffes der Argonauten, gesegnet mit übermenschlicher Sehkraft. Seine Sicht beschränkte sich nicht darauf, unendliche Weiten zu überblicken: Er besaß die einzigartige Gabe, durch feste Hindernisse, Mauern, dichte Wälder und sogar bis in das Innere der Erde zu blicken. Seinem aufmerksamen Blick entging nichts; er war der vorausschauende Schutz, der verborgene Bewegungen und drohende Gefahren erkannte, noch bevor ein anderes Mitglied der Mannschaft sie bemerken konnte.
+
+Linceu Lighthouse überträgt diese Schärfe auf das Dateisystem des Computers. Direkt im Herzen des Betriebssystems (Windows) agierend, überwacht es Verzeichnisse, Unterordner und Laufwerke mit mikroskopischer Präzision. Ereignisse, die sonst flüchtig, unscheinbar oder geräuschlos wären — schnelle Änderungen von Hintergrundprozessen, kaskadierende Umbenennungen, Verzeichnisverschiebungen, versehentliche Löschungen oder die Erstellung temporärer Dateien — werden augenblicklich erfasst. Unser System ist der Lynkeus Ihres Datenträgers: Es sieht das Verborgene und stellt sicher, dass keine Änderung unbemerkt bleibt.
+
+Das Licht des Leuchtturms (Lighthouse): Datenchaos in handlungsorientierte Intelligenz verwandeln
+Das Ereignis lediglich zu sehen, reicht jedoch nicht aus; es ist zwingend erforderlich, den Kurs zu verstehen und sicher zu navigieren. Aus dieser Notwendigkeit entsteht das Konzept des „Leuchtturms“ (Lighthouse). Inmitten der Finsternis des Sturms und der Ungewissheit der Meere wirft der Leuchtturm einen kraftvollen und unverwechselbaren Lichtstrahl aus, der den Nebel durchbricht und Seefahrern als unerschütterlicher Kompass dient.
+
+Linceu Lighthouse erfüllt genau diese Aufgabe angesichts der Flut von Dateisystemdaten:
+* Visuelle und semantische Signalisierung: Jede Operation erhält eine sofortige farbliche Kennzeichnung und präzise Kategorisierung, ähnlich der Lichtsignatur eines nautischen Leuchtturms.
+* Gezielte Fokussierung und Filterung: Fortschrittliche Filterwerkzeuge ermöglichen es, den Lichtstrahl exakt auf den gewünschten Zeitraum, die Dateiendung, den Prozess oder den Ordner zu richten und störendes Grundrauschen zu eliminieren.
+* Visuelle und statistische Intelligenz: Mit 17 nativen Diagrammtypen und einer tiefgehenden Analyse von über 30 Metadatenkategorien wandelt die Anwendung Rohdaten in visuelle und deterministische Intelligenz um.
+* Universalität und Zugänglichkeit: So wie das Licht eines Leuchtturms jedem Seemann den Weg weist, gewährleistet die native Unterstützung von 6 Sprachen eine unmittelbare weltweite Zugänglichkeit.
+
+
+2. Ursprung und Motivation des Projekts
+
+Linceu Lighthouse entstand aus der Identifizierung einer kritischen Lücke im Desktop-Software-Ökosystem. Historisch gesehen sahen sich Anwender und Fachleute mit zwei unbefriedigenden Extremen konfrontiert:
+
+Auf der einen Seite stehen vereinfachte und kurzlebige Freeware-Tools, die vorübergehende Änderungen ohne persistente Historie, ohne Metadatenkontext, ohne Verknüpfung von Umbenennungen/Verschiebungen und mit veralteten Oberflächen darstellen.
+Auf der anderen Seite existieren gewaltige Enterprise-Lösungen (Server-FIM/SIEM) und Low-Level-Diagnosewerkzeuge (wie Process Monitor), die übermäßig komplex, teuer (Lizenzkosten von hunderten Dollar) sind oder die Übertragung von Daten an Cloud-Server erzwingen.
+
+Es fehlte eine moderne, lokale, visuelle und zugängliche Desktop-Plattform, die darauf ausgerichtet ist, die elementarste und häufigste Frage jedes Computernutzers zu beantworten:
+„Was ist mit meinen Dateien geschehen?“
+
+
+3. Die technologische Evolution: Von der Idee zum nativen C++23/Qt 6.11.1-Kern
+
+Das Projekt begann seine konzeptionelle Reise als Prototyp mit Schwerpunkt auf Integritätsaudits. Die Anforderung, hunderttausende von Ereignissen in Echtzeit zu verarbeiten, ohne die grafische Benutzeroberfläche einzufrieren, und dabei eine sofortige und zuverlässige Speicherung zu garantieren, erforderte jedoch eine fundamentale Weiterentwicklung der Softwarearchitektur.
+
+Linceu Lighthouse wurde als native Desktop-Anwendung in C++23 mit Qt 6.11.1 vollständig neu implementiert. Es integriert native asynchrone Windows-APIs (ReadDirectoryChangesW), Mutex-geschützte Warteschlangen und Puffer, parallele Verarbeitungs-Threads mit QtConcurrent, persistente lokale SQLite-Speicherung und ein eigenes, hardwarebeschleunigtes Grafik-Rendering-Subsystem (OpenGL / Qt Quick).
+
+
+4. Verpflichtung zu souveränem Datenschutz (Local-First)
+
+In einer Ära, die von Cloud-Abhängigkeiten, invasiver Telemetrie und dem unkontrollierten Senden von Daten an entfernte Server geprägt ist, vertritt Linceu Lighthouse eine kompromisslose ethische Haltung:
+* 100% Offline und Lokal: Sämtliche Datenbanken, Metadaten, Analysen und Nachweise verbleiben ausschließlich auf dem Computer des Nutzers (%LOCALAPPDATA%\LinceuLighthouse).
+* Keine Cloud, Keine Konten, Keine Telemetrie: Es gibt weder eine Erfassung analytischer Nutzungsdaten noch eine erzwungene Online-Authentifizierung.
+* Deterministische Intelligenz ohne KI: Sämtliche Klassifizierungen, Musteranalysen und Integritätsbewertungen basieren auf deterministischen mathematischen und statistischen Algorithmen — ohne Sprachmodelle (LLM) oder externe Inferenzen.
+
+Linceu Lighthouse ist die vollendete Verbindung aus dem scharfen Blick von Lynkeus und dem leitenden Licht des Leuchtturms — der souveräne digitale Wächter, der alles sieht, alles erhellt und die Integrität Ihrer Arbeitsumgebung schützt.

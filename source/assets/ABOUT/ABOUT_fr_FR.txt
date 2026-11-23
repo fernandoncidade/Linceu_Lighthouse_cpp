@@ -1,0 +1,85 @@
+Projet : LINCEU LIGHTHOUSE
+Version: 2026.11.22.0
+Auteurs : Fernando Nillsson Cidade
+
+Description : Plateforme Locale d'Intelligence, d'Historique et d'Audit de Fichiers
+« Sachez exactement ce qui est arrivé à vos fichiers — localement, visuellement et avec un historique consultable. »
+
+Linceu Lighthouse est une application de bureau native en C++23 avec Qt 6.11.1 conçue pour offrir une visibilité totale, un historique structuré et un audit déterministe sur le système de fichiers Windows. Au lieu d'opérer comme un simple moniteur éphémère ou un outil restreint de sécurité, Linceu Lighthouse intègre trois couches essentielles dans une expérience unique, fluide et moderne :
+
+1. Surveillance Continue des Activités : Suivi en temps réel des événements du système de fichiers (création, modification, suppression, renommage, déplacement et analyse initiale), avec corrélation sémantique précise des événements complexes (telle que l'identification réelle de RENAMED et MOVED sans faux enregistrements de suppression).
+2. Historique Consultable et Intelligence des Fichiers sans IA : Construction automatique d'une base de données historique locale en SQLite, enrichie de plus de 30 catégories de métadonnées avant et après chaque modification, accompagnée de 17 types de visualisations graphiques et de statistiques détaillées.
+3. Sécurité, Audit et Génération de Preuves : Ligne de base cryptographique (baseline), calcul déterministe du score de risque, moteur de règles locales, quarantaine, restauration et exportation de packages de preuves médico-légales et de rapports exécutifs (XLSX, CSV, JSON, XML, TXT et SQLite).
+
+Engagement Absolu envers la Confidentialité (Local-First) :
+Vos données ne quittent jamais votre ordinateur. Linceu Lighthouse fonctionne 100% hors ligne, sans dépendance au cloud, sans collecte de télémétrie, sans création de compte et sans modèles d'intelligence artificielle ou de langage (LLM/RAG). Toute l'intelligence analytique découle d'algorithmes statistiques et computationnels déterministes exécutés directement sur votre processeur.
+
+
+Les 5 Modes d'Utilisation de Linceu Lighthouse
+
+* Mode Surveillance : Suivi visuel en temps réel des dossiers de travail, du code source ou des répertoires critiques avec signalisation chromatique instantanée.
+* Mode Historique (File History / What Changed?) : Requête temporelle pour répondre à « Qu'est-il arrivé à mon fichier ? », traçant son arbre généalogique d'éditions, de renommages et de déplacements.
+* Mode Intelligence & Analytics : Compréhension des modèles opérationnels, des heures de pointe d'activité, des types de fichiers les plus modifiés et des cartes thermiques temporelles.
+* Mode Sécurité & Intégrité : Détection déterministe des anomalies, audit des hachages cryptographiques, préservation de l'intégrité et gestion des sessions.
+* Mode Preuve : Génération de rapports consolidés et de bases exportées à des fins de conformité, d'audit interne ou de résolution d'incidents.
+
+
+Principaux Cas d'Utilisation et Publics Visés
+
+- Développeurs et Ingénieurs Logiciels : Suivre exactement quels fichiers ont été créés, modifiés ou supprimés par les processus de compilation, les scripts d'automatisation, les IDE ou les outils de contrôle de version.
+- Administrateurs Système et Support Technique : Diagnostiquer les fichiers disparus, les modifications indues dans les dossiers partagés et retracer les causes profondes des pannes dans l'environnement local.
+- Professionnels gérant des Données Sensibles (Juridique, Santé, Finance, Ingénierie) : Auditer les mouvements de fichiers confidentiels sans exposer les données à des serveurs externes ou à des services tiers.
+- Créateurs de Contenu (Designers, Monteurs Vidéo, Photographes) : Maintenir un contrôle strict sur de grands volumes de médias, des projets volumineux et des pipelines de rendu.
+- Utilisateurs Généraux : Contrôle préventif contre les pertes accidentelles de fichiers dans les dossiers de téléchargements, de documents ou sur les lecteurs de sauvegarde.
+
+
+Comment Fonctionne Linceu Lighthouse
+
+1. Établissement de la Ligne de Base (Baseline / Snapshot) : Lors de la sélection d'un dossier, le scanner effectue une analyse récursive créant un instantané initial avec des métadonnées détaillées pour chaque élément.
+2. Surveillance Asynchrone avec APIs Natives : Le moteur ReadDirectoryChangesW capture les notifications Windows en arrière-plan, gérant les pics grâce à des tampons thread-safe et des workers parallèles.
+3. Normalisation et Corrélation des Événements : Les événements bruts sont corrélés pour différencier les renommages et déplacements des créations/suppressions isolées.
+4. Enrichissement par Métadonnées : Des attributs spécifiques sont extraits (MIME réel, dimensions, durée, auteurs, débits binaires, signatures et hachages).
+5. Persistance par Lots dans SQLite : L'écriture asynchrone garantit une persistance continue sans bloquer l'interface graphique.
+6. Présentation, Filtrage et Visualisation : L'interface Qt6 permet une recherche instantanée, un filtrage combiné, la génération de 17 diagrammes natifs et une exportation complète.
+
+
+Outils d'Analyse et Ressources Disponibles
+
+- Filtres Rapides et Avancés : Filtrez par type d'événement, plage de dates, texte, extension de fichier ou sélection directe dans le tableau.
+- Statistiques Visuelles Natives (17 Graphiques) : Graphiques en Camembert, Barres, Chronologie (Timeline), Carte d'Arbre (Treemap), Histogramme, Courbe de Pareto, Lignes, Boîte à Moustaches (Boxplot), Radar, Carte Thermique Temporelle, Nuage de Points (Scatter), Diagrammes de Sankey, Graphique à Points (Dotplot) et visualisation en Arborescence de Répertoires.
+- Exportation Complète des Preuves : Exportez des rapports vers Excel (.xlsx), CSV (.csv), Texte (.txt), JSON (.json), XML (.xml) et Base de Données SQLite (.db).
+- Internationalisation Complète : Interface et manuels disponibles nativement en Portugais (pt_BR), Anglais (en_US), Espagnol (es_ES), Français (fr_FR), Italien (it_IT) et Allemand (de_DE).
+
+---
+
+MANUEL D'UTILISATION RAPIDE :
+
+1. Exécutez l'application depuis le raccourci ou l'exécutable.
+2. Cliquez sur « Sélectionner un répertoire » et choisissez le dossier que vous souhaitez auditer.
+3. Cliquez sur « Démarrer/Arrêter » pour effectuer l'analyse initiale et lancer l'observation continue.
+4. Utilisez les boutons de la barre latérale et les menus supérieurs pour filtrer les événements, afficher les graphiques statistiques et gérer la sécurité.
+5. Double-cliquez sur n'importe quel élément du tableau pour l'ouvrir avec l'application par défaut ou choisir un outil personnalisé.
+6. Accédez à « Enregistrer sous » pour exporter les preuves et les rapports dans le format de votre choix.
+
+MANUEL D'UTILISATION DÉTAILLÉ :
+
+Exigences du Système :
+- Système d'Exploitation : Windows 10 (64 bits) ou supérieur (Windows 11).
+- Autorisation de lecture sur les répertoires surveillés.
+- Autorisation d'écriture dans %LOCALAPPDATA%\LinceuLighthouse.
+
+Configuration et Fonctionnement :
+1. Répertoire Surveillé : Le chemin sélectionné est surveillé de manière récursive (y compris tous les sous-dossiers).
+2. Tableau de Données et Métadonnées :
+   - Opération : Visuellement indiquée avec un code couleur personnalisable.
+   - Nom et Chemins : Chemin précédent et chemin actuel clairement indiqués pour les événements de déplacement/renommage.
+   - Dates : Création, modification et dernier accès préservés même pour les dossiers et sous-dossiers.
+   - Type et MIME : Classification précise du contenu basée sur les véritables signatures de fichiers.
+3. Filtres Avancés :
+   - Accédez à Paramètres → Filtres → Filtres Avancés pour combiner plusieurs critères avec support d'un calendrier visuel.
+4. Statistiques et Graphiques :
+   - Accédez via le menu Fichier → Statistiques pour générer l'une des 17 analyses graphiques disponibles et les enregistrer en haute résolution.
+5. Exportation et Archivage :
+   - Les données filtrées ou l'ensemble de la base peuvent être exportés à tout moment dans les formats standard du marché.
+6. Langue :
+   - Changez la langue dans Options → Langue avec rechargement dynamique instantané.

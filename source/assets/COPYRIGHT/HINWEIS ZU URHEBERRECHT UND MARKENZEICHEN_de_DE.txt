@@ -1,0 +1,10 @@
+HINWEIS ZU URHEBERRECHT UND MARKENZEICHEN
+============================================
+
+Copyright (C) 2025-2026 Fernando Nillsson Cidade. Alle Rechte vorbehalten.
+
+Die Software Linceu Lighthouse und ihre zugehörige Originaldokumentation sind geistiges Eigentum von Fernando Nillsson Cidade. Der Urheberrechtsschutz umfasst, ist aber nicht beschränkt auf, den ursprünglichen Quellcode des Programms, die grafische Benutzeroberfläche, die Texte, die Handbücher und die Projektbeschreibung.
+
+Alle Bibliotheken, Frameworks und Abhängigkeiten von Drittanbietern (einschließlich des Qt 6-Frameworks, The Qt Company, SQLite, nativer Windows-APIs usw.) gehören ihren jeweiligen Autoren und Urheberrechtsinhabern und werden gemäß den Bedingungen ihrer jeweiligen Open-Source-Lizenzen (GNU LGPL v3, Public Domain) verwendet, wie in der Datei für Hinweise Dritter (NOTICES) detailliert beschrieben.
+
+Der Name "Linceu Lighthouse" ist ein Markenzeichen von Fernando Nillsson Cidade. Die unbefugte Verwendung des Namens, des Logos oder jeglichen unverwechselbaren Materials, das mit dem Projekt in Verbindung steht, zur Kennzeichnung abgeleiteter Produkte ohne vorherige Genehmigung ist strengstens untersagt, gemäß Abschnitt 7(e) der GNU AGPLv3-Lizenz.

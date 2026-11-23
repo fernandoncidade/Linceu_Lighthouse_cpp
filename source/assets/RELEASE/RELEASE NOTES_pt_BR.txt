@@ -1,0 +1,1206 @@
+NOTAS DE LANÇAMENTO: Versão 2026.11.22.0
+
+RESUMO GERAL DAS MELHORIAS E NOVIDADES
+
+A versão 2026.11.22.0 renova integralmente a base interna e visual do aplicativo para acompanhar as atualizações mais recentes do Windows, unifica a edição oficial em um formato nativo mais estável e completo, aperfeiçoa o empacotamento de todos os recursos necessários e fortalece a estabilidade ao selecionar pastas e controlar o monitoramento.
+
+
+1. BASE VISUAL E ESTRUTURAL ATUALIZADA PARA O WINDOWS
+- Plataforma Gráfica Renovada: A base visual do aplicativo foi atualizada para uma geração mais recente, entregando janelas mais fluidas, exibição consistente de gráficos e painéis e melhor adaptação a telas modernas.
+- Compatibilidade Plena com o Sistema Atual: O programa foi alinhado às atualizações mais recentes do Windows 10 e Windows 11, garantindo operação estável, segura e integrada aos recursos nativos do sistema operacional.
+
+
+2. EDIÇÃO NATIVA UNIFICADA PARA MAIOR ESTABILIDADE E DESEMPENHO
+- Experiência Padronizada no Windows: O aplicativo passou a ser oferecido em uma edição nativa unificada para Windows de 64 bits, eliminando diferenças entre formatos de distribuição e assegurando comportamento uniforme em qualquer computador compatível.
+- Uso Mais Eficiente dos Recursos: A padronização da base interna proporciona abertura mais consistente, uso equilibrado de memória e maior confiabilidade durante longas sessões contínuas de acompanhamento de arquivos.
+
+
+3. INSTALAÇÃO AUTÔNOMA E PACOTE DE RECURSOS COMPLETO
+- Tudo Pronto para Uso Imediato: Tanto o instalador quanto a versão portátil reúnem integralmente todos os componentes necessários de interface, gráficos, armazenamento local, traduções e suporte do sistema, evitando avisos de arquivos ausentes após a instalação.
+- Entrega Mais Limpa e Organizada: A organização dos arquivos de distribuição foi refinada para manter apenas os recursos essenciais ao uso diário, garantindo instalações mais limpas e atualizações sem conflitos.
+
+
+4. MAIOR ESTABILIDADE AO SELECIONAR PASTAS E CONTROLAR O MONITORAMENTO
+- Troca Segura de Diretórios Monitorados: Aprimoramentos internos na gestão das pastas acompanhadas tornam a seleção de novos diretórios e o início ou encerramento da análise ainda mais seguros e previsíveis.
+- Operação Contínua sem Interrupções: O controle interno do acompanhamento de arquivos foi reforçado para manter a estabilidade geral do aplicativo ao alternar entre pastas ou interromper atividades em andamento.
+
+
+5. ATUALIZAÇÃO DO INSTALADOR, DA LOJA E DOS RECURSOS DE SUPORTE
+- Atualização Segura Preservando Seus Dados: O instalador e o empacotamento oficial para o Windows foram atualizados para a nova geração do sistema, mantendo intactos o histórico, os perfis e todas as configurações já salvas ao atualizar a partir de versões anteriores.
+- Padronização Completa nos Seis Idiomas: As ferramentas de apoio que mantêm traduções e informações do produto também foram modernizadas para a mesma base, assegurando consistência e clareza em Português, Inglês, Espanhol, Francês, Italiano e Alemão.
+
+_________________________________________________
+
+NOTAS DE LANÇAMENTO: Versão 2026.11.18.0
+
+RESUMO GERAL DAS MELHORIAS E NOVIDADES
+
+A versão 2026.11.18.0 fortalece a proteção contra arquivos suspeitos ou cifrados indevidamente, amplia os relatórios da ferramenta de terminal e moderniza a base interna do aplicativo para entregar respostas mais rápidas ao pausar, filtrar, ordenar e analisar grandes volumes de arquivos.
+
+
+1. DETECÇÃO INTELIGENTE DE ARQUIVOS CRIPTOGRAFADOS OU OCULTOS
+- Análise Combinada em Leitura Única: A verificação de integridade passou a medir também o nível de aleatoriedade do conteúdo em uma única leitura do arquivo, mantendo a agilidade das varreduras e do monitoramento em tempo real.
+- Alertas Automáticos na Central de Segurança: Programas, scripts, documentos e arquivos monitorados com sinais suspeitos de ocultação, empacotamento ou cifragem incomum geram avisos imediatos na Central de Alertas e recebem pontuação de risco elevada.
+
+
+2. RELATÓRIOS MAIS COMPLETOS NA FERRAMENTA DE TERMINAL (LINHA DE COMANDO)
+- Inspeção Detalhada de Arquivos: A consulta de propriedades de um arquivo pelo terminal agora exibe o índice de aleatoriedade do conteúdo e destaca claramente quando o item apresenta comportamento suspeito, tanto na tela quanto nos relatórios salvos.
+- Resumo Estatístico nas Varreduras de Pastas: As varreduras executadas pelo terminal passaram a incluir automaticamente o cálculo da média, da variação e do menor e maior tamanho entre os arquivos analisados.
+
+
+3. IDENTIFICAÇÃO MAIS RÁPIDA DE TIPOS DE ARQUIVO E VARREDURA MAIS FLUIDA
+- Reconhecimento Instantâneo de Formatos: A identificação de centenas de tipos e extensões de arquivos foi otimizada para responder de forma imediata e consumir menos memória durante atividades intensas.
+- Progresso Mais Suave em Grandes Pastas: As varreduras de diretórios extensos agora organizam o trabalho em lotes equilibrados, garantindo atualização contínua e estável do progresso na tela.
+
+
+4. ORDENAÇÃO DA TABELA E FILTROS MAIS ÁGEIS
+- Ordenação Direta por Datas e Tamanhos: Organizar a tabela pelas colunas de data ou de tamanho numérico tornou-se significativamente mais rápido e preciso, inclusive com grandes quantidades de eventos.
+- Busca e Filtro de Extensões Otimizados: A pesquisa por palavras-chave (sem distinção entre maiúsculas e minúsculas) e os filtros por extensões funcionam com mais fluidez, removendo automaticamente extensões digitadas em duplicidade.
+
+
+5. ESTATÍSTICAS E GRÁFICOS MAIS PRECISOS E PREVISÍVEIS
+- Gráficos de Distribuição Mais Completos: A análise estatística de tamanhos agora calcula com maior estabilidade a média, a dispersão, a amplitude e o formato da distribuição dos arquivos.
+- Empates Organizados com Consistência: Nos resumos e gráficos por categoria, itens com a mesma quantidade de ocorrências passam a seguir uma ordenação alfabética previsível.
+
+
+6. PAUSA, PARADA E RECUPERAÇÃO DE ARQUIVOS MAIS SEGURAS
+- Resposta Imediata ao Pausar ou Encerrar: Os comandos de pausa, interrupção de varredura e fechamento do aplicativo respondem de maneira coordenada e veloz, preservando os eventos pendentes sem travamentos.
+- Mensagens Mais Claras na Recuperação: A restauração de itens da quarentena, a recuperação de versões anteriores e a limpeza da base de segurança contam com validações mais rígidas e avisos objetivos caso ocorra alguma falha.
+
+
+7. BASE DO APLICATIVO MODERNIZADA PARA MAIOR VELOCIDADE E ESTABILIDADE
+- Tecnologia Atualizada e Menor Consumo: A base interna do aplicativo foi modernizada para oferecer melhor aproveitamento do processador, menor uso de memória e mais rapidez em toda a operação diária.
+- Maior Confiabilidade no Windows: Aprimoramentos estruturais reforçam a estabilidade geral do programa em uso contínuo e asseguram plena compatibilidade com as versões atuais e futuras do sistema.
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 2026.11.6.0
+
+RESUMO GERAL DAS MELHORIAS E NOVIDADES
+
+A versão 2026.11.6.0 consolida aprimoramentos fundamentais na comunicação com o usuário, no suporte oficial, na transparência do modelo de distribuição, na segurança jurídica dos termos e na harmonização internacional completa em todos os seis idiomas do aplicativo.
+
+
+1. NOVO CANAL CENTRALIZADO DE ATENDIMENTO E SUPORTE TÉCNICO
+- E-mail Unificado e Direto: Todos os módulos, janelas de ajuda, termos de uso e telas informativas do aplicativo foram atualizados com o endereço oficial e verificado de suporte técnico: linceu_lighthouse@outlook.com.
+- Atendimento Transparente e Confiável: Estabelecido um canal direto por e-mail para esclarecimento de dúvidas, orientações de uso e recebimento de sugestões, com respostas ágeis e prestação de suporte de forma individualizada, sem a necessidade de chamadas telefônicas ou acessos remotos aos computadores dos usuários.
+
+
+2. TRANSPARÊNCIA NO MODELO DE DISTRIBUIÇÃO E DUPLO LICENCIAMENTO
+- Liberdade e Clareza para o Usuário: Formalização transparente da convivência entre a versão comunitária em código aberto e a edição comercial oficial disponibilizada na loja de aplicativos Microsoft Store.
+- Praticidade e Segurança para Empresas e Profissionais: Os usuários que adquirem o aplicativo na Microsoft Store contam com instalação facilitada, atualizações automáticas e licença comercial de uso sem a obrigatoriedade de compartilhar alterações internas. Ao mesmo tempo, a comunidade que deseja auditar, aprender e compilar suas próprias versões continua com acesso aberto e gratuito ao projeto.
+
+
+3. HARMONIZAÇÃO E PARIDADE ESTRUTURAL NOS 6 IDIOMAS
+- Mesma Experiência em Todo o Mundo: Todos os textos explicativos sobre a história do aplicativo, contratos de licença de uso, termos comerciais, políticas de privacidade e notas de versão foram integralmente traduzidos e alinhados nos 6 idiomas (Português, Inglês, Espanhol, Francês, Italiano e Alemão).
+- Fidelidade Absoluta: Cada documento possui paridade perfeita e o mesmo nível de riqueza de detalhes, garantindo que qualquer usuário compreenda com clareza seus direitos, funcionalidades e orientações operacionais, independentemente do idioma selecionado.
+
+
+4. COMPROMISSO COM A PRIVACIDADE SOBERANA (100% LOCAL)
+- Seus Arquivos Permanecem com Você: Reafirmada a filosofia de privacidade local do Linceu Lighthouse. Todas as análises de integridade, geração de relatórios e monitoramento de atividades ocorrem de forma 100% isolada e offline em seu próprio computador.
+- Zero Nuvem e Sem Telemetria: O aplicativo não coleta, não monitora e não envia nenhuma informação pessoal, histórico de uso ou conteúdo de arquivos para a nuvem ou servidores remotos, em total conformidade com a Lei Geral de Proteção de Dados (LGPD).
+
+
+5. CLAREZA SOBRE COMPONENTES E DIREITOS AUTORAIS
+- Respeito Integral à Autoria: Os termos de direitos autorais foram refinados para identificar com clareza o desenvolvedor independente responsável pelo projeto e explicitar que as bibliotecas e recursos de apoio de terceiros pertencem aos seus respectivos autores originais, oferecendo segurança e transparência jurídica completas.
+
+
+6. CONFIABILIDADE E NAVEGAÇÃO APERFEIÇOADA NOS GUIAS DE AJUDA
+- Documentação Clara e Acessível: Todas as orientações, guias de utilização e manuais informativos passaram por revisão completa de links internos e referências, facilitando a consulta rápida sobre como utilizar filtros, personalizar cores, gerar gráficos e exportar relatórios de forma simples e intuitiva.
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 2026.11.2.0
+
+DESTAQUES DESTA VERSÃO
+
+Esta versão do Linceu Lighthouse introduz uma aceleração sem precedentes no desempenho de escaneamento e monitoramento de diretórios, um novo painel resumido de filtros diretamente na tela principal, controle total sobre a ordem de inserção das linhas na tabela de eventos, além de refinamentos visuais ergonômicos e respostas informativas automáticas com restauração de estado.
+
+A verificação de diretórios volumosos e o acompanhamento de alterações em tempo real agora operam de forma ultrarrápida, processando dezenas de milhares de arquivos em poucos segundos com fluidez absoluta, sem travamentos na interface. Na tela principal, o novo painel de filtros resumido permite pesquisar instantaneamente por texto, visualizar contadores dinâmicos para cada tipo de evento ocorrido e filtrar por extensões com apenas um clique. Além disso, o usuário pode configurar se os novos registros aparecem no topo ou no final da tabela, e desfrutar de painéis laterais com ajuste dinâmico perfeito, sem espaços vazios.
+
+
+NOVOS RECURSOS E MELHORIAS
+
+1. Desempenho Extremo de Escaneamento e Monitoramento
+- Aceleração revolucionária na leitura e no acompanhamento contínuo de arquivos, reduzindo o tempo de varredura completa de estruturas com mais de 30 mil itens para poucos segundos.
+- Interface gráfica totalmente responsiva e estável durante operações intensas de verificação, com consumo reduzido de processador e memória.
+
+2. Novo Painel de Filtros Resumido na Tela Principal
+- Acesso rápido aos principais critérios de filtragem posicionado diretamente acima dos botões de controle, dentro de uma moldura visual elegante.
+- Campo de busca instantânea por palavras ou partes de nomes de arquivos e pastas.
+- Contadores dinâmicos que mostram em tempo real a quantidade de eventos por tipo de operação (Adicionado, Modificado, Excluído, Renomeado, Movido e Escaneado), zerando apenas o valor do filtro desmarcado.
+- Seleção direta por extensões de arquivo e botões práticos para abrir o diálogo de filtros avançados ou limpar os dados exibidos.
+
+3. Controle de Exibição do Painel de Filtros Resumido
+- Nova opção disponível no menu "Configurações > Filtros > Exibir Painel de Filtros Resumido", permitindo ao usuário mostrar ou ocultar esse painel conforme a sua necessidade de espaço de trabalho.
+
+4. Ordem de Inserção de Linhas Personalizável
+- Nova configuração no menu "Configurações > Ordem das Linhas" que permite definir de forma independente se novos eventos de escaneamento ou monitoramento são inseridos no topo da tabela (itens mais recentes primeiro) ou no final (ordem sequencial original).
+
+5. Redimensionamento Visual Dinâmico e Sem Espaços Vazios
+- Ajuste automático da largura mínima das molduras laterais calculado com base no tamanho real dos textos e contadores exibidos, eliminando espaços vazios desnecessários e mantendo a tabela de eventos perfeitamente alinhada e justa.
+
+6. Botão de Alternância Adaptativo
+- O botão vertical para recolher ou expandir a barra lateral adapta seu rótulo automaticamente: exibe "Recolher/Expandir Painel de Controle" quando ambos os painéis estão ativos, e "Recolher/Expandir Painel de Ações" quando apenas as ações estão visíveis.
+
+7. Mensagens Informativas Temporárias com Restauração Automática
+- Mensagens de confirmação de limpeza de dados e redefinição de contadores exibidas no topo da tabela permanecem visíveis por 5 segundos e desaparecem automaticamente, restaurando com fidelidade o status anterior do diretório e do monitoramento.
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 2026.10.21.0
+
+DESTAQUES DESTA VERSÃO
+
+Esta versão do Linceu Lighthouse introduz uma nova modalidade de operação por linha de comando para auditorias diretas pelo terminal, otimiza o pacote de recursos visuais com gráficos em alta resolução mais leves e rápidos, consolida a estabilidade geral do monitoramento e formaliza termos claros de uso e liberdade sob licença de código aberto.
+
+A nova ferramenta de console permite auditar pastas, acompanhar atividades e verificar a integridade de arquivos de forma totalmente automatizada, sendo ideal para scripts agendados e rotinas que dispensam o uso da interface gráfica. Além disso, o pacote do aplicativo foi aliviado com a remoção de itens gráficos antigos e redundantes, mantendo uma inicialização mais veloz e imagens com nitidez cristalina em telas modernas.
+
+
+NOVOS RECURSOS E MELHORIAS
+
+1. Ferramenta Autônoma de Linha de Comando (Terminal)
+- Nova opção para executar auditorias, inspeções de arquivos e monitoramento de pastas diretamente pelo prompt de comando ou terminal, sem necessidade de abrir a interface visual.
+- Perfeita para rotinas automatizadas, tarefas agendadas do sistema e relatórios automáticos de integridade.
+- Apresentação clara de resultados diretamente na tela, com suporte a filtros e níveis de detalhe personalizáveis.
+
+2. Otimização Visual e Inicialização Mais Ágil
+- Limpeza e modernização do pacote de elementos gráficos, eliminando versões obsoletas e mantendo exclusivamente ilustrações e ícones em alta definição.
+- Inicialização mais rápida e redução do consumo de memória e espaço de armazenamento.
+- Renderização visual impecável e consistente em monitores com diferentes escalas e resoluções.
+
+3. Esclarecimento de Licenciamento e Proteção aos Usuários
+- Transparência total sobre a licença de código aberto que garante liberdade para uso pessoal, modificação e estudo do aplicativo.
+- Orientações claras que protegem os usuários contra versões não autorizadas ou comercializadas indevidamente por terceiros, resguardando a integridade das distribuições oficiais.
+
+4. Estabilidade Contínua no Acompanhamento de Pastas
+- Maior consistência durante longas sessões de verificação contínua e processamento de grandes estruturas de pastas.
+- Aperfeiçoamento na atualização automática de informações do sistema e sincronização de dados operacionais.
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 2026.9.28.0
+
+DESTAQUES DESTA VERSÃO
+
+Esta versão do Linceu Lighthouse aprimora a estabilidade, a segurança local e a facilidade de uso do aplicativo, trazendo uma experiência mais ágil e segura no acompanhamento diário de arquivos e pastas.
+
+O histórico de sessões agora é carregado de forma suave em segundo plano, evitando qualquer travamento ou congelamento da janela mesmo quando houver dezenas de milhares de eventos registrados. A área de quarentena e recuperação de arquivos foi totalmente aprimorada: as tabelas são atualizadas sem piscar a tela e mantêm o item selecionado e a posição da barra de rolagem exatamente onde o usuário deixou.
+
+Além disso, a restauração de arquivos agora permite escolher a pasta de destino desejada e realiza uma verificação automática de integridade para assegurar que os arquivos recuperados estejam intactos. A central de alertas classifica as ocorrências por níveis claros de prioridade, facilitando a tomada de decisão rápida e segura.
+
+
+NOVOS RECURSOS E MELHORIAS
+
+1. Sessões em Tempo Real Mais Rápidas e Fluidas
+- O histórico de sessões de monitoramento é carregado diretamente em segundo plano, garantindo que o aplicativo permaneça responsivo e pronto para uso a qualquer instante.
+- Adição de indicador visual que informa quando a lista de sessões está sendo consultada.
+- Dicas flutuantes ao passar o mouse sobre os resumos de diretórios, permitindo visualizar com facilidade todos os caminhos monitorados na mesma sessão.
+- Botão de atualização rápida para conferir novos blocos de eventos sem precisar fechar a janela.
+
+2. Quarentena Inteligente e Atualização Suave
+- As tabelas de quarentena e versões protegidas foram aperfeiçoadas para atualizar de modo silencioso e sem tremulação visual na tela.
+- A seleção atual do usuário, a posição da barra de rolagem e a ordem das colunas são preservadas durante a chegada de novos eventos.
+- Botão direto para abrir a pasta onde o arquivo isolado se encontra, permitindo inspecioná-lo rapidamente no Explorador de Arquivos do Windows.
+
+3. Restauração Segura de Arquivos com Verificação Automática
+- Nova opção de escolha de destino na recuperação: o usuário pode restaurar o arquivo em sua pasta original ou selecionar uma pasta alternativa e segura para verificação.
+- Conferência automática de integridade no momento da restauração, confirmando que o conteúdo recuperado é idêntico à cópia de segurança guardada.
+- Mensagens claras e objetivas confirmando o sucesso da operação de restauração.
+
+4. Central de Alertas Organizada por Nível de Atenção
+- Apresentação dos alertas classificados em quatro níveis objetivos de atenção: Baixo, Médio, Alto e Crítico.
+- Identificação imediata das situações prioritárias, permitindo agir rapidamente sobre os avisos mais importantes.
+- Exibição clara dos motivos que geraram cada alerta, do nome do arquivo envolvido e da pasta correspondente.
+- Atualização contínua dos avisos sem interromper o monitoramento em andamento.
+
+5. Gerenciamento Prático de Múltiplos Diretórios
+- Facilidade para adicionar e remover pastas monitoradas em perfis organizados e salvos no próprio computador.
+- Possibilidade de auditar e proteger diferentes pastas e unidades de disco simultaneamente.
+- Resumo claro com total de pastas ativas e caminho principal em uso.
+
+6. Manual e Ajuda Integrados em 6 Idiomas
+- O Manual do Usuário presente dentro do aplicativo foi ampliado com instruções detalhadas, passo a passo, sobre como operar todas as novas ferramentas.
+- Conteúdo completamente traduzido e revisado em seis idiomas: Português, Inglês, Espanhol, Francês, Italiano e Alemão.
+- Navegação aprimorada com atalhos diretos para cada assunto e fluxo recomendado de utilização.
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 2026.8.25.0
+
+DESTAQUES DESTA VERSÃO
+
+Esta versão consolidada do Linceu Lighthouse reúne um conjunto abrangente de avanços em desempenho, precisão de monitoramento, fidelidade estatística, usabilidade, documentação internacionalizada, segurança e privacidade estritamente local.
+
+O sistema de monitoramento em tempo real foi aprimorado para suportar grandes volumes de dados e alterações em massa (inclusões, modificações, exclusões individuais contínuas, renomeações e movimentações sem eventos duplicados), garantindo a extração instantânea de mais de 30 categorias de metadados para cada item reportado.
+
+As rotinas de limpeza de dados foram totalmente aperfeiçoadas: ao solicitar a limpeza da tabela ou do banco de dados, o aplicativo encerra processos em segundo plano, remove arquivos residuais e recria instantaneamente os arquivos de armazenamento em seu estado inicial compacto, liberando fisicamente 100% do espaço livre em disco em tempo de execução.
+
+Os 17 gráficos estatísticos ganharam renderização otimizada para grandes massas de dados, animações preservadas, camadas visuais refinadas com eixos legíveis e capacidade de destacar individualmente qualquer ponto mesmo em áreas de alta densidade. O aplicativo passou a permitir a abertura direta de arquivos através dos programas padrão do Windows, com diálogo de escolha para múltiplas opções e tradução intuitiva de tipos MIME.
+
+O Manual do Usuário e toda a documentação foram modernizados com barra de navegação rápida e seções expansíveis ("Manual Resumido" e "Manual Completo") em seis idiomas (Português, Inglês, Espanhol, Francês, Italiano e Alemão). A segurança e privacidade foram integralmente consolidadas no modelo 100% local ("Local-First"), sem envio de dados, sem telemetria e com políticas de privacidade e termos legais completamente atualizados e sincronizados. Por fim, a plataforma base do sistema e as ferramentas de compilação foram elevadas para suas versões mais modernas, garantindo estabilidade e longevidade.
+
+
+NOVOS RECURSOS E MELHORIAS
+
+1. Monitoramento de Alta Performance e Extração de Metadados
+- Monitoramento em tempo real altamente fluido e resistente a alterações rápidas e intensas no mesmo diretório.
+- Processamento aprimorado de exclusões massivas, exibindo cada arquivo excluído de forma individual, contínua e sem atrasos em lote.
+- Desempenho de operações de movimentação e renomeação equiparado à velocidade do escaneamento inicial.
+- Extração de metadados completos mantida para todas as operações, acompanhando o evento no exato momento em que ele surge na tabela.
+- Auditoria temporal completa de pastas e diretórios, incluindo extração determinística das datas de criação, modificação e último acesso.
+- Reconhecimento aprimorado e tratamento de arquivos associados a bancos de dados (".db-shm" e ".db-wal") e atalhos (".lnk"), reduzindo ruídos e falsos eventos adicionados.
+- Comportamento estável e constante da tabela de eventos ao receber milhares de registros em curtos intervalos.
+
+2. Limpeza e Restauração Dinâmica de Armazenamento
+- Mecanismo completo de redefinição de dados: ao acionar a limpeza da tabela ou banco de dados, tarefas em segundo plano são descartadas e o banco é recriado do zero no formato limpo original.
+- Liberação física e instantânea de todo o espaço em disco ocupado por eventos anteriores, devolvendo o espaço diretamente ao sistema operacional.
+- Eliminação definitiva de arquivos auxiliares e temporários de gravação ("-wal" e "-shm"), garantindo um ambiente limpo desde a primeira utilização.
+- Proteção de concorrência que impede a gravação de novos eventos enquanto a redefinição de armazenamento é processada.
+
+3. Visualizações Gráficas e Estatísticas Avançadas
+- Aceleração expressiva na renderização dos gráficos estatísticos ao lidar com grandes volumes de dados (distribuição por operação, tipo de arquivo, hora do dia, categoria de tamanho, linha do tempo e dispersão).
+- Preservação total de efeitos de animação e transições visuais nos gráficos otimizados.
+- Interatividade completa em gráficos de dispersão: todos os pontos plotados podem ser destacados e inspecionados, inclusive em regiões densas.
+- Calibração de camadas visuais: superfícies de dados translúcidas permitem visualizar as linhas de escala e eixos por baixo, enquanto pontos de dados permanecem destacados e nítidos.
+- Legibilidade aprimorada das réguas de escala e eixos de coordenadas sem comprometer o design dos gráficos.
+
+4. Integração com o Windows e Abertura de Arquivos
+- Abertura de qualquer arquivo reportado na tabela através do aplicativo correspondente do Windows, sem restrição a visualizadores de texto.
+- Diálogo visual de seleção de aplicativo caso haja mais de um programa associado no sistema operacional.
+- Coluna MIME aprimorada: exibição do tipo de conteúdo em linguagem clara e no idioma ativo da interface, mantendo a identificação técnica entre parênteses.
+
+5. Privacidade Estrita e Segurança 100% Local (Zero Telemetria)
+- Consolidação definitiva da arquitetura local ("Local-First"): o aplicativo não utiliza telemetria, não monitora o comportamento do usuário e não transmite relatórios de diagnóstico a servidores remotos.
+- Diagnósticos, relatórios forenses, alertas e histórico de sessões operam e permanecem exclusivamente no computador do usuário.
+- Atualização completa e alinhamento das Políticas de Privacidade e Termos de Licença em todos os 6 idiomas oficiais para a versão 2026.8.25.0.
+- Eliminação de qualquer dependência externa ou configuração de rede para o módulo de segurança e proteção.
+
+6. Manual do Usuário e Documentação Multilíngue Completa
+- Toda a documentação e manuais do usuário traduzidos e sincronizados em 6 idiomas: Português do Brasil, Inglês, Espanhol, Francês, Italiano e Alemão.
+- Barra de navegação rápida no topo dos manuais com links de alternância imediata de idioma e localização de tópicos.
+- Sistema de leitura interativo com blocos expansíveis e recolhíveis, possibilitando alternar entre o "Manual Resumido" para consultas rápidas e o "Manual Completo" para orientações detalhadas.
+- Padronização de terminologias e descrições das ferramentas em todos os idiomas.
+
+7. Interface, Busca e Ferramentas do Sistema
+- Sistema de busca integrado nas janelas "Sobre" e "Manual", permitindo navegar entre resultados usando a tecla Enter sem fechar a janela.
+- Barra de pesquisa localizada automaticamente de acordo com o idioma da interface.
+- Estabilidade visual aprimorada e ajuste de espaçamento na janela "Sobre" durante o redimensionamento.
+- Novo utilitário visual para conferência e gerenciamento de versões em abas temáticas, com sincronização automática de versões e datas em um clique e validação de integridade.
+- Atualização e sincronização dos instaladores oficiais para Windows, com seleção de idioma inicial, termos correspondentes e atalhos organizados.
+- Sincronização instantânea entre a tabela principal, indicadores de status, painéis de filtros e contadores após operações de limpeza.
+
+8. Modernização Estrutural e Plataforma de Construção
+- Atualização da plataforma base do sistema (Qt 6.11.1) e de seus pacotes integrados de desenvolvimento.
+- Atualização das ferramentas de compilação e kits de desenvolvimento do Windows para versões mais recentes.
+- Otimização do utilitário de compilação de traduções e das rotinas de empacotamento, resultando em executáveis mais compactos, ágeis e previsíveis.
+
+
+CORREÇÕES EFETUADAS
+
+- Corrigida a retenção indevida do tamanho dos arquivos de dados no disco após a execução dos comandos "Limpar Tabela, Banco de Segurança e de Dados" e "Limpar banco de dados".
+- Corrigido o fechamento seguro de todos os serviços de gravação em segundo plano antes do processo de redefinição dos arquivos.
+- Corrigida a sincronização dos contadores e estados da interface após o primeiro monitoramento realizado na máquina.
+- Corrigidas divergências nas versões e datas das políticas de privacidade em múltiplos idiomas.
+- Corrigidas inconsistências e divergências de termos entre os manuais e os textos exibidos na interface em diferentes idiomas.
+- Corrigida a formatação de datas e numerações em documentos informativos para respeitar o padrão de cada região.
+- Corrigida a identificação da versão do aplicativo nas janelas informativas e telas de documentação interna.
+- Corrigidas eventuais falhas na localização de pacotes de tradução durante a geração do aplicativo executável.
+- Corrigida a organização de pastas temporárias para evitar mistura entre arquivos gerados em compilações anteriores e novas entregas.
+- Corrigida a extração de datas de criação, modificação e acesso para pastas, subpastas e diretórios filhos.
+- Corrigida a abertura de arquivos com extensões desconhecidas ou não-texto.
+- Corrigidas inconsistências na tradução de tipos MIME em idiomas secundários.
+- Corrigido um problema em que pressionar Enter no campo de busca das janelas "Sobre" e "Manual" fechava a janela aberta.
+- Corrigido o espaçamento excessivo entre o texto de descrição e a barra de pesquisa na janela "Sobre".
+- Corrigido um pequeno ponto branco que podia aparecer no canto superior esquerdo da interface, entre a barra de menus e a área principal.
+- Corrigido um problema em que os textos dos arquivos de apoio não apareciam na janela "Sobre" ao executar o aplicativo gerado.
+- Corrigido um problema em que textos da interface podiam aparecer sem tradução no executável final.
+- Corrigido um problema em que arquivos ".db-shm" e ".db-wal" podiam gerar eventos "Adicionado" indevidos ao renomear ou mover arquivos ".db".
+- Corrigida a ocorrência de eventos duplicados ou redundantes para arquivos auxiliares criados durante a leitura de bases de dados.
+- Corrigida a identificação do tipo de arquivo ".lnk", que podia aparecer como "Executável" em vez da extensão correta.
+- Corrigida a identificação dos tipos ".db-shm" e ".db-wal", que podiam constar como "Desconhecido".
+- Corrigida a lentidão acentuada e o agrupamento atrasado ao processar exclusões massivas no monitoramento.
+- Corrigidos problemas de sobreposição de camadas em gráficos estatísticos e perda de desempenho com grandes volumes de dados.
+- Corrigida a interação de destaque de pontos em gráficos de dispersão para responder com precisão em todas as áreas plotadas.
+
+
+RESULTADO PARA O USUÁRIO
+
+- Monitoramento em tempo real mais rápido, estável, fluído e com zero duplicidade de eventos.
+- Metadados completos e auditoria temporal precisa para arquivos e pastas.
+- Liberação real e imediata de espaço em disco ao acionar a limpeza de registros.
+- Gráficos estatísticos interativos, nítidos, ágeis e de fácil interpretação.
+- Abertura direta de qualquer arquivo com o aplicativo apropriado do sistema operacional.
+- Manual do usuário e documentação completos, modernos e acessíveis em 6 idiomas.
+- Garantia absoluta de privacidade e segurança com funcionamento 100% local e sem telemetria.
+- Interface ágil, polida, intuitiva e em perfeita sintonia com o estado real do sistema.
+- Instaladores e executáveis mais leves, confiáveis e fáceis de usar.
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 2026.4.27.0
+
+DESTAQUES DESTA VERSÃO
+
+Esta atualização reúne melhorias recentes do Linceu Lighthouse, tornando a janela “Estatísticas” mais confiável, especialmente em configurações com dois monitores. Também aprimora a organização das janelas, revisa textos do aplicativo e mantém os gráficos mais nítidos.
+Além disso, há melhorias no monitoramento em tempo real, proporcionando uma interface mais estável e fluida, sobretudo em cenários com grande volume de arquivos e alterações rápidas.
+A visualização dos fluxogramas estatísticos também foi aprimorada, resultando em diagramas mais limpos, legíveis e estáveis, mesmo com grandes quantidades de dados.
+Por fim, foram realizados ajustes no comportamento das janelas auxiliares em relação à tela principal, tornando a navegação mais previsível, organizada e confortável no uso diário.
+Consolida a infraestrutura de compilação, empacotamento e preparação de ambiente do Linceu Lighthouse. O projeto passa a estar mais bem organizado para builds Qt6 com MinGW e MSVC, com geração de executáveis implantáveis, instaladores versionados e tarefas de desenvolvimento mais diretas no VS Code.
+Foca estabilidade do monitoramento em tempo real, consistência dos eventos renomeados e movidos, desempenho da escrita em banco e melhorias de usabilidade em menus, segurança e estatísticas. Também adiciona configuração de pop-ups de segurança por limiar, tamanho do resumo e cooldown, além de ajustes de inicialização gráfica para diferentes ambientes OpenGL.
+
+PRINCIPAIS ALTERAÇÕES
+
+- A janela "Estatísticas:" abre de forma mais previsível no monitor em uso.
+- A tela principal volta ao primeiro plano com mais naturalidade quando é ativada.
+- A janela "Estatísticas:" respeita melhor a ordem das demais janelas quando deixa de ser a janela ativa.
+- Gráficos e diagramas foram ajustados para manter linhas, curvas, círculos e textos mais suaves.
+- Textos de ajuda, documentação, avisos, notas de lançamento e janela "Sobre" foram revisados.
+- As informações exibidas ao usuário ficaram mais consistentes com a versão atual do aplicativo.
+- Monitoramento de adição, exclusão, renomeação e movimentação de arquivos mais preciso, com menor chance de registros repetidos em sequência.
+- Pausar, retomar e encerrar análises ficou mais confiável, com atualização de status mais clara durante o processo.
+- Tabela principal com atualização mais ágil em listas grandes, mantendo melhor consistência de ordenação, cores e informações exibidas.
+- Mudança de idioma mais consistente em menus, tabela, manual, ajuda e estatísticas, sem interromper o uso.
+- O gráfico "Fluxo de Tipo de Arquivo por Diretório" agora reaproveita o mesmo diretório quando vários tipos/extensões apontam para o mesmo caminho absoluto.
+- Esse mesmo gráfico agora limita automaticamente a representação para os 10 tipos/extensões mais recentes e os 10 diretórios mais recentes.
+- A área de plotagem dos diagramas Sankey foi ajustada para se adaptar melhor ao volume de legendas e permitir rolagem quando necessário.
+- As janelas Sobre, Manual de Utilização e Ajuda agora respeitam melhor a janela ativa e deixam de permanecer à frente quando a tela principal volta ao foco.
+- A navegação entre a tela principal, a janela de seleção de cores e o seletor avançado ficou mais natural, mantendo a janela escolhida pelo usuário em primeiro plano.
+- A ordem visual das janelas abertas ficou mais clara, facilitando o trabalho com várias telas ao mesmo tempo.
+- Versão do aplicativo e dos instaladores atualizada para 2026.4.22.0.
+- CMake configurado para C++17, Qt6 e módulos Qt Core, Gui, Widgets, Sql, Xml, Concurrent, OpenGL, OpenGLWidgets, Quick e Qml.
+- Detecção e seleção de instalação Qt6 no Windows aprimoradas, incluindo limpeza de variáveis de cache Qt antigas antes de configurar o projeto.
+- Diretórios de implantação separados para as variantes MinGW e MSVC.
+- Etapa pós-build com `windeployqt` para copiar dependências Qt, assets, traduções da aplicação e traduções Qt para o diretório implantável.
+- Presets CMake adicionados para configurar e compilar Qt6 MinGW Debug, Qt6 MSVC Debug e Qt6 MSVC Release.
+- Configurações do VS Code ajustadas para usar CMake Presets, CMake Tools e IntelliSense C/C++ compatível com MinGW e MSVC.
+- Tarefas do VS Code adicionadas para compilar, executar e compilar+executar as variantes MinGW e MSVC.
+- Tarefas adicionais incluídas para compilar e executar o mock `VersionEditor`.
+- Scripts Inno Setup atualizados para gerar instaladores MinGW e MSVC com nome de saída versionado.
+- Script unificado do Inno Setup capaz de compilar as duas variantes ou apenas uma variante informada por `BuildVariant`.
+- Instalador configurado com seleção de idioma do aplicativo, arquivos About/EULA por idioma, opção de atalho na área de trabalho e execução pós-instalação.
+- Criação de `language_config.json` durante a instalação para registrar o idioma inicial escolhido.
+- Remoção dos dados locais da aplicação durante a desinstalação.
+- Script de limpeza adicionado para remover artefatos regeneráveis de build e saídas geradas do projeto.
+- A limpeza foi protegida para atuar apenas nos diretórios permitidos `build_qt6_mingw` e `build_qt6_msvc`, com suporte a simulação por `-WhatIf`.
+- Inicialização e renderização: fluxo de bootstrap com fallback via splash, ajuste automático do diretório de trabalho, definição de AppUserModelID no Windows, registro de tipos QML e seleção de modo OpenGL por LINCEU_OPENGL_MODE (auto, desktop, angle e software).
+- Robustez visual: formato OpenGL padrão com double buffer e antialiasing mínimo para maior previsibilidade de renderização.
+- Ícones e assets: resolução de ícones com múltiplos caminhos de fallback para cenários de build e deploy.
+- Monitoramento de arquivos: leitura nativa com ReadDirectoryChangesW usando buffer de 16 MB e enfileiramento em lote.
+- Processamento de eventos: consumo do buffer em ciclos limitados (512 eventos), com reinserção segura quando há pausa ou interrupção.
+- Renomeação e movimentação: heurísticas aprimoradas para casar registros antigo e novo por diretório e nome base, com classificação mais confiável entre op_renamed e op_moved.
+- Pipeline de notificação: inicialização tardia e segura do sistema de eventos da interface para reduzir perdas em transições de estado.
+- Persistência: writer assíncrono com thread dedicada, gravação em lote e encerramento ordenado.
+- Ajustes SQLite: uso de WAL, synchronous NORMAL, temp_store em memória, mmap, wal_autocheckpoint e busy_timeout para reduzir contenção.
+- Atualização da interface: envio de eventos para a UI em batches (até 512 por flush), com fallback para inserção unitária quando necessário.
+- Tabela e idioma: localizador fixo por idioma com cache para tradução mais consistente de operações, metadados e campos de segurança.
+- Segurança: novo fluxo para configurar pop-ups por limiar, máximo de linhas e cooldown, com persistência em security/security_ui.ini.
+- Menus e navegação: menus persistentes com comportamento de hover e fechamento mais previsível e reconstrução de menu após recarga de traduções.
+- Estatísticas: persistência de seleção de gráficos, validação do banco em modo leitura, espera do writer antes da leitura e posicionamento do diálogo na tela ativa.
+- Layout principal: recolher e expandir o painel lateral de controles com reajuste automático de splitter e tabela.
+
+MELHORIAS IMPLEMENTADAS
+
+- Menor chance de perda ou duplicação de eventos em picos de atividade.
+- Menor impacto da escrita no banco sobre a responsividade da interface.
+- Notificações de segurança mais úteis e menos ruidosas por agregação e cooldown.
+- Navegação de menus e painéis mais estável em uso contínuo.
+- Mudança de idioma mais consistente na tabela e nos menus.
+
+ERROS CORRIGIDOS
+
+- Corrigido um problema em que a janela "Estatísticas:" podia ficar branca, travar ou fechar o aplicativo ao ser aberta em um segundo monitor.
+- Corrigidos comportamentos em que janelas auxiliares podiam ficar em uma ordem visual inesperada.
+- Corrigidas referências antigas em documentos, avisos e telas informativas.
+- Corrigidas inconsistências em textos exibidos na janela "Sobre" e nas notas do aplicativo.
+- Corrigido um cenário em que eventos recentes podiam demorar para aparecer na tabela.
+- Corrigidas inconsistências visuais em janelas auxiliares durante ações simultâneas.
+- Corrigidos travamentos ocasionais ao finalizar escaneamentos extensos.
+- Corrigido um problema em que o gráfico "Fluxo de Tipo de Arquivo por Diretório" podia ficar excessivamente grande e difícil de interpretar.
+- Corrigido um problema em que as legendas do último nível no gráfico "Árvore de Diretórios" podiam ser cortadas na borda direita.
+- Corrigido um problema em que janelas auxiliares podiam continuar à frente da tela principal mesmo após a troca de foco.
+- Corrigido um problema em que as janelas de seleção de cores não eram encerradas junto com a aplicação principal.
+- Corrigido um comportamento em que mais de uma janela podia voltar ao primeiro plano ao mesmo tempo durante a escolha de cores.
+- Correção de cenários em que renomeações e movimentações podiam ser classificadas incorretamente.
+- Correção de cenários com atraso de atualização visual da tabela em cargas altas.
+- Correção de inconsistências de ícone em contextos com diretórios de execução diferentes.
+- Correção de instabilidades de renderização em ambientes OpenGL heterogêneos por seleção explícita de modo.
+- Correção de notificações de segurança sem limitação configurável de frequência e resumo.
+
+OBSERVAÇÕES
+
+- Esta versão foca a confiabilidade do fluxo de build, deploy e empacotamento no Windows.
+- Os ajustes facilitam alternar entre MinGW e MSVC sem misturar artefatos gerados.
+- A limpeza de build foi desenhada para remover apenas itens regeneráveis e preservar arquivos de origem.
+- Esta versão prioriza estabilidade operacional, previsibilidade da interface e qualidade dos dados monitorados.
+- A base mantém compatibilidade com os fluxos atuais de build e deploy em Qt6 (MinGW e MSVC).
+
+
+_________________________________________________
+
+
+Tipo de lançamento: refatoração estrutural completa da base Python/PySide6 para C++14/Qt6
+Projeto de origem funcional: Linceu Lighthouse (implementação original em Python)
+
+OBJETIVO DESTA RELEASE
+
+Esta release consolida a migração do Linceu Lighthouse para uma base nativa em C++/Qt6, preservando a organização funcional do projeto original em Python e reimplementando a aplicação como binário desktop compilado, sem dependência de interpretador Python, ambiente virtual ou runtime distribuído por pacotes Python.
+
+O foco desta entrega não foi apenas "portar" telas e fluxos. O trabalho envolveu:
+- reescrita da camada de bootstrap da aplicação;
+- recompilação da interface sobre Qt Widgets, motor gráfico nativo (`source::charts_lgpl`) com Qt OpenGL/Qt Quick/QML e Qt SQL;
+- migração do pipeline de monitoramento e persistência;
+- reimplementação da extração de metadados em código nativo;
+- reescrita dos fluxos de exportação, internacionalização, filtros, estatísticas e configurações persistidas;
+- estabilização de threads, filas, caches e integração com APIs nativas do Windows.
+
+ESCOPO TÉCNICO CONSOLIDADO
+
+Base Python de referência:
+- 407 módulos `.py` na árvore `source/`.
+- 234 entradas não vazias em `requirements.txt`.
+
+Base C++ desta release:
+- 380 arquivos `.cpp` e 380 arquivos `.h` na árvore `source/`.
+- distribuição por camada:
+  - `source/services`: 162 `.cpp` + 162 `.h`
+  - `source/ui`: 126 `.cpp` + 126 `.h`
+  - `source/gui`: 42 `.cpp` + 42 `.h`
+  - `source/tools`: 23 `.cpp` + 23 `.h`
+  - `source/data`: 19 `.cpp` + 19 `.h`
+  - `source/utils`: 5 `.cpp` + 5 `.h`
+  - `source/locale`: 1 `.cpp` + 1 `.h`
+
+Correspondência entre as duas bases:
+- 379 nomes de módulos coincidem entre Python e C++ quando normalizados por caixa e underscores.
+- A divergência residual identificada é intencional:
+  - novo módulo de adaptação `gtab_43_AtualizarCabecalhosBridge`;
+  - módulo Python legado `gtab_43_atualizar_cabecalhos`;
+  - arquivos `__init__.py`, inexistentes na arquitetura C++.
+
+Em termos práticos, a refatoração preservou quase integralmente a decomposição funcional da implementação original, trocando o runtime e a tecnologia de execução sem desmontar a arquitetura lógica do sistema.
+
+PRINCIPAIS ALTERAÇÕES ARQUITETURAIS
+
+1. Migração de plataforma e cadeia de build
+- A aplicação deixou de depender de Python/PySide6 e passou a ser compilada como executável C++14.
+- O build foi consolidado em `CMakeLists.txt`, com resolução automática de instalações Qt6 no Windows e vinculação explícita dos módulos:
+  - `Qt::Core`
+  - `Qt::Gui`
+  - `Qt::Widgets`
+  - `Qt::Sql`
+  - `Qt::Xml`
+  - `Qt::Concurrent`
+  - `Qt::OpenGL`
+  - `Qt::OpenGLWidgets`
+  - `Qt::Quick`
+  - `Qt::Qml`
+- A integração nativa do Windows passou a incluir bibliotecas de sistema para assinatura digital e metadados de executáveis:
+  - `wintrust`
+  - `version`
+  - `crypt32`
+
+2. Bootstrap nativo da aplicação
+- `main.cpp` tornou-se um ponto de entrada mínimo, delegando a inicialização para `source::iniciar_aplicacao`.
+- `src_01_InicializadorMain.cpp` introduziu um bootstrap robusto com:
+  - ajuste automático do diretório de trabalho (`QDir::setCurrent`);
+  - definição de `AppUserModelID` no Windows;
+  - inicialização opcional via `SplashAppStarter`;
+  - fallback seguro para inicialização direta do `QApplication`;
+  - carga de ícone com diagnóstico e fallback;
+  - inicialização eager do `DatabaseWriter` quando o caminho do banco já está disponível.
+
+3. Preservação da segmentação do projeto original
+- A refatoração manteve a separação por domínios:
+  - `gui` para interface principal e widgets estruturais;
+  - `services` para observação, banco, metadados e tabela;
+  - `ui` para menus, botões, eventos, diálogos e internacionalização;
+  - `tools` para filtros;
+  - `data` para estatísticas e gráficos;
+  - `utils` para caminhos, logs, ícones e licenciamento.
+- Isso reduz o custo cognitivo de manutenção e facilita rastrear a correspondência estrutural entre a base Python e a base C++.
+
+MONITORAMENTO DE ARQUIVOS E PIPELINE DE EVENTOS
+
+4. Monitoramento nativo do sistema de arquivos
+- O observador foi reimplementado em C++ usando APIs nativas do Windows, com destaque para:
+  - `CreateFileW`
+  - `ReadDirectoryChangesW`
+  - flags de notificação para nome, diretório, atributos, tamanho, última escrita, segurança e criação.
+- O pipeline monitora:
+  - adição;
+  - exclusão;
+  - modificação;
+  - renomeação;
+  - movimentação.
+
+5. Separação entre varredura inicial e monitoramento contínuo
+- O fluxo de inicialização do monitoramento foi desmembrado entre:
+  - `ScanWorker` em `QThread` para varredura inicial;
+  - thread dedicada de monitoramento em `std::thread`;
+  - thread dedicada de processamento de buffer de eventos.
+- Essa separação reduz a interferência entre a linha de base inicial, a captura em tempo real e a atualização da interface.
+
+6. Tratamento especializado de eventos complexos
+- A camada `GerenciamentoEventoMovido` introduz reconciliação específica para movimentações, incluindo:
+  - verificação de movimentação;
+  - remoção de exclusões transitórias;
+  - processamento de exclusões pendentes;
+  - reinjeção controlada na tabela.
+- A camada `GerenciamentoEventoModificado` aplica heurísticas e limpeza seletiva de cache para evitar retrabalho quando arquivos grandes ou formatos de processamento custoso são alterados.
+
+PERSISTÊNCIA, SQLITE E ESCRITA ASSÍNCRONA
+
+7. Banco de dados local consolidado em `monitoramento.db`
+- O estado operacional do monitoramento foi centralizado no banco SQLite persistente no caminho de configuração da aplicação.
+- A camada `BaseEvento` passou a operar com `QSqlDatabase` e `QSqlQuery`, com conexões dedicadas e nomes únicos de conexão para reduzir conflitos internos no Qt SQL.
+
+8. Escrita assíncrona com `DatabaseWriter`
+- Foi consolidado um writer assíncrono singleton em `gbank_20_db_writer`.
+- O writer utiliza:
+  - fila interna de eventos;
+  - `std::thread` própria;
+  - persistência em lote;
+  - espera controlada por timeout;
+  - parada ordenada no encerramento da aplicação.
+- Esse desenho reduz a contenção entre captura de evento, persistência e renderização da interface.
+
+9. Otimizações SQLite no runtime nativo
+- A base passou a aplicar `PRAGMA journal_mode=WAL`.
+- A base passou a aplicar `PRAGMA synchronous=NORMAL`.
+- Em fluxos específicos de reconciliação e operação em massa, há ajustes adicionais de sincronização para minimizar o custo de escrita e leitura.
+
+10. Correção de contenção e consistência
+- A refatoração endereçou uma classe inteira de problemas comuns em aplicações Python+SQLite sob carga:
+  - escrita síncrona na thread de UI;
+  - bloqueios por round-trip excessivo;
+  - instabilidade em cargas altas;
+  - competição entre leitura para a tabela e escrita de novos eventos.
+- O writer assíncrono, somado ao uso de conexões isoladas e busy timeout nos fluxos de leitura, melhora a previsibilidade operacional.
+
+TABELA, MODEL/VIEW E ESCALABILIDADE DA INTERFACE
+
+11. Migração progressiva para `QTableView` + `QAbstractTableModel`
+- O projeto introduziu `EventTableModel` (`gtab_47_EventTableModel`) como camada de dados nativa para streaming de eventos.
+- O modelo implementa:
+  - `rowCount`;
+  - `columnCount`;
+  - `headerData`;
+  - `data`;
+  - inserção incremental (`prepend_event`);
+  - append em lote;
+  - replace total;
+  - caches de rótulos e brushes.
+
+12. Compatibilidade transicional com `QTableWidget`
+- A migração não foi destrutiva. Vários fluxos ainda tratam tanto `QTableWidget` quanto `QTableView`.
+- Isso foi mantido para:
+  - reduzir regressões durante a portabilidade;
+  - preservar o fluxo legado de alguns componentes;
+  - permitir transição gradual de handlers, exportação e atualização visual.
+- Na prática, a release unifica o novo modelo nativo com pontes de compatibilidade para caminhos ainda legados.
+
+13. Coloração, tema e renderização visual
+- O pipeline de coloração da tabela foi reestruturado com:
+  - invalidação de cache de cores;
+  - atualização por coluna;
+  - aplicação em segundo plano quando necessário;
+  - delegates específicos para preservar o estado visual;
+  - ajuste da cor de seleção;
+  - monitoramento e aplicação do tema do Windows.
+
+14. Retradução e atualização de cabeçalhos
+- A refatoração inclui uma ponte específica para atualizar cabeçalhos (`gtab_43_AtualizarCabecalhosBridge`) e propagar novamente os textos após a mudança de idioma.
+- Isso atende à necessidade de manter a tabela coerente durante a troca de idioma, sem perder o mapeamento de colunas e sem destruir o estado visual salvo.
+
+EXTRAÇÃO DE METADADOS REESCRITA EM C++
+
+15. Pipeline de metadados modular
+- A camada `GerenciamentoMetadados` foi portada para 47 módulos especializados.
+- A extração cobre, entre outras famílias:
+  - código-fonte;
+  - imagens;
+  - áudio;
+  - vídeo;
+  - documentos;
+  - planilhas;
+  - apresentações;
+  - bancos de dados;
+  - executáveis;
+  - temporários;
+  - compactados;
+  - backups;
+  - logs;
+  - arquivos de configuração;
+  - formatos OLE;
+  - dados estruturados.
+
+16. Substituição de bibliotecas Python por análise nativa
+- A base Python dependia de um conjunto amplo de bibliotecas para documentos, planilhas, PDFs, multimídia e formatos empacotados.
+- A base C++ substitui essa dependência por análise nativa via Qt, STL e APIs do Windows, reduzindo a superfície de dependência em runtime externo.
+- O impacto direto é a eliminação da sobrecarga de importação dinâmica e da necessidade de distribuir dezenas de bibliotecas Python para cada categoria de arquivo.
+
+17. Metadados de executáveis com API nativa do Windows
+- A extração de executáveis passou a usar:
+  - `WinVerifyTrust` para verificação de assinatura;
+  - `GetFileVersionInfoW`;
+  - `VerQueryValueW`.
+- Isso melhora a fidelidade de dados como versão, descrição, empresa, produto e status de assinatura digital.
+
+18. Metadados de banco de dados e formatos estruturados
+- Arquivos SQLite e similares são identificados tanto por extensão quanto por header.
+- Quando aplicável, o sistema abre o arquivo via `QSQLITE` para enumerar tabelas e extrair informações estruturais.
+- Isso substitui abordagens anteriores dependentes de bibliotecas Python e reduz divergências entre classificação de tipo e leitura de conteúdo.
+
+ESTATÍSTICAS, GRÁFICOS E ANÁLISE VISUAL
+
+19. Geradores nativos de gráficos
+- A camada `data/GeradorEstatisticas` foi portada com 17 geradores especializados derivados de uma base comum.
+- O conjunto cobre, entre outros:
+  - pizza;
+  - barras;
+  - timeline;
+  - treemap;
+  - histograma;
+  - pareto;
+  - linha;
+  - boxplot;
+  - heatmap;
+  - scatter;
+  - Sankey;
+  - radar;
+  - árvore de diretórios.
+
+20. Renderização com motor gráfico nativo (LGPL), OpenGL e fallback raster
+- A base C++ renderiza gráficos com `source::charts_lgpl`, usando `WidgetChartView` (`QOpenGLWidget` + shaders), `QuickChartItem` (`QQuickItem` + `QSGNode`) e `RasterChartView` (`QPainter`) como fallback.
+- Os fluxos de gerar e regenerar gráficos foram separados, permitindo:
+  - abrir painel estatístico;
+  - atualizar títulos após mudança de idioma;
+  - regenerar gráficos existentes sem reiniciar toda a aplicação;
+  - salvar gráficos selecionados ou em lote.
+
+21. Processamento em segundo plano para estatísticas
+- O projeto inclui `GraficoWorker` em `QThread` para etapas pesadas do painel estatístico.
+- Esse desenho reduz o congelamento da UI ao gerar múltiplos gráficos sobre bases grandes.
+
+EXPORTAÇÃO E INTEROPERABILIDADE
+
+22. Exportação nativa sem pandas/openpyxl
+- A exportação foi reimplementada em C++ para:
+  - `.xlsx`
+  - `.csv`
+  - `.txt`
+  - `.json`
+  - `.xml`
+  - `.db`
+- O formato `.xlsx` passou a ser emitido por montagem manual da estrutura OpenXML:
+  - `[Content_Types].xml`
+  - `workbook.xml`
+  - `sheet1.xml`
+  - relações internas do pacote
+- Isso elimina a dependência de bibliotecas Python como pandas/openpyxl para exportação tabular.
+
+23. Exportação respeitando o estado da interface
+- O fluxo de exportação lida com:
+  - tabela baseada em widget;
+  - tabela baseada em model/view;
+  - colunas selecionadas;
+  - linhas selecionadas;
+  - colunas visíveis.
+- Esse comportamento preserva a aderência funcional ao fluxo original, com menor acoplamento ao tipo concreto da tabela.
+
+INTERNACIONALIZAÇÃO E ASSETS
+
+24. Internacionalização nativa do Qt mantida e fortalecida
+- O sistema continua com 6 idiomas:
+  - `pt_BR`
+  - `en_US`
+  - `es_ES`
+  - `fr_FR`
+  - `it_IT`
+  - `de_DE`
+- O carregamento de `.qm` foi refeito em C++ com `QTranslator`.
+- A preferência de idioma é persistida em `language_config.json`.
+
+25. Ferramenta nativa para compilar traduções
+- `source/locale/compile_translations.cpp` procura `lrelease` em:
+  - variável `LRELEASE`;
+  - variável `QT_LRELEASE`;
+  - executáveis no `PATH`;
+  - caminhos padrão de instalação do Qt no Windows.
+- O processo valida a geração dos arquivos `.qm` e reporta erro quando o fallback não é seguro.
+
+26. Carregamento centralizado de textos legais e documentação
+- A aplicação passou a carregar de `source/assets` os seguintes blocos textuais por idioma:
+  - About;
+  - History App;
+  - EULA;
+  - CLC;
+  - Privacy Policy;
+  - Notices;
+  - Release Notes.
+- Isso unifica distribuição, localização e exibição no diálogo "Sobre".
+
+INTERFACE, EXPERIÊNCIA DO USUÁRIO E FERRAMENTAS COMPLEMENTARES
+
+27. Splash screen e feedback de startup
+- O bootstrap inclui suporte a splash screen com barra de progresso e sequenciamento de inicialização.
+- A aplicação também registra diagnósticos de bootstrap, ajudando a identificar falhas de recurso, ícone, tradução ou banco.
+
+28. Painel de desempenho nativo
+- O painel de desempenho foi reescrito sobre o motor nativo `source::data::Charts`, usando `Qt::OpenGL`, `Qt::OpenGLWidgets`, `Qt::Quick` e `Qt::Qml`.
+- O painel monitora CPU, memória e disco em tempo real.
+- O sistema suporta destacar/desacoplar gráficos e reconstruir o mapeamento de abas e séries após mudanças de contexto.
+
+29. Estrutura de diretórios integrada
+- O widget de árvore de diretórios foi portado para C++ com menu de contexto e operações locais:
+  - copiar;
+  - cortar;
+  - colar;
+  - excluir;
+  - renomear;
+  - criar pasta;
+  - criar arquivo;
+  - abrir item.
+
+30. Configurações persistentes da experiência de uso
+- A release centraliza as preferências do usuário em arquivos JSON persistidos no caminho da aplicação, incluindo:
+  - `language_config.json`
+  - `colunas_config.json`
+  - `colunas_coloridas.json`
+  - `cores_config.json`
+- Isso mantém o estado entre execuções sem depender de serialização Python.
+
+MELHORIAS DE DESEMPENHO E CONCORRÊNCIA
+
+31. Uso combinado de `QThread`, `QtConcurrent`, `QThreadPool` e `std::thread`
+- A base C++ não depende de um único mecanismo de concorrência.
+- Cada subsistema passou a usar a ferramenta apropriada:
+  - `QThread` para workers integrados ao ciclo do Qt;
+  - `QtConcurrent::run` para processamento paralelo de tarefas discretas;
+  - `QThreadPool` para cenários como movimentação;
+  - `std::thread` para writer e monitoramento de baixo nível.
+
+32. Redução do custo de importação e inicialização
+- A remoção da stack Python elimina:
+  - inicialização do interpretador;
+  - resolução de pacotes em ambiente virtual;
+  - importação de 234 dependências em runtime.
+- O ganho exato depende do ambiente e do conjunto de arquivos monitorados, mas a arquitetura atual reduz substancialmente a complexidade do bootstrap.
+
+CORREÇÕES E ESTABILIZAÇÕES INCORPORADAS À REFATORAÇÃO
+
+33. Inicialização mais determinística
+- Correção do risco de inicialização em diretório de trabalho incorreto.
+- Correção do carregamento de ícone com fallback e diagnóstico.
+- Correção do momento de inicialização do writer do banco para evitar custo tardio em pico de eventos.
+
+34. Encerramento mais seguro
+- Correção do risco de encerramento com workers ainda ativos.
+- Inclusão de parada explícita do `DatabaseWriter`.
+- Inclusão de shutdown de executores, workers e threads auxiliares nos pontos de encerramento.
+
+35. Mudança de idioma com menos regressões
+- Inclusão de guarda contra reentrada em `set_idioma`.
+- Atualização de menus, diálogos, botões de detalhes, painel estatístico e cabeçalhos após mudança de idioma.
+- Persistência e recarga da preferência sem depender de infraestrutura Python.
+
+36. Correção de fluxos de exclusão e movimentação
+- Exclusões temporárias e exclusões pendentes agora possuem limpeza e reconciliação dedicadas.
+- Esse ajuste reduz falsos positivos em cenários em que mover e excluir se sobrepõem temporalmente.
+
+37. Correção de sincronização entre tabela e banco
+- Leituras da interface usam conexões separadas e, quando necessário, `QSQLITE_BUSY_TIMEOUT`.
+- Isso reduz falhas de leitura sob concorrência com gravação e melhora a consistência dos eventos mostrados ao usuário.
+
+38. Correção de invalidação de cache
+- Foram isolados pontos de invalidação para:
+  - cache de metadados;
+  - cache de cores;
+  - cache de traduções de operação;
+  - cache de diretórios relacionados.
+- Isso reduz a exibição de dados obsoletos após alteração de idioma, cor, metadado ou arquivo.
+
+39. Correção de integração visual no período de migração
+- A existência simultânea de caminhos `QTableWidget` e `QTableView` é intencional e funciona como camada de compatibilidade.
+- Isso evita regressão ampla enquanto o sistema conclui a transição definitiva para model/view.
+
+IMPACTO OPERACIONAL PARA O USUÁRIO E PARA A MANUTENÇÃO
+
+40. O que melhora para o usuário final
+- distribuição mais simples do executável;
+- menor dependência de ambiente Python;
+- inicialização mais previsível;
+- persistência local mais robusta;
+- gráficos e monitoramento executados em stack nativa;
+- exportação de dados sem bibliotecas externas de planilha.
+
+41. O que melhora para a manutenção técnica
+- espelhamento estrutural da base Python, facilitando a auditoria de paridade;
+- modularidade forte por responsabilidade;
+- build reprodutível via CMake;
+- menor superfície de dependência de terceiros em runtime;
+- melhor controle de threads, assets e configurações persistidas.
+
+RESTRIÇÕES E OBSERVAÇÕES IMPORTANTES
+
+42. Restrição de plataforma
+- Esta base C++ continua orientada ao Windows em pontos críticos do produto, especialmente:
+  - monitoramento de arquivos;
+  - assinatura digital de executáveis;
+  - integração visual e metadados de arquivos PE.
+
+43. Escopo desta nota
+- Esta nota documenta o marco técnico atual da refatoração C++ a partir da base Python.
+- O texto foi consolidado a partir da árvore real de código e da estrutura atual do projeto, e não apenas de um único commit ou de um changelog incremental curto.
+
+RESUMO FINAL
+
+Esta release transforma o Linceu Lighthouse de uma aplicação Python/PySide6 intensamente dependente de runtime externo em uma aplicação desktop nativa C++/Qt6, mantendo praticamente toda a decomposição funcional original e adicionando uma camada importante de robustez em:
+- build;
+- bootstrap;
+- monitoramento;
+- persistência;
+- exportação;
+- internacionalização;
+- metadados;
+- estatísticas;
+- encerramento;
+- compatibilidade de interface durante a transição.
+
+Em termos técnicos, o resultado é uma reescrita quase integral da plataforma de execução, com preservação da paridade funcional e fortalecimento dos pontos historicamente mais sensíveis do produto: concorrência, banco, retradução, tabela de eventos, reconciliação de operações de arquivo e persistência de configurações.
+
+
+_________________________________________________
+
+
+NOTAS DE LANCAMENTO antes da refatoração: Python/PySide6 - C++/Qt6
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 0.1.3.0:
+
+Nesta nova versão, foram implementadas as seguintes melhorias e funcionalidades:
+
+Melhorias
+- Interface: atualizações em textos e traduções para múltiplos idiomas, com ajustes no título do manual e consistência nas mensagens exibidas.
+- Manual integrado: índice navegável, correções de formatação e melhor sincronização entre o índice e o conteúdo exibido.
+- Ajuda e atalhos: reforma do painel de ajuda com listagem de atalhos, melhor apresentação e suporte a mudança de idioma em tempo real.
+- Inicialização: introdução de tela de carregamento com barra de progresso e log resumido para acompanhar o processo de startup.
+- Ícone do aplicativo: melhoria no carregamento de ícone, com fallback robusto e mensagens de diagnóstico quando inválido ou ausente.
+- Experiência de inicialização: redução de impactos durante importações pesadas, com feedback visual sobre módulos carregados.
+- Visualização de manual: painel dividido (índice + leitor) ajustável, melhor dimensionamento e comportamento de links/âncoras.
+- Robustez no shutdown: encerramento mais seguro de tarefas em segundo plano e workers para evitar recursos pendentes após fechar a aplicação.
+- Processamento em lote: maior resiliência ao extrair metadados em massa, melhor tratamento de erros e indicadores de progresso mais confiáveis.
+- Interface de tabelas: melhorias na ativação do modo model/view para exibição de eventos em streaming e menor probabilidade de inconsistência visual.
+
+Correções de bugs
+- Corrigido problema que causava falha ou travamento durante a inicialização em alguns cenários de tradução.
+- Corrigido comportamento onde diálogos (manual, ajuda, sobre) não atualizavam corretamente o texto ao trocar o idioma.
+- Corrigido vazamento/continuidade de threads que podiam ficar em execução após o encerramento da aplicação.
+- Corrigido falhas na configuração de atalhos que impediam a execução de ações rápidas em algumas plataformas.
+- Corrigido problema de carregamento do modelo de tabela em determinados cenários, evitando perda de eventos em streaming.
+- Corrigido edge-cases de carregamento de ícones que resultavam em ícones nulos ou ausência de ícone da janela.
+- Corrigido inconsistência na aplicação de cores de coluna e na opção de resetar cores, garantindo restaurar o estado esperado.
+- Corrigido casos em que o progresso do splash não refletia corretamente a sequência de importação de módulos.
+- Corrigido situações em que a escrita/uso do banco de dados não era inicializada de forma determinística ao abrir a aplicação.
+
+Observações
+- Logs e mensagens de diagnóstico foram reforçados para facilitar investigação de problemas em produção.
+- Recomenda-se atualizar para esta versão em ambientes de produção para se beneficiar das correções de estabilidade e melhorias de inicialização.
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 0.1.2.0:
+
+Neste lançamento foram realizadas otimizações de arquitetura e melhorias de desempenho focadas no processamento em streaming de eventos, gravação assíncrona e escalabilidade da interface.
+
+Melhorias principais
+- Gravação assíncrona e segura:
+  - Introduzido DatabaseWriter (serviço singleton) com fila interna, batching e thread dedicada.
+  - Ativação de PRAGMA journal_mode=WAL e synchronous=NORMAL para reduzir contenção de leitura/escrita.
+  - Escritas em lote (batch) para reduzir commits por item e melhorar throughput de I/O.
+
+- Inicialização eager do writer:
+  - DatabaseWriter é inicializado logo no startup da aplicação (iniciar_aplicacao), evitando custos de criação durante picos de eventos.
+
+- Streaming e atualização imediata da GUI:
+  - Eventos agora são enfileirados e a GUI é atualizada imediatamente usando QMetaObject.invokeMethod para chamadas seguras ao thread principal.
+  - Eventos “Excluído” passaram a usar o mesmo fluxo de streaming (sem round-trips obrigatórios ao DB), eliminando leituras desnecessárias e reduzindo latência.
+
+- Migração para Model/View:
+  - Substituição do QTableWidget por QTableView + QAbstractTableModel (EventTableModel) para escalabilidade de milhões de eventos.
+  - Inserção no modelo (prepend/append) é eficiente e a view é virtualizada, permitindo scroll e acompanhamento em tempo real sem travamentos.
+
+- Robustez e compatibilidade:
+  - Mecanismos de fallback mantidos: gravação direta no DB em caso de falha do writer; fallback de atualização de GUI compatível com API antiga.
+  - Parada ordenada do DatabaseWriter no encerramento da aplicação.
+
+Impacto no desempenho
+- Redução de contenção no SQLite durante cargas altas.
+- Maior responsividade da interface ao apresentar eventos (efeito "streaming" com latência reduzida).
+- Melhoria significativa para eventos "Adicionado", "Modificado" e "Escaneado".
+- Otimização específica para evento "Excluído": agora segue fluxo de streaming, reduzindo penalização anterior causada por leituras/consultas adicionais.
+
+Correções e ajustes
+- Evita extrações pesadas de metadados quando arquivo ausente (reduz custo de processamento em exclusões).
+- Logs adicionais para diagnosticar enfileiramento e fallback do DatabaseWriter.
+- Ajustes de segurança de threads e chamadas Qt (uso de invokeMethod com Qt.ConnectionType.QueuedConnection).
+
+Recomendações para o usuário/operador
+- Ajustar DatabaseWriter.batch_size e batch_timeout conforme perfil de carga (ex.: batch_size=200, batch_timeout=0.2).
+- Preferir definir idioma antes de iniciar monitoramento em cargas muito altas (conforme notas anteriores).
+- Recomenda-se uso de SSD e I/O rápido para melhor aproveitamento do batching.
+- Para latência visual extrema, considerar micro-lotes visuais (QTimer ~16ms) — disponível como opção futura.
+
+Observações finais
+- Estas mudanças priorizam throughput e responsividade sem sacrificar a consistência dos dados.
+- Se forem observadas regressões ou picos de latência, envie logs com nível DEBUG para análise (configuração em Preferências → Logs).
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 0.1.1.0:
+
+Nesta nova versão, foram implementadas as seguintes melhorias e funcionalidades:
+
+Melhorias principais
+- Melhorias na estrutura do código fonte: várias otimizações internas foram feitas para melhorar a eficiência e a manutenção do código.
+- Atualizações de dependências: bibliotecas e frameworks utilizados foram atualizados para suas versões mais recentes, garantindo melhor compatibilidade e segurança.
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 0.1.0.0:
+
+Nesta nova versão, foram implementadas as seguintes melhorias e funcionalidades:
+
+Melhorias principais
+- Mais confiável: o aplicativo passou por melhorias internas importantes que reduzem travamentos e tornam o monitoramento de pastas mais estável.
+- Melhor identificação de arquivos: agora o sistema detecta e mostra mais propriedades dos arquivos (ex.: autor, número de páginas, linhas, palavras, dimensões de imagens/vídeos, duração de vídeos, tamanho descompactado de arquivos compactados).
+- Suporte mais amplo: extração de informações aprimorada para muitos formatos comuns — PDF, Word (doc/docx), Excel (xls/xlsx), PowerPoint, arquivos compactados (zip/rar/7z), e-mails (.msg) e vídeos/imagens.
+- Mais rápido e responsivo: processamento em segundo plano otimizado para não travar a interface enquanto as informações dos arquivos são coletadas.
+- Melhor tratamento de arquivos bloqueados: o aplicativo tenta ler arquivos que estão em uso com maior segurança e, quando não for possível, continua funcionando normalmente sem interromper o restante.
+- Localização/idioma: textos da interface e metadados apresentam-se melhor traduzidos, com melhorias para quem usa o aplicativo em outros idiomas.
+
+Correções de problemas
+- Menos falhas ao abrir pastas ou arquivos corrompidos: o aplicativo agora ignora com segurança arquivos inválidos ou com metadados incompletos, evitando erros que podiam encerrar o programa.
+- Melhor exibição de conteúdo de arquivos compactados: mostra contagem de arquivos, tamanho estimado descompactado e uma prévia dos primeiros arquivos dentro do arquivo compactado.
+- Metadados de documentos mais precisos: estimativas de páginas, linhas e palavras foram aprimoradas para documentos (incluindo PDFs e DOCX).
+- Assinatura de executáveis: o aplicativo agora verifica se um arquivo executável é assinado, exibindo essa informação quando disponível.
+- Configurações de colunas preservadas: as preferências de visualização de colunas (quais colunas ver/ocultar) são carregadas e salvas de forma mais confiável.
+- Mais informações para arquivos multimídia: dimensões de vídeo/imagem e duração agora aparecem com melhor consistência.
+
+Observações para o usuário
+- Nenhuma ação adicional é necessária; a atualização melhora estabilidade e a qualidade das informações exibidas.
+- Caso o aplicativo não consiga ler algum arquivo (por exemplo por permissões do sistema), ele continuará funcionando e mostrará as informações que conseguir coletar.
+- Se houver dúvidas ou problemas após a atualização, ative os logs nas configurações e compartilhe-os com o suporte para investigação.
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 0.0.9.0:
+
+Nesta nova versão, foram implementadas as seguintes melhorias e funcionalidades:
+
+Novos Gráficos Estatísticos:
+- Foram adicionados dois novos tipos de gráficos Sankey:
+    - Sankey Evento → Caminho: Permite visualizar o fluxo dos eventos monitorados para os caminhos dos arquivos e pastas.
+    - Sankey Tipo → Caminho: Permite analisar o fluxo dos tipos de arquivos (extensões) para os caminhos monitorados.
+	- Agora é possível visualizar a estrutura de diretórios por meio de um novo gráfico interativo, facilitando a análise dos caminhos dos arquivos e pastas monitorados.
+	- Foram incluídos gráficos estatísticos mais completos, com opções para diferentes tipos de visualização dos dados.
+- Os gráficos utilizam a biblioteca Plotly para visualização interativa e exportação em alta resolução.
+
+Aprimoramento da Internacionalização:
+- Os títulos e textos dos gráficos agora são traduzidos automaticamente conforme o idioma selecionado na interface.
+- A lista de gráficos disponíveis foi atualizada, permitindo selecionar e visualizar rapidamente os principais tipos de análise.
+- O painel de estatísticas foi ajustado para calcular automaticamente a largura ideal, garantindo melhor adaptação dos textos e botões na interface.
+- Ajustes na tradução dos cabeçalhos e tipos de arquivos/pastas na árvore de diretórios.
+
+Melhorias na Interface de Diretórios:
+- O widget de estrutura de diretórios foi aprimorado para permitir operações como copiar, cortar, colar, renomear, criar e excluir arquivos/pastas diretamente pelo menu de contexto.
+- Implementada tradução dinâmica dos botões e menus do painel de diretórios.
+
+Correções Gerais:
+- Ajustes na lógica de alternância entre os modos de visualização de desempenho e estrutura de diretórios, garantindo que apenas um painel esteja ativo por vez.
+- Correções de pequenos bugs relacionados à atualização de textos traduzidos e à renderização dos gráficos.
+- Foram corrigidos pequenos problemas na geração dos gráficos, tornando o processo mais estável e confiável.
+- Melhorias na tradução dos textos e títulos dos gráficos, acompanhando o idioma escolhido pelo usuário.
+
+Essas melhorias proporcionam uma experiência mais completa e intuitiva para o usuário, ampliando as possibilidades de análise estatística e gerenciamento de arquivos e pastas.
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 0.0.8.0:
+
+Nesta nova versão, foram implementadas as seguintes melhorias e funcionalidades:
+
+- Foi implementada no menu configurações, a funcionalidade para acompanhar o desempenho do sistema em tempo real.
+	- Através de gráficos interativos, o usuário pode monitorar o uso de CPU, memória RAM e disco, permitindo uma análise detalhada do impacto do monitoramento no desempenho geral do sistema.
+	- O painel de desempenho é atualizado em tempo real, oferecendo insights valiosos para otimização e ajustes conforme necessário.
+	- É possível destacar o painel de desempenho em uma janela separada, permitindo ao usuário personalizar sua área de trabalho e focar nas métricas mais relevantes durante o monitoramento.
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 0.0.7.0:
+
+Nesta nova versão, foram implementadas as seguintes melhorias e funcionalidades:
+
+- Correção do sistema de tradução:
+	- Ao aplicar um novo idioma, agora o sistema aplica automaticamente a tradução em todos os widgets do painel de gráficos e diagramas, para análise estatística dos dados monitorados.
+		- Melhorias na detecção de mudanças de idioma, garantindo uma transição mais suave e sem interrupções.
+		- Durante a aplicação do novo idioma, o sistema redesenha a plotagem, ao mesmo tempo atualiza os dados exibidos, garantindo que todas as informações estejam corretas e atualizadas.
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 0.0.6.0:
+
+Nesta nova versão, foram implementadas as seguintes melhorias e funcionalidades:
+
+- Implementação de um novo diagrama, agora é possível analisar os dados monitorados através de um gráfico de fluxo - "Sankey".
+	- O gráfico de barras permite uma visualização clara e intuitiva da distribuição dos dados, facilitando a identificação de padrões e tendências.
+	- A interface do gráfico é interativa, permitindo ao usuário explorar os dados de maneira dinâmica e personalizada.
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 0.0.5.0:
+
+Nesta nova versão, foram implementadas as seguintes melhorias e funcionalidades:
+
+Aprimoramento da Experiência do Usuário:
+- Agora, é possível pausar qualquer estágio do monitoramento.
+	- Durante a pausa, o sistema interrompe temporariamente a coleta de dados, permitindo que o usuário faça ajustes ou alterações sem que novos dados sejam processados.
+	- A funcionalidade de pausa pode ser ativada ou desativada a qualquer momento, proporcionando maior controle sobre o monitoramento.
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 0.0.4.0:
+
+Nesta nova versão, foram implementadas as seguintes melhorias e funcionalidades:
+
+Correções de Bugs:
+- Um erro relacionado ao comando de iniciar/parar análise foi corrigido:
+	- O problema ocorria quando era parado durante o escaneamento, estágio inicial do monitoramento. Agora, o sistema lida corretamente com essa situação, evitando falhas inesperadas.
+
+- Corrigido um problema ao abrir o “Seletor de Cores Avançado” no menu de configurações. Ao clicar no botão correspondente, o executável não abre a janela de diálogo com as configurações avançadas de cores, o que caracteriza um erro. 
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 0.0.3.0:
+
+Nesta nova versão, foram implementadas as seguintes melhorias e funcionalidades:
+
+Aprimoramento da Robustez e Estabilidade:
+- Foram adicionadas verificações de existência antes de acessar métodos e propriedades dos objetos, tornando o sistema mais robusto e prevenindo erros inesperados durante a inicialização.
+- O método _invalidar_cache_cores_ agora é chamado apenas se realmente existir, evitando exceções por chamadas inválidas.
+- O atributo _cor_selecao_future_, que não era definido, foi removido, eliminando mensagens de erro desnecessárias e proporcionando uma experiência mais fluida.
+
+Otimização de Processos e Interface:
+- O controle de chamadas para retradução de dados foi otimizado: ao alterar o idioma, o sistema realiza apenas as operações essenciais, evitando processamento desnecessário e aumentando a agilidade na troca de idioma.
+- Os métodos de atualização de cabeçalhos, dados e visibilidade de colunas foram refatorados, com tratamento de exceções e melhorias de clareza, refletindo as alterações na interface de forma mais precisa e rápida.
+- O gerenciamento de índices de colunas foi ajustado para garantir consistência e evitar erros, permitindo manipulação das colunas sem problemas de ordenação ou exibição.
+- A integração entre atualização de dados, cabeçalhos e visibilidade foi aprimorada, garantindo que todas as alterações sejam corretamente refletidas na interface.
+
+Correções e Melhorias Gerais:
+- Diversos ajustes foram realizados nos métodos de processamento, resultando em maior estabilidade e desempenho, com menos interrupções para o usuário.
+
+Resumo:
+
+Novidades da Versão 0.0.3.0:
+
+- Robustez e Estabilidade:
+	- Verificações de existência de atributos e métodos para evitar erros inesperados.
+	- Remoção de atributos indefinidos e chamadas inválidas.
+
+- Otimização de Interface e Processos:
+	- Controle eficiente de retradução ao trocar idioma.
+	- Refatoração dos métodos de atualização da interface.
+	- Ajuste e integração no gerenciamento de colunas.
+
+- Melhorias Gerais:
+	- Pequenas correções e aprimoramentos nos métodos de processamento, aumentando a estabilidade e o desempenho do sistema.
+
+
+_________________________________________________
+
+
+NOTAS DE LANÇAMENTO: Versão 0.0.2.0:
+
+Nesta nova versão, foram implementadas as seguintes melhorias e funcionalidades:
+
+Refatoração completa do sistema de internacionalização:
+- O sistema de idiomas e tradução foi inteiramente reescrito, utilizando agora os recursos nativos do framework PySide6 e da biblioteca Qt. Essa mudança resultou em um aumento significativo de responsividade e desempenho.
+- Em testes preliminares, observou-se um ganho expressivo de performance na tradução de tabelas com até 2.000 eventos. Acima desse volume, o processo de redesenho da interface (repaint) impacta o desempenho, podendo causar travamentos temporários na GUI até a conclusão da carga de trabalho.
+- Recomendação importante: Para evitar perda de dados ou o fechamento inesperado da aplicação, o idioma deve ser definido ANTES de iniciar o monitoramento, especialmente em cenários de alto volume de dados. A troca de idioma só deve ser realizada com o monitoramento pausado. NUNCA altere o idioma durante uma sessão de monitoramento ativa.
+
+Janela de aviso para troca de idioma:
+- Foi implementada uma janela de diálogo bilíngue, que é exibida para notificar o usuário sempre que houver uma alternância entre os idiomas suportados.
+
+Expansão e granularidade das colunas de dados:
+- As colunas "Tamanho", "Descompactado" e "Binário" foram desmembradas. Cada uma deu origem a 5 novas colunas (totalizando 15), permitindo uma filtragem e análise mais granular e precisa dos tamanhos de arquivos e diretórios.
+
+Reformulação do módulo de análise estatística:
+- A análise estatística dos dados foi reestruturada para se tornar compatível com as novas colunas de metadados. Isso resultou em análises de maior qualidade, com escalas mais bem definidas e um tratamento de dados mais robusto.
+
+Aprimoramento no monitoramento de arquivos:
+- A precisão do monitoramento foi melhorada, com maior detalhamento na identificação de tipos de arquivo com base em suas extensões.
+
+Redesenho da interface de menus:
+- O design do sistema de menus foi aperfeiçoado para organizar e exibir de forma mais clara e intuitiva todos os metadados monitorados.
+
+Janelas secundárias não-modais:
+- As interfaces secundárias (diálogos interativos) não bloqueiam mais a interação com a janela principal da aplicação, permitindo um fluxo de trabalho mais fluido.
+
+Internacionalização do filtro de data:
+- O sistema de filtragem por período foi aprimorado. O componente de calendário para seleção de datas agora é compatível com o sistema de tradução, exibindo os nomes de meses e dias no idioma selecionado.
+
+
+Resumo:
+
+Novidades da Versão 0.0.2.0:
+
+- Sistema de Tradução Nativo (Qt/PySide6): O sistema de idiomas foi completamente reescrito para usar os recursos nativos do Qt, resultando em maior desempenho e responsividade.
+	- Aviso: Recomenda-se definir o idioma antes de iniciar o monitoramento para evitar travamentos ou perda de dados em alto volume.
+
+- Melhorias na Interface (UI/UX):
+	- Adicionado um diálogo de confirmação ao trocar de idioma.
+	- As janelas secundárias não bloqueiam mais a interface principal.
+	- Menus redesenhados para melhor organização dos metadados.
+	- O calendário do filtro de datas agora é traduzido para o idioma selecionado.
+
+- Análise de Dados Mais Poderosa:
+	- As colunas de tamanho de arquivo ("Tamanho", "Descompactado", "Binário") foram expandidas para 15 novas colunas, permitindo filtros muito mais precisos.
+	- O módulo de análise estatística foi atualizado para suportar as novas colunas, gerando relatórios mais detalhados e precisos.
+
+- Monitoramento Aprimorado:
+	- Melhorada a detecção de tipos de arquivo por extensão.
+
