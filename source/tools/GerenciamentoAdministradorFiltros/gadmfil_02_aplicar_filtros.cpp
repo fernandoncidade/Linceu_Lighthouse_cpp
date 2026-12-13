@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "gadmfil_02_aplicar_filtros.h"
 
 #include <algorithm>

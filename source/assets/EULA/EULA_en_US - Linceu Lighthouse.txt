@@ -1,94 +1,97 @@
 END USER LICENSE AGREEMENT (EULA) — LINCEU LIGHTHOUSE
-Version 2026.11.22.0, November 22, 2026
-Author and Developer: Fernando Nillsson Cidade (Natural Person)
+Version 2026.12.1.0, December 1, 2026
+Author and Rights Holder: Fernando Nillsson Cidade
 Official Support Contact: linceu_lighthouse@outlook.com
 
 ================================================================================
 1. DUAL-LICENSING FRAMEWORK
 ================================================================================
 
-The LINCEU LIGHTHOUSE project is distributed under a transparent Dual-Licensing model:
+The LINCEU LIGHTHOUSE project is distributed under a transparent Dual-Licensing framework:
 
 A. OPEN SOURCE EDITION (COMMUNITY - GNU AGPLv3):
-   The complete source code of this software is published under the terms of the GNU Affero 
-   General Public License version 3 (AGPLv3). Anyone has the freedom to 
-   study, audit, modify, compile, and redistribute the source code, provided they 
-   maintain the same AGPLv3 license and proper attribution to original authorship.
+   The original source code of this software is published in the official repository under the GNU Affero General Public License version 3 (GNU AGPLv3). Anyone may study, audit, modify, compile, and redistribute the source code under GNU AGPLv3, provided original authorship credits are preserved. Versions previously distributed under GNU AGPLv3 remain irrevocably governed by its terms (Section 2).
+   PROSPECTIVE RESERVATION FOR OFFICIAL DOCUMENTATION AND BRAND ASSETS: Prospectively for new official releases and updates, technical and institutional documentation (manuals, guides, legal notices, and official branding/descriptive assets) remains under the exclusive copyright of the author (All rights reserved); unauthorized use of official distinctive signs is prohibited (GNU AGPLv3 Section 7(e)).
 
-B. COMMERCIAL EDITION AND OFFICIAL BINARIES (MICROSOFT STORE & DIRECT DISTRIBUTION):
-   This EULA applies exclusively to end users who acquire or 
-   install the official compiled versions (binaries) made available commercially 
-   through the Microsoft Store or by direct commercial authorization from the author.
+B. OFFICIAL COMMERCIAL EDITION (MICROSOFT STORE & DIRECT LICENSING):
+   This EULA applies exclusively to end users who purchase or install the official compiled binaries distributed commercially by the author via the Microsoft Store or under direct commercial licensing.
 
 ================================================================================
-2. COMMERCIAL LICENSE GRANT (MICROSOFT STORE)
+2. LICENSE GRANT, SALT REPLACEMENT & GNU LGPLv3 COMPLIANCE
 ================================================================================
 
-2.1. Upon purchasing or installing the official compiled version of Linceu Lighthouse through 
-     the Microsoft Store, the Licensor (Fernando Nillsson Cidade) grants you (an individual 
-     or legal entity) a commercial license for personal or corporate use on 
-     compatible Windows devices linked to your Microsoft account, under the terms 
-     of Microsoft Store distribution policies.
+2.1. COMMERCIAL GRANT AND COPYLEFT EXEMPTION:
+     Upon purchasing or installing the official compiled version of Linceu Lighthouse via the Microsoft Store, the Licensor grants you (individual or legal entity) a non-exclusive, non-transferable license for personal or internal corporate use on compatible Windows devices linked to your account, exempting your internal operational use from the reciprocal source code disclosure obligations of Section 13 of the GNU AGPLv3.
 
-2.2. COPYLEFT EXEMPTION FOR THE COMMERCIAL BINARY:
-     The use of the official binary executable purchased commercially on the Microsoft 
-     Store exempts the user from the source code availability obligations set forth 
-     in Section 13 of the GNU AGPLv3 for their internal local operations and modifications.
+2.2. REPLACEMENT OF MICROSOFT STANDARD TERMS (SALT — ADA SECTION 4.i):
+     Pursuant to Section 4.i of the Microsoft Store App Developer Agreement (ADA), this EULA constitutes the publisher's custom license agreement and REPLACES the Microsoft Store Standard Application License Terms (SALT) wherever it provides specific terms, prevailing in full to preserve user rights under GNU LGPLv3 third-party libraries.
 
-2.3. PRESERVATION OF OPEN SOURCE RIGHTS:
-     Nothing in this EULA restricts, annuls, or revokes the rights of third parties to 
-     obtain, compile, and use the source code publicly available in the official 
-     repository under the terms and conditions of the GNU AGPLv3.
+2.3. GNU LGPLv3 SECTION 4 COMPLIANCE (QT 6.12.0 LIBRARIES):
+     This application dynamically links against 10 Qt 6.12.0 modules licensed under the GNU Lesser General Public License v3 (GNU LGPLv3): Qt6Core.dll, Qt6Gui.dll, Qt6Widgets.dll, Qt6Sql.dll, Qt6Xml.dll, Qt6Concurrent.dll, Qt6OpenGL.dll, Qt6OpenGLWidgets.dll, Qt6Quick.dll, and Qt6Qml.dll.
+     Nothing in this EULA restricts user rights granted under Section 4 of the GNU LGPLv3. You are expressly permitted to modify, replace, and relink these dynamic Qt libraries, as well as to reverse engineer the application strictly to the extent necessary to debug modifications you have made to those Qt libraries.
+     PRACTICAL GUIDANCE (MSIX PACKAGE INTEGRITY): When delivered as a signed MSIX package with integrity enforcement (uap10:PackageIntegrity), directly swapping DLLs inside the sealed package may invalidate the Store signature; in such cases, you may fully exercise your GNU LGPLv3 rights by unpacking the files for unpackaged execution with modified Qt DLLs or by compiling the application directly from the open source code available under GNU AGPLv3 in the official repository.
+
+2.4. PRESERVATION OF OPEN SOURCE & NO LIABILITY FOR THIRD-PARTY FORKS:
+     Nothing herein limits third-party rights to obtain and build the public source code under GNU AGPLv3. The author bears zero responsibility or liability for builds, derivative packages, or forks created or distributed by third parties.
 
 ================================================================================
-3. TECHNICAL SUPPORT AND UPDATES
+3. TECHNICAL SCOPE, FORENSIC LIMITS & LOGICAL QUARANTINE
 ================================================================================
 
-3.1. Technical support is provided by the developer (an independent natural person) 
-     strictly on a reasonable best-effort basis, exclusively through the 
-     official email address: linceu_lighthouse@outlook.com.
+3.1. AUXILIARY TECHNICAL TOOL (NOT CERTIFIED AV/EDR OR OFFICIAL FORENSICS):
+     Linceu Lighthouse (GUI and linceu-lighthouse-cli.exe CLI) is an auxiliary technical tool for local filesystem monitoring, SHA-256 baseline inventory, entropy analysis, and technical triage.
+     The Software does NOT replace certified antivirus/EDR solutions, does NOT provide legal or cybersecurity advice, and does NOT produce an official forensic expert report or an autonomous legal chain of custody (such as under Brazilian Code of Criminal Procedure Arts. 158-A to 158-F or ISO/IEC 27037). Local SQLite databases (.db) and exported reports can be modified by users or administrators with OS access and do not use WORM storage or qualified timestamps (RFC 3161).
 
-3.2. Services such as telephone support, personalized in-person forensic consulting, 
-     full-time corporate SLA, or remote computer access are not included.
+3.2. STRICTLY LOGICAL NATURE OF QUARANTINE:
+     The "Quarantine" feature performs strictly a logical reference snapshot capture (binary snapshot up to 64 MB) into the local SQLite database — encrypted via Windows DPAPI for new captures — WITHOUT removing, moving, renaming, or blocking the original file on disk. Any suspected or potentially malicious file remains intact and active in its original folder until addressed by the user or dedicated endpoint protection tools.
 
-3.3. Updates and version improvements are made available periodically through the 
-     Microsoft Store platform itself or the official repository, at the author's discretion.
-
-================================================================================
-4. PRIVACY AND DATA SOVEREIGNTY (LOCAL-FIRST)
-================================================================================
-
-4.1. Linceu Lighthouse operates under the strict principle of Local Privacy (Local-First): all 
-     audit processing, metadata, reports, and SHA-256 hashes are performed 
-     100% offline on the user's device. No personal or file information is 
-     sent to cloud servers or collected via telemetry by the author.
+3.3. AUTHORIZED USE AND HUMAN VERIFICATION:
+     You are solely responsible for ensuring prior lawful authorization over monitored directories, endpoints, and systems (in compliance with applicable cybercrime laws such as Brazilian Law 12.737/2012, CFAA, and equivalents), and for obtaining independent review by a qualified specialist prior to taking administrative, legal, or deletion actions.
 
 ================================================================================
-5. DISCLAIMER OF WARRANTIES AND LIMITATION OF LIABILITY
+4. TECHNICAL VALIDITY TERM, SUPPORT & UPDATES
 ================================================================================
 
-5.1. THE SOFTWARE IS PROVIDED "AS IS" (AS-IS), "WITH ALL FAULTS", AND 
-     "AS AVAILABLE". THE USER ASSUMES ALL RISKS REGARDING USAGE, 
-     FITNESS FOR A PARTICULAR PURPOSE, AND RESULTS OBTAINED.
+4.1. TECHNICAL VALIDITY TERM (BRAZILIAN LAW NO. 9.609/1998, ARTS. 7 & 8):
+     Pursuant to Articles 7 and 8 of Brazilian Software Law No. 9.609/1998, the technical validity term for this commercial version (2026.12.1.0) is fixed at twelve (12) months from its publication or acquisition date on the official store, during which complementary technical clarifications regarding proper operation according to official documentation are assured.
 
-5.2. UNDER THE BRAZILIAN SOFTWARE LAW (LAW NO. 9,609/1998, ARTS. 7 AND 8) AND THE 
-     BRAZILIAN CIVIL CODE, IN NO EVENT SHALL THE LICENSOR BE LIABLE FOR 
-     ANY INDIRECT, INCIDENTAL, SPECIAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, 
-     INCLUDING, WITHOUT LIMITATION, LOSS OF PROFITS, BUSINESS INTERRUPTION, FAILURES IN 
-     STORAGE DEVICES, OR LOSS OF DATA ARISING FROM THE USE OF OR 
-     INABILITY TO USE THIS SOFTWARE.
+4.2. SUPPORT CHANNEL AND SCOPE:
+     Technical support is provided directly by the independent author via official email (linceu_lighthouse@outlook.com) on a reasonable best-effort basis and does not include telephone support, on-site forensic consulting, remote access, or 24/7 enterprise SLA unless separately contracted.
 
-5.3. The total liability of the Licensor for any proven damages toward the 
-     purchaser of the commercial version on the Microsoft Store is strictly limited to 
-     the amount actually paid for the application license in said store.
+4.3. UPDATES:
+     Bug fixes, improvements, and security updates are provided via the Microsoft Store or the author's official channels.
 
 ================================================================================
-6. APPLICABLE LAW AND FORUM
+5. PRIVACY, LOCAL SOVEREIGNTY & PLATFORM DIAGNOSTICS
 ================================================================================
 
-6.1. This agreement is governed primarily by the legislation of the Federative Republic 
-     of Brazil (Law No. 9,609/1998, Law No. 10,406/2002, and Law No. 12,965/2014).
+5.1. LOCAL-FIRST OPERATION:
+     All filesystem monitoring, hash calculations, entropy analysis, SQLite logs, and report exports run locally on your device without transmitting audited files or metadata to servers operated by the author. New quarantine blob snapshots stored in local SQLite are protected using Windows DPAPI (CryptProtectData) bound to the local Windows user.
 
-6.2. For the resolution of any dispute arising from this EULA, the parties elect the 
-     courts of the judicial district of the author's domicile, without prejudice to public 
-     order protective rules internationally applicable to Microsoft Store sales.
+5.2. MICROSOFT STORE PLATFORM & DATA CONTROLLER ROLE:
+     The Software implements no proprietary telemetry. However, Microsoft Store distribution may involve aggregated/anonymous crash diagnostics and analytics processed by Microsoft's platform (Error Reporting Data / App Analytics under ADA Section 9.b and the user's Windows privacy settings). In corporate deployments, the business customer acts as the sole Data Controller (GDPR Art. 4(7) / LGPD Art. 5, VI) for any personal data contained in locally audited filenames or paths. Full details are provided in the official Privacy Policy.
+
+================================================================================
+6. LIMITATION OF LIABILITY & MANDATORY LAW SAFEGUARD (BRAZIL & EU)
+================================================================================
+
+6.1. WARRANTY SCOPE & PARITY B2B LIABILITY CAP:
+     Subject to applicable statutory warranty and technical validity periods, the Software is licensed as an auxiliary technical tool and does not guarantee universal detection of every cyber threat, hardware failure, or incompatibility caused by third-party software or unauthorized modifications.
+     Strictly in parity business-to-business (B2B) contracts (Brazilian Civil Code Art. 421-A and equivalent B2B law), the Licensor's aggregate liability for proven direct damages caused solely by a defect in the official binary is capped at the fee actually paid for the license in the preceding twelve (12) months, excluding lost profits and indirect damages, EXCEPT in cases of willful misconduct or gross negligence.
+
+6.2. MANDATORY CONSUMER & PRODUCT LIABILITY SAFEGUARD (BRAZIL & EU):
+     NOTHING IN THIS EULA EXCLUDES, RESTRICTS, OR LIMITS NON-WAIVABLE STATUTORY RIGHTS OF CONSUMERS OR INJURED PARTIES UNDER APPLICABLE MANDATORY LAW, INCLUDING WITHOUT LIMITATION:
+     a) Brazil: Consumer Protection Code — Law No. 8.078/1990 (CDC Arts. 24, 25, 26 II, 46, 49, 51, 101 I), Civil Code (Arts. 424, 945), and Law No. 9.609/1998;
+     b) Germany: Bürgerliches Gesetzbuch — BGB §§ 305, 307, and 309 Nr. 7 (no exclusion or limitation for injury to life, body, or health, intent, gross negligence, or breach of essential contractual obligations / Kardinalpflichten);
+     c) France: Code de la consommation Art. R.212-1(6) and statutory warranty against hidden defects under Code Civil Art. 1641;
+     d) Italy: Codice del Consumo (D.Lgs. 206/2005) Arts. 33 and 36;
+     e) Spain: TRLGDCU (RDL 1/2007) Art. 86;
+     f) European Union: Directive 2011/83/EU (14-day withdrawal right), Directive (EU) 2019/770 (2-year legal conformity period and security updates), Regulation (EU) 2024/2847 (Cyber Resilience Act), and Directive (EU) 2024/2853 Art. 15 (prohibition on limiting strict liability for defective software).
+
+================================================================================
+7. GOVERNING LAW & PROTECTIVE CONSUMER JURISDICTION
+================================================================================
+
+7.1. This EULA is governed by the laws of the Federative Republic of Brazil, without prejudice to more favorable mandatory consumer-protection rules of the consumer's country of habitual residence (including Art. 6(1)(b) of Regulation (EC) No 593/2008 — Rome I).
+
+7.2. For strictly B2B disputes not subject to mandatory statutory venue, the courts of the rights holder's domicile shall have jurisdiction. Consumers expressly retain the right to bring proceedings or be sued exclusively before the courts of their own domicile in Brazil (CDC Art. 101, I) or in the EU Member State where they reside (Regulation (EU) No 1215/2012 — Brussels I-bis, Arts. 17–19).

@@ -1,85 +1,57 @@
-BEDINGUNGEN FÜR DIE KOMMERZIELLE LIZENZIERUNG UND DEN MICROSOFT STORE-VERTRIEB — LINCEU LIGHTHOUSE
-Version 2026.11.22.0, 22. November 2026
-Urheber und Rechteinhaber: Fernando Nillsson Cidade (Unabhängiger Entwickler, Natürliche Person)
-Offizieller Kundendienstkanal: linceu_lighthouse@outlook.com
+HINWEIS ZU DUAL-LICENSING UND KOMMERZIELLER DISTRIBUTION (MICROSOFT STORE) — LINCEU LIGHTHOUSE
+Version 2026.12.1.0, 1. Dezember 2026
+Autor und Rechteinhaber: Fernando Nillsson Cidade
+Offizieller Support-Kanal: linceu_lighthouse@outlook.com
 Offizieller kommerzieller Vertriebskanal: Microsoft Store
 
 ================================================================================
-1. URHEBERSCHAFT UND ART DER ENTWICKLUNG
+1. RECHTSINHABERSCHAFT, DUAL-LICENSING & PROSPEKTIVER DOKUMENTATIONSVORBEHALT
 ================================================================================
 
-1.1. Die Software Linceu Lighthouse ist ein geistiges Werk im ausschließlichen Eigentum von Fernando 
-     Nillsson Cidade, einer natürlichen Person und unabhängigem Entwickler, geschützt durch 
-     das Softwaregesetz (Bundesgesetz Nr. 9.609/1998) und das Urheberrechtsgesetz (Gesetz Nr. 9.610/1998).
+1.1. Die Software Linceu Lighthouse ist ausschließliches geistiges Eigentum von Fernando Nillsson Cidade und durch die geltenden Software- und Urheberrechtsgesetze (brasilianisches Gesetz Nr. 9.609/1998 und Nr. 9.610/1998) geschützt.
 
-1.2. Der Entwickler handelt als natürliche Person und stellt weder ein Finanzinstitut noch 
-     eine Handelsgesellschaft dar. Es erfolgt keine direkte Erhebung von Verzugszinsen, 
-     Vertragsstrafen oder Direktabrechnungen über bankexterne Instrumente (wie PIX oder Lastschriften).
+1.2. Dieses Dokument ergänzt den offiziellen Endbenutzer-Lizenzvertrag (EULA) und erläutert das Zusammenspiel zwischen der Open-Source-Codebasis (GNU AGPLv3) und der kommerziellen Distribution des offiziellen Binärpakets im Microsoft Store.
+
+1.3. Während der Quellcode im Repository unter der GNU AGPLv3 bereitgestellt wird (unter Wahrung der Unwiderruflichkeit für frühere Versionen nach Abschnitt 2), verbleiben die technische und institutionelle Dokumentation sowie die offiziellen Kennzeichen prospektiv unter dem ausschließlichen Urheberrechtsvorbehalt des Inhabers (Alle Rechte vorbehalten; GNU AGPLv3 Abschnitt 7(e)).
 
 ================================================================================
-2. KOMMERZIELLER VERTRIEB ÜBER DEN MICROSOFT STORE
+2. VERTRIEB ÜBER MICROSOFT STORE & ERSETZUNG DER SALT
 ================================================================================
 
-2.1. Die offizielle Vermarktung der kompilierten Version (ausführbare Binärdatei) von Linceu Lighthouse 
-     erfolgt vorrangig über die digitale Plattform Microsoft Store.
+2.1. Der offizielle kommerzielle Vertrieb der kompilierten Binärdatei erfolgt über den Microsoft Store; Zahlungsabwicklung, Erstattungen und Gerätezuordnungen werden über die Infrastruktur der Microsoft Corporation abgewickelt.
 
-2.2. Die Zahlungsabwicklung, Abrechnung, Rückerstattung, Währungsumrechnung und die Verwaltung 
-     von Installationsrechten auf mehreren mit dem Benutzerkonto verknüpften Windows-Geräten 
-     werden direkt über die Infrastruktur der Microsoft Corporation gemäß den Verkaufsbedingungen 
-     des Microsoft Store und den Standard-Lizenzbedingungen für Anwendungen (Standard 
-     Application License Terms - SALT) betrieben und garantiert.
+2.2. FÖRMLICHE ERSETZUNG DER SALT (ADA ABSCHNITT 4.i) & GNU-LGPLv3-KONFORMITÄT:
+     Gemäß Abschnitt 4.i des Microsoft Store App Developer Agreement (ADA) ERSETZT der eigene EULA von Linceu Lighthouse die Standard Application License Terms (SALT) des Microsoft Store.
+     In voller Übereinstimmung mit Abschnitt 4 der GNU LGPLv3 bleiben die Rechte des Nutzers zum Ändern, Austauschen, Neuverknüpfen und Debuggen eigener Änderungen (auch per Entpacken des MSIX-Pakets oder offener Neukompilierung unter AGPLv3) hinsichtlich der 10 dynamischen Qt-6.12.0-Bibliotheken (Core, Gui, Widgets, Sql, Xml, Concurrent, OpenGL, OpenGLWidgets, Quick und Qml) uneingeschränkt gewahrt.
 
-2.3. Der kommerzielle Erwerb über den Microsoft Store gewährt dem Käufer das Recht, 
-     die Anwendung gemäß der kommerziellen EULA zu nutzen, einschließlich automatischer 
-     Store-Updates und der Befreiung von Copyleft-Pflichten der GNU AGPLv3 für interne Zwecke.
+2.3. Der kommerzielle Erwerb über den Microsoft Store befreit die unternehmensinterne Nutzung des offiziellen Binärpakets von den Quellcode-Offenlegungspflichten gemäß Abschnitt 13 der GNU AGPLv3.
 
 ================================================================================
 3. KOEXISTENZ MIT DER OPEN-SOURCE-EDITION (GNU AGPLv3)
 ================================================================================
 
-3.1. Der kommerzielle Vertrieb im Microsoft Store besteht parallel zur öffentlichen Bereitstellung 
-     des Quellcodes im GitHub-Repository unter der GNU Affero General Public License v3.
-
-3.2. Benutzer und Entwickler, die die kommerzielle Version nicht im Microsoft Store erwerben möchten, 
-     haben das uneingeschränkte gesetzliche Recht, den Quellcode zu beziehen, zu prüfen, eigene Versionen 
-     zu kompilieren und diese kostenlos zu nutzen, vorausgesetzt, sie halten sich strikt an die 
-     Teilungs- und Gegenseitigkeitsklauseln der GNU AGPLv3.
+3.1. Die kommerzielle Ausgabe besteht neben dem öffentlichen GNU-AGPLv3-Quellcode fort. Dritte dürfen den Code prüfen, anpassen und eigene Binärdateien kompilieren, sofern die Reziprozität der GNU AGPLv3 eingehalten und das offizielle Kennzeichen nicht zur Bezeichnung abgeleiteter Produkte genutzt wird (Abschnitt 7(e)).
 
 ================================================================================
-4. UMFANG UND EINSCHRÄNKUNGEN DES TECHNISCHEN SUPPORTS
+4. TECHNISCHER UMFANG, GÜLTIGKEITSDAUER & SUPPORT (GESETZ NR. 9.609/1998)
 ================================================================================
 
-4.1. Da es sich um ein einzeln vom Entwickler gepflegtes Projekt handelt, wird technischer Support 
-     für Microsoft Store-Käufer und Community-Mitglieder ausschließlich über die 
-     offizielle E-Mail-Adresse bereitgestellt: linceu_lighthouse@outlook.com.
+4.1. Technische Gültigkeitsdauer: Gemäß Art. 7 und 8 des brasilianischen Gesetzes Nr. 9.609/1998 beträgt die technische Gültigkeitsdauer dieser kommerziellen Version zwölf (12) Monate ab Veröffentlichung/Erwerb; währenddessen werden ergänzende technische Hinweise per E-Mail (linceu_lighthouse@outlook.com) auf Best-Effort-Basis gewährt (ohne Telefon-Support, Fernzugriff oder 24/7-SLA).
 
-4.2. AUSDRÜCKLICHE EINSCHRÄNKUNGEN DER BETREUUNG:
-     - Es wird KEIN telefonischer Support angeboten;
-     - Es wird KEIN Fernzugriff auf Computer oder Server der Benutzer gewährt;
-     - Es besteht KEINE Zusage für ein durchgehendes 24-Stunden-SLA (Service Level Agreement);
-     - Der Support erfolgt nach dem Prinzip des angemessenen besten Bemühens (best-effort), 
-       in einem Zeitrahmen, der mit der Verfügbarkeit des Entwicklers vereinbar ist.
+4.2. Forensische Grenzen & Logische Quarantäne: Linceu Lighthouse (GUI und CLI) ist ein technisches Hilfswerkzeug für lokales Audit (KEIN zertifiziertes Antivirus/EDR, KEIN amtliches Sachverständigengutachten und KEINE eigenständige Beweiskette). Die Quarantäne-Funktion speichert ausschließlich einen logischen Snapshot in der lokalen SQLite-Datenbank (bei neuen Erfassungen mittels Windows DPAPI verschlüsselt), ohne die Originaldatei auf dem Datenträger zu entfernen oder zu blockieren.
 
 ================================================================================
-5. DATENSCHUTZ UND PRIVATSPHÄRE (LGPD - GESETZ NR. 13.709/2018)
+5. DATENSCHUTZ, VERANTWORTLICHKEIT & STORE-DIAGNOSE (DSGVO / LGPD / ADA 9.b)
 ================================================================================
 
-5.1. Linceu Lighthouse wurde nach dem Konzept der Lokalen Privatsphäre (Local-First) strukturiert. Der Urheber 
-     erhebt, speichert und verarbeitet keinerlei personenbezogene Daten, Telemetrie- oder Rechnungsdaten.
+5.1. Die Anwendung arbeitet Local-First ohne eigene Telemetrie. Beim Vertrieb über den Microsoft Store können optionale Plattformdiagnosen und Absturzberichte (Partner Center Error Reporting Data / App Analytics gemäß ADA Abschnitt 9.b) entsprechend den Windows-Datenschutzeinstellungen des Nutzers anfallen.
 
-5.2. Registrierungs- und Finanzdaten, die während des Kaufs im Microsoft Store erhoben werden, 
-     liegen in der alleinigen Verantwortung der Microsoft Corporation und unterliegen den 
-     Datenschutzbestimmungen der genannten Plattform.
+5.2. Im Unternehmenseinsatz handelt der Kunde als alleiniger Verantwortlicher (DSGVO Art. 4 Nr. 7 / LGPD Art. 5 VI) für lokale Dateinamen und Pfade. Zahlungs- und Kontodaten verarbeitet ausschließlich die Microsoft Corporation.
 
 ================================================================================
-6. HAFTUNGSAUSSCHLUSS UND GESETZLICHE HAFTUNGSBESCHRÄNKUNG
+6. HAFTUNGSGRENZEN & ZWINGENDE SCHUTZKLAUSEL (DEUTSCHLAND, EU & BRASILIEN)
 ================================================================================
 
-6.1. Gemäß den Artikeln 7 und 8 des Gesetzes Nr. 9.609/1998 und des brasilianischen Zivilgesetzbuches 
-     wird die Software „im Ist-Zustand“ (as-is) bereitgestellt. Der Entwickler haftet nicht 
-     für betriebliche Inkompatibilitäten mit Drittsystemen, Hardwareausfälle, entgangenen Gewinn, 
-     Geschäftsverluste oder Dateibeschädigungen.
+6.1. Ausschließlich im paritätischen B2B-Verkehr (bras. Zivilgesetzbuch Art. 421-A bzw. entsprechendes Handelsrecht) ist die Haftung des Autors bei leichter Fahrlässigkeit für nachgewiesene unmittelbare Schäden infolge eines Mangels der offiziellen Binärdatei auf das in den vorangegangenen 12 Monaten gezahlte Entgelt begrenzt, ausgenommen Vorsatz, grobe Fahrlässigkeit, Verletzung von Leben, Körper oder Gesundheit sowie Kardinalpflichten.
 
-6.2. Die Haftung des Entwicklers gegenüber dem Käufer der kommerziellen Version im Falle eines 
-     rechtskräftigen Gerichtsurteils ist streng auf den tatsächlich im Microsoft Store für 
-     den Erwerb der Lizenz gezahlten Betrag beschränkt.
+6.2. ZWINGENDE SCHUTZKLAUSEL: Keine Bestimmung dieses Hinweises oder des EULA schließt unverzichtbare Rechte von Verbrauchern oder Geschädigten nach BGB §§ 305, 307 und 309 Nr. 7 (Deutschland), Richtlinien 2011/83/EU, (EU) 2019/770 und (EU) 2024/2853 Art. 15, Code de la consommation Art. R.212-1(6) & Code Civil Art. 1641 (Frankreich), Codice del Consumo Art. 33/36 (Italien), TRLGDCU Art. 86 (Spanien), CDC (Brasilien) oder zwingenden Gerichtsstandsregeln (Brüssel Ia Art. 17–19; CDC Art. 101 I) aus oder schränkt diese ein.

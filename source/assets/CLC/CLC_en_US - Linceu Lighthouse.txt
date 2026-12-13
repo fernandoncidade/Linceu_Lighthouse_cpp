@@ -1,85 +1,57 @@
-COMMERCIAL LICENSING AND MICROSOFT STORE DISTRIBUTION TERMS — LINCEU LIGHTHOUSE
-Version 2026.11.22.0, November 22, 2026
-Author and Copyright Holder: Fernando Nillsson Cidade (Independent Developer, Natural Person)
+DUAL-LICENSING & COMMERCIAL DISTRIBUTION NOTE (MICROSOFT STORE) — LINCEU LIGHTHOUSE
+Version 2026.12.1.0, December 1, 2026
+Author and Rights Holder: Fernando Nillsson Cidade
 Official Support Channel: linceu_lighthouse@outlook.com
 Official Commercial Distribution Channel: Microsoft Store
 
 ================================================================================
-1. OWNERSHIP AND NATURE OF DEVELOPMENT
+1. OWNERSHIP, DUAL LICENSING & PROSPECTIVE DOCUMENTATION RESERVATION
 ================================================================================
 
-1.1. The Linceu Lighthouse software is an intellectual work exclusively owned by Fernando 
-     Nillsson Cidade, an individual and independent developer, protected by Brazilian 
-     Software Law (Federal Law No. 9,609/1998) and Copyright Law (Law No. 9,610/1998).
+1.1. The Linceu Lighthouse software is the exclusive intellectual work of Fernando Nillsson Cidade, protected under applicable copyright and software laws (Brazilian Law No. 9.609/1998 and Law No. 9.610/1998).
 
-1.2. The developer acts solely as an individual, not constituting a financial institution or 
-     commercial corporate entity. There is no direct billing of late interest, penalties or 
-     direct invoicing through external banking instruments (such as PIX or author slips).
+1.2. This document complements the official End User License Agreement (EULA), clarifying the coexistence of the community open-source codebase (GNU AGPLv3) and the commercial binary edition distributed via the Microsoft Store.
+
+1.3. While source code in the repository is made available under GNU AGPLv3 (preserving irrevocable terms for prior versions under Section 2), official technical/institutional documentation and distinctive signs remain under the author's prospective exclusive copyright (All rights reserved; GNU AGPLv3 Section 7(e)).
 
 ================================================================================
-2. COMMERCIAL DISTRIBUTION VIA MICROSOFT STORE
+2. MICROSOFT STORE DISTRIBUTION & REPLACEMENT OF SALT
 ================================================================================
 
-2.1. The official commercialization of the compiled version (executable binary) of Linceu Lighthouse is 
-     primarily carried out through the Microsoft Store digital platform.
+2.1. Official commercial distribution of compiled Linceu Lighthouse binaries takes place via the Microsoft Store, where payment processing, refunds, and device licensing are handled by Microsoft Corporation's infrastructure.
 
-2.2. Payment processing, billing, refunds, currency conversions, and the management of 
-     installation rights across multiple Windows devices linked to the user account 
-     are directly operated and guaranteed by the infrastructure of Microsoft Corporation, 
-     pursuant to the Microsoft Store Terms of Sale and Standard Application 
-     License Terms (SALT).
+2.2. FORMAL SALT REPLACEMENT (ADA SECTION 4.i) & GNU LGPLv3 COMPLIANCE:
+     Pursuant to Section 4.i of the Microsoft Store App Developer Agreement (ADA), Linceu Lighthouse's own EULA REPLACES the Microsoft Store Standard Application License Terms (SALT).
+     In strict compliance with GNU LGPLv3 Section 4, users retain full rights to modify, replace, relink, and debug modifications (including via MSIX package extraction or open-source recompilation under AGPLv3) for the 10 dynamic Qt 6.12.0 libraries (Core, Gui, Widgets, Sql, Xml, Concurrent, OpenGL, OpenGLWidgets, Quick, and Qml).
 
-2.3. Commercial acquisition through the Microsoft Store grants the purchaser the right 
-     to use the application in compliance with the commercial EULA, including automatic 
-     store updates and exemption from copyleft obligations of GNU AGPLv3 for internal use.
+2.3. Commercial acquisition via the Microsoft Store exempts the purchaser's internal operational use of the official binary from reciprocal source-disclosure obligations under Section 13 of the GNU AGPLv3.
 
 ================================================================================
 3. COEXISTENCE WITH THE OPEN SOURCE EDITION (GNU AGPLv3)
 ================================================================================
 
-3.1. Commercial distribution on the Microsoft Store coexists with the public availability 
-     of the source code in the GitHub repository under the GNU Affero General Public License v3.
-
-3.2. Users and developers who do not wish to purchase the commercial version on the 
-     Microsoft Store retain the full legal right to obtain the source code, audit it, compile 
-     their own versions, and use them free of charge, maintaining strict compliance 
-     with the sharing and reciprocity clauses of the GNU AGPLv3.
+3.1. The commercial release coexists with the public GNU AGPLv3 source code. Any party may audit, modify, and build its own versions from source, subject to strict compliance with GNU AGPLv3 reciprocity and without using the author's name or official distinctive sign to brand derivative products (Section 7(e)).
 
 ================================================================================
-4. SCOPE AND LIMITATIONS OF TECHNICAL SUPPORT
+4. TECHNICAL SCOPE, VALIDITY TERM & SUPPORT (BRAZILIAN LAW NO. 9.609/1998)
 ================================================================================
 
-4.1. Because this project is maintained individually by the developer, technical support 
-     for Microsoft Store purchasers and community users is provided exclusively 
-     via official email: linceu_lighthouse@outlook.com.
+4.1. Technical Validity Term: Pursuant to Articles 7 and 8 of Brazilian Law No. 9.609/1998, the technical validity term for this commercial version is twelve (12) months from publication or purchase, ensuring complementary technical guidance on proper operation via official email (linceu_lighthouse@outlook.com) on a best-effort basis (no phone support, remote access, or 24/7 SLA).
 
-4.2. EXPRESS SERVICE LIMITATIONS:
-     - NO telephone support is provided;
-     - NO remote access to user computers or servers is provided;
-     - NO commitment to an uninterrupted 24-hour commercial SLA (Service Level Agreement);
-     - Support is provided on a reasonable best-effort basis, within a timeframe 
-       compatible with the maintainer's availability.
+4.2. Forensic Limits & Logical Quarantine: Linceu Lighthouse (GUI and CLI) is an auxiliary local audit tool (it does NOT replace certified antivirus/EDR software nor constitute an official forensic expert report or autonomous chain of custody under CPP Arts. 158-A to 158-F). The Quarantine feature performs logical snapshot capture in local SQLite (encrypted with Windows DPAPI for new captures) without removing or blocking the original file on disk.
 
 ================================================================================
-5. PERSONAL DATA PROTECTION AND PRIVACY (LGPD - LAW NO. 13,709/2018)
+5. PRIVACY, DATA CONTROLLER ROLE & STORE DIAGNOSTICS (GDPR / LGPD / ADA 9.b)
 ================================================================================
 
-5.1. Linceu Lighthouse was designed under the Local-First privacy concept. The author does not collect, 
-     does not store, and does not process personal, telemetric, or billing data.
+5.1. The application operates Local-First with zero proprietary telemetry. Microsoft Store distribution may involve optional platform crash/usage diagnostics (Partner Center Error Reporting Data / App Analytics — ADA Section 9.b) governed by the user's Windows privacy settings.
 
-5.2. Registration and financial data collected during the purchase act on the Microsoft Store 
-     are the exclusive responsibility of Microsoft Corporation, subject to the Privacy 
-     Policy of the aforementioned platform.
+5.2. In business environments, the customer acts as sole Data Controller (GDPR Art. 4(7) / LGPD Art. 5, VI) for local filenames and path metadata that may contain personal data. Billing and payment details are processed exclusively by Microsoft Corporation.
 
 ================================================================================
-6. DISCLAIMER OF WARRANTIES AND LIMITATION OF LIABILITY
+6. LIABILITY BOUNDARIES & MANDATORY CONSUMER SAFEGUARD (BRAZIL & EU)
 ================================================================================
 
-6.1. Under Articles 7 and 8 of Law No. 9,609/1998 and the Brazilian Civil Code, the software 
-     is provided "as is" (as-is). The developer is not responsible for operational 
-     incompatibilities with third-party systems, hardware failures, loss of profits, 
-     loss of business opportunities, or file corruption.
+6.1. Strictly in parity B2B agreements (Brazilian Civil Code Art. 421-A), any aggregate liability of the author for proven direct damages attributable solely to the official binary is capped at the fee paid in the prior 12 months, except for willful misconduct or gross negligence.
 
-6.2. The liability of the developer toward the commercial purchaser, in the event of any 
-     definitive judicial ruling, shall be strictly limited to the amount paid for the 
-     acquisition of the license on the Microsoft Store.
+6.2. MANDATORY SAFEGUARD: Nothing in this Note or the EULA excludes or limits non-waivable statutory rights of consumers or injured parties under the Brazilian CDC, German BGB §§ 305/307/309 Nr. 7, French Code de la consommation Art. R.212-1(6) & Code Civil Art. 1641, Italian Codice del Consumo Arts. 33/36, Spanish TRLGDCU Art. 86, EU Directives 2011/83/EU, (EU) 2019/770 and (EU) 2024/2853 Art. 15, or mandatory consumer jurisdiction rules (CDC Art. 101, I; Brussels I-bis Arts. 17–19).

@@ -1,3 +1,34 @@
+RELEASE-HINWEISE: Version 2026.12.1.0
+
+ALLGEMEINE ZUSAMMENFASSUNG DER VERBESSERUNGEN UND NEUERUNGEN
+
+Version 2026.12.1.0 bringt mehr Transparenz und lokalen Datenschutz im täglichen Einsatz: Sie führt ein verpflichtendes Startfenster zum Lesen und Akzeptieren der Nutzungsbedingungen und Datenschutzhinweise in allen sechs Sprachen ein, verstärkt den Schutz gespeicherter Quarantäne-Kopien durch Bindung an Ihr Windows-Benutzerkonto, erläutert die unterstützende Rolle des Programms in der Oberfläche, den Handbüchern und dem Konsolenwerkzeug, erweitert die dynamischen Echtzeit-Übersetzungen und bereinigt die verteilten Pakete.
+
+
+1. STARTBILDSCHIRM FÜR NUTZUNGSBEDINGUNGEN UND DATENSCHUTZ (SECHS SPRACHEN)
+- Klare Prüfung vor der Nutzung: Beim ersten Start oder bei einer Aktualisierung der Bedingungen zeigt ein eigener Begrüßungsdialog die Nutzungsbedingungen und die Datenschutzrichtlinie in getrennten Reitern an, bevor die Überwachung beginnt.
+- Sofortiger Sprachwechsel und lokale Bestätigung: Sie können Ihre Sprache direkt im Startfenster wählen und erhalten sofort eine Live-Übersetzung aller sichtbaren Texte; nach Setzen des Bestätigungshäkchens und Zustimmung werden sowohl die Sprachwahl als auch Ihre Einwilligung lokal auf dem Computer gespeichert.
+
+
+2. STÄRKERER SCHUTZ UND KLARHEIT BEI QUARANTÄNE UND WIEDERHERSTELLUNG
+- Schutz gebunden an Ihr Windows-Konto: Neu gesicherte Quarantäne-Kopien werden ab sofort automatisch über den nativen Schutz Ihres Windows-Benutzerkontos abgesichert, um unbefugten Zugriff von anderen Benutzerkonten oder Geräten zu erschweren.
+- Kompatibilität mit älteren Einträgen und Prüfung bei Wiederherstellung: Bereits in früheren Versionen gespeicherte Kopien bleiben ohne Einschränkung lesbar, und bei jeder Wiederherstellung wird die Unversehrtheit der Datei vor dem Schreiben in den Zielordner streng geprüft.
+- Klarer Hinweis auf erhaltene Kopien: Sowohl das Fenster „Quarantäne und Wiederherstellung“ als auch das Befehlszeilenwerkzeug weisen nun deutlich darauf hin, dass die Quarantäne lokale Sicherungskopien zur Prüfung speichert, ohne Originaldateien auf dem Datenträger automatisch zu löschen oder zu sperren.
+
+
+3. KLARERE DATENSCHUTZRICHTLINIE, HINWEISE, HANDBÜCHER UND BEFEHLSZEILE
+- Offline-Betrieb und Hinweise zu Store-Diagnosen: Die Datenschutzrichtlinie erläutert nun ausführlich die rein lokale Verarbeitung ohne eigene Anwendungstelemetrie, beschreibt optionale Systemdiagnosen bei Installation über den Microsoft Store und grenzt die Verantwortlichkeit in Unternehmensumgebungen ab.
+- Unterstützender Funktionsumfang in allen Leitfäden klargestellt: Das Über-Fenster, Urheberrechtshinweise, Drittanbieter-Hinweise, die Datenschutzrichtlinie und die Handbücher in sechs Sprachen wurden überarbeitet, um klarzustellen, dass das Programm als unterstützendes Audit- und Sicherheitswerkzeug dient und weder ein Antivirenprogramm noch ein gerichtsfestes forensisches Gutachten ersetzt.
+- Konsolenwerkzeug angeglichen: Das Befehlszeilenwerkzeug wurde auf die aktuelle Ausgabe abgestimmt und zeigt im Textmodus knappe Hinweise zum Funktionsumfang sowie zur logischen Quarantäne an, während strukturierte Ausgaben für Automatisierungen unverändert sauber bleiben.
+
+
+4. SAUBERERE PAKETE, DYNAMISCHE ÜBERSETZUNGEN UND UNABHÄNGIGE BUILDS
+- Bereinigte und aktuelle Lizenzhinweise: Nicht mehr verwendete ältere Lizenzdateien wurden aus den verteilten Paketen entfernt, und die Drittanbieter-Hinweise erklären nun verständlich die Möglichkeiten zum Austausch und zur Neukompilierung verwendeter Bibliotheken.
+- Originalgetreue dynamische Übersetzungen und neutraler Modus für unabhängige Builds: Alle neuen Meldungen der Oberfläche schalten zur Laufzeit dynamisch und streng sinngetreu zwischen Portugiesisch, Englisch, Spanisch, Französisch, Italienisch und Deutsch um; offene Builds ohne offizielle Store-Dokumente zeigen automatisch verständliche neutrale Hinweise an.
+- Vereinfachte interne Projektstruktur: Ältere interne Hilfswerkzeuge wurden entfernt, nachdem die Aktualisierung von Versionen, Daten und Übersetzungen extern vereinheitlicht wurde.
+
+_________________________________________________
+
 RELEASE-HINWEISE: Version 2026.11.22.0
 
 ALLGEMEINE ZUSAMMENFASSUNG DER VERBESSERUNGEN UND NEUERUNGEN

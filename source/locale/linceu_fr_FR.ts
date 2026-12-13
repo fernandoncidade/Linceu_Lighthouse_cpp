@@ -6991,5 +6991,91 @@ De nouveaux événements peuvent être enregistrés de nouveau immédiatement si
         <source>save_and_apply</source>
         <translation>Enregistrer et Appliquer</translation>
     </message>
+    <message>
+        <source>security_quarantine_logical_notice</source>
+        <translation>Quarantaine Logique (Instantané DPAPI) : les éléments listés sont des copies conservées dans la base SQLite locale (nouveaux enregistrements chiffrés via Windows DPAPI). Le fichier d'origine sur le disque n'est PAS supprimé ni bloqué automatiquement. Outil auxiliaire (ne remplace ni un antivirus/EDR ni une expertise médico-légale).</translation>
+    </message>
+    <message>
+        <source>eula_consent_window_title</source>
+        <translation>Linceu Lighthouse — Conditions d'Utilisation et Confidentialité</translation>
+    </message>
+    <message>
+        <source>eula_consent_header_title</source>
+        <translation>LINCEU LIGHTHOUSE — Acceptation Obligatoire des Conditions (Version %1)</translation>
+    </message>
+    <message>
+        <source>eula_consent_language_label</source>
+        <translation>Langue :</translation>
+    </message>
+    <message>
+        <source>eula_consent_summary_text</source>
+        <translation>Avant de commencer la surveillance, veuillez consulter les Conditions d'Utilisation (CLUF / Licence) et la Politique de Confidentialité. Linceu Lighthouse fonctionne 100% en local comme utilitaire auxiliaire d'audit et de sécurité (nouveaux instantanés en quarantaine logique protégés via DPAPI sans suppression des originaux ; ne remplace ni un antivirus/EDR ni une expertise médico-légale).</translation>
+    </message>
+    <message>
+        <source>eula_consent_tab_terms</source>
+        <translation>Conditions d'Utilisation / Licence</translation>
+    </message>
+    <message>
+        <source>eula_consent_tab_privacy</source>
+        <translation>Politique de Confidentialité</translation>
+    </message>
+    <message>
+        <source>eula_consent_checkbox_text</source>
+        <translation>J'ai lu, compris et j'accepte les Conditions d'Utilisation et la Politique de Confidentialité, y compris la portée auxiliaire et non médico-légale du logiciel.</translation>
+    </message>
+    <message>
+        <source>eula_consent_decline_button</source>
+        <translation>Refuser et Quitter</translation>
+    </message>
+    <message>
+        <source>eula_consent_accept_button</source>
+        <translation>Accepter et Continuer</translation>
+    </message>
+    <message>
+        <source>fork_placeholder_eula</source>
+        <translation>Compilation Indépendante (GNU AGPLv3-only)
+
+Les documents commerciaux officiels du Microsoft Store ne sont pas inclus dans cette compilation.
+Cet exécutable est issu du code source ouvert sous licence GNU Affero General Public License v3 (AGPL-3.0-only).
+Toute personne qui compile et distribue une version dérivée est entièrement responsable de fournir ses propres conditions d'utilisation, mentions légales et conformité réglementaire, sans utiliser les signes distinctifs officiels.
+
+Portée technique : outil auxiliaire local-first de surveillance et d'audit de fichiers (ni antivirus/EDR ni expertise médico-légale certifiée).</translation>
+    </message>
+    <message>
+        <source>fork_placeholder_privacy</source>
+        <translation>Avis de Confidentialité pour Compilation Indépendante
+
+La politique officielle du Microsoft Store n'est pas fournie avec cette compilation dérivée.
+Par conception, le code source ouvert opère localement sans télémétrie applicative ; toutefois, le responsable de cette compilation ou distribution dérivée est seul chargé de publier sa propre Politique de Confidentialité et d'informer les personnes concernées sur le traitement des données.</translation>
+    </message>
+    <message>
+        <source>fork_placeholder_generic</source>
+        <translation>Document institutionnel officiel non inclus dans cette compilation indépendante.
+Code source ouvert sous licence GNU AGPLv3-only (AGPL-3.0-only) ; bibliothèques Qt liées dynamiquement sous GNU LGPLv3.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_empty_content_error</source>
+        <translation>Impossible de protéger un contenu vide dans la quarantaine logique.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_size_limit_error</source>
+        <translation>L'instantané dépasse la taille maximale prise en charge par DPAPI.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_protect_error</source>
+        <translation>Échec de la protection du blob de quarantaine via Windows DPAPI (erreur %1).</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_invalid_size_error</source>
+        <translation>Le blob protégé en quarantaine possède une taille invalide.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_unprotect_error</source>
+        <translation>Échec du déchiffrement du blob de quarantaine via Windows DPAPI (erreur %1). Vérifiez que la restauration s'effectue sous le même utilisateur/ordinateur Windows.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_sha256_mismatch_error</source>
+        <translation>Échec de la vérification cryptographique SHA-256 de l'instantané en quarantaine.</translation>
+    </message>
 </context>
 </TS>

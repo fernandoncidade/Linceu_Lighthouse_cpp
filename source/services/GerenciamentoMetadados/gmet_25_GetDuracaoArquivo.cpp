@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "gmet_25_GetDuracaoArquivo.h"
 
 #include "gmet_38_GetMetadados.h"

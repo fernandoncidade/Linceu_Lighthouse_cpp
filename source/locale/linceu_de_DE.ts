@@ -6991,5 +6991,91 @@ Neue Ereignisse können sofort wieder gespeichert werden, wenn die Überwachung 
         <source>save_and_apply</source>
         <translation>Speichern und Anwenden</translation>
     </message>
+    <message>
+        <source>security_quarantine_logical_notice</source>
+        <translation>Logische Quarantäne (DPAPI-Snapshot): Aufgeführte Einträge sind Sicherungskopien in der lokalen SQLite-Datenbank (neue Blobs mittels Windows DPAPI geschützt). Die Originaldatei auf dem Datenträger wird NICHT automatisch gelöscht oder gesperrt. Unterstützendes Hilfswerkzeug (kein Ersatz für Antivirus/EDR oder gerichtsfeste Forensik).</translation>
+    </message>
+    <message>
+        <source>eula_consent_window_title</source>
+        <translation>Linceu Lighthouse — Nutzungsbedingungen und Datenschutz</translation>
+    </message>
+    <message>
+        <source>eula_consent_header_title</source>
+        <translation>LINCEU LIGHTHOUSE — Erforderliche Zustimmung zu den Bedingungen (Version %1)</translation>
+    </message>
+    <message>
+        <source>eula_consent_language_label</source>
+        <translation>Sprache:</translation>
+    </message>
+    <message>
+        <source>eula_consent_summary_text</source>
+        <translation>Bitte lesen Sie vor Beginn der Überwachung die Nutzungsbedingungen (EULA / Lizenz) und die Datenschutzrichtlinie. Linceu Lighthouse arbeitet zu 100% lokal als unterstützendes Audit- und Sicherheitswerkzeug (neue logische Quarantäne-Snapshots werden per DPAPI geschützt, ohne Originaldateien zu löschen; kein Ersatz für Antivirus/EDR oder gerichtsfeste Forensik).</translation>
+    </message>
+    <message>
+        <source>eula_consent_tab_terms</source>
+        <translation>Nutzungsbedingungen / Lizenz</translation>
+    </message>
+    <message>
+        <source>eula_consent_tab_privacy</source>
+        <translation>Datenschutzrichtlinie</translation>
+    </message>
+    <message>
+        <source>eula_consent_checkbox_text</source>
+        <translation>Ich habe die Nutzungsbedingungen und die Datenschutzrichtlinie einschließlich des unterstützenden, nicht-forensischen Funktionsumfangs gelesen, verstanden und akzeptiere sie.</translation>
+    </message>
+    <message>
+        <source>eula_consent_decline_button</source>
+        <translation>Ablehnen und Beenden</translation>
+    </message>
+    <message>
+        <source>eula_consent_accept_button</source>
+        <translation>Akzeptieren und Fortfahren</translation>
+    </message>
+    <message>
+        <source>fork_placeholder_eula</source>
+        <translation>Unabhängiger Build (GNU AGPLv3-only)
+
+Die offiziellen kommerziellen Microsoft-Store-Dokumente sind in diesem Build nicht enthalten oder wurden entfernt.
+Diese Anwendung basiert auf dem offenen Quellcode unter der GNU Affero General Public License v3 (AGPL-3.0-only).
+Wer abgeleitete Versionen erstellt und verbreitet, ist allein dafür verantwortlich, eigene Nutzungsbedingungen, rechtliche Hinweise und anwendbare Konformität bereitzustellen, ohne die offiziellen Kennzeichen zu verwenden.
+
+Technischer Umfang: lokales Local-First-Hilfswerkzeug für Dateiüberwachung und Audit (kein Antivirus, kein EDR und kein zertifiziertes forensisches Gutachtersystem).</translation>
+    </message>
+    <message>
+        <source>fork_placeholder_privacy</source>
+        <translation>Datenschutzhinweis für Unabhängige Builds
+
+Die offizielle Datenschutzrichtlinie des Microsoft Store ist in diesem abgeleiteten Build nicht enthalten.
+Standardmäßig arbeitet der offene Quellcode lokal ohne eigene Anwendungstelemetrie; dennoch ist der Verantwortliche dieses Builds bzw. der abgeleiteten Distribution allein verpflichtet, eine eigene Datenschutzerklärung zu veröffentlichen und Betroffene über die Datenverarbeitung zu informieren.</translation>
+    </message>
+    <message>
+        <source>fork_placeholder_generic</source>
+        <translation>Offizielles institutionelles Dokument in diesem unabhängigen Build nicht enthalten.
+Quellcode unter GNU AGPLv3-only (AGPL-3.0-only); Qt-Bibliotheken dynamisch unter GNU LGPLv3 eingebunden.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_empty_content_error</source>
+        <translation>Leerer Inhalt kann in der logischen Quarantäne nicht geschützt werden.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_size_limit_error</source>
+        <translation>Der Snapshot überschreitet das von DPAPI maximal unterstützte Limit.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_protect_error</source>
+        <translation>Fehler beim Schützen des Quarantäne-Blobs über Windows DPAPI (Fehler %1).</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_invalid_size_error</source>
+        <translation>Der geschützte Quarantäne-Blob weist eine ungültige Größe auf.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_unprotect_error</source>
+        <translation>Fehler beim Entschlüsseln des Quarantäne-Blobs über Windows DPAPI (Fehler %1). Prüfen Sie, ob die Wiederherstellung unter demselben Windows-Benutzer bzw. Computer erfolgt.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_sha256_mismatch_error</source>
+        <translation>Kryptografische SHA-256-Prüfung für den Quarantäne-Snapshot fehlgeschlagen.</translation>
+    </message>
 </context>
 </TS>

@@ -20,8 +20,8 @@ Atualizações e correções de segurança são fornecidas para os releases mais
 
 | Versão | Suportada |
 |:---:|:---:|
-| `v2026.11.x` | :white_check_mark: |
-| `< v2026.11` | :x: |
+| `v2026.12.x` | :white_check_mark: |
+| `< v2026.12` | :x: |
 
 ---
 
@@ -50,7 +50,7 @@ Se você identificou uma potencial vulnerabilidade de segurança (como falha no 
 
 - **100% Autônomo, Local e Offline:** A aplicação jamais envia caminhos de arquivos, metadados, hashes ou históricos através da rede. Não há telemetria nem comunicação externa.
 - **Inteligência Determinística sem IA Externa:** A classificação de eventos, auditoria de integridade e pontuação de risco utilizam algoritmos matemáticos determinísticos, eliminando riscos de vazamento de contexto ou dependência de serviços remotos.
-- **Quarentena e Restauração Criptograficamente Segura:** Arquivos isolados em quarentena recebem hashes SHA-256 e, durante qualquer procedimento de recuperação, a integridade é rigorosamente recalculada e confrontada antes de qualquer movimentação no sistema de arquivos.
+- **Quarentena Lógica e Restauração Criptograficamente Validada:** Capturas em quarentena lógica são indexadas com hashes SHA-256, protegidas em repouso por usuário/máquina via Windows DPAPI para novos registros no banco local (mantendo o arquivo original intacto no sistema de arquivos salvo ação externa) e sempre submetidas à conferência estrita de hash SHA-256 antes da gravação na restauração.
 - **Integridade da Base de Dados:** O armazenamento SQLite local em `%LOCALAPPDATA%\LinceuLighthouse` opera com transações ACID e escrita em lote assíncrona, prevenindo perda de dados mesmo em desligamentos inesperados.
 
 </details>
@@ -70,8 +70,8 @@ Security updates are provided for the latest releases:
 
 | Version | Supported |
 |:---:|:---:|
-| `v2026.11.x` | :white_check_mark: |
-| `< v2026.11` | :x: |
+| `v2026.12.x` | :white_check_mark: |
+| `< v2026.12` | :x: |
 
 ---
 
@@ -100,7 +100,7 @@ If you believe you have discovered a security vulnerability in Linceu Lighthouse
 
 - **100% Local-First & Offline:** The application never transmits audited files, paths, metadata, hashes, or logs over the network. Zero telemetry, zero analytics, zero external sockets.
 - **Deterministic Intelligence without External AI:** Event classification, integrity auditing, and risk scoring rely strictly on deterministic algorithms, eliminating prompt injection risks, data exfiltration, or cloud dependencies.
-- **Cryptographically Safe Quarantine & Restoration:** Files quarantined are hashed using SHA-256, and all restoration procedures strictly verify file hashes before executing disk writes.
+- **Cryptographically Validated Logical Quarantine & Restoration:** Quarantined file snapshots are indexed with SHA-256 digests, protected at rest per user/machine via Windows DPAPI for newly captured local blobs (leaving the original on-disk file intact unless removed separately), and strictly verified against their SHA-256 hash before restoration disk writes execute.
 - **Database Integrity:** Embedded SQLite storage in `%LOCALAPPDATA%\LinceuLighthouse` employs robust ACID transactions and asynchronous batch writers to safeguard event history against unexpected power loss.
 
 </details>

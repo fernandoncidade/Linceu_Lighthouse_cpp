@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "glqt_11_traduzir_tipo_operacao.h"
 
 #include "glqt_13_traduzir_tipo_operacao_fallback.h"

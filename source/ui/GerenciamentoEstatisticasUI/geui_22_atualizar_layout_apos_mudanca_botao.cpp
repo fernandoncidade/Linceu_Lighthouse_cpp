@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "geui_22_atualizar_layout_apos_mudanca_botao.h"
 
 #include <QPushButton>

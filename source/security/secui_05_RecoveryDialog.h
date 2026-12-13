@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #pragma once
 
 #include <QDialog>
@@ -38,6 +41,7 @@ private:
     QObject* interface_;
     QObject* loc_;
     QLabel* summary_label_;
+    QLabel* quarantine_notice_label_;
     QTabWidget* tabs_;
     QTableWidget* quarantine_table_;
     QTableWidget* baseline_table_;

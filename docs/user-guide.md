@@ -14,8 +14,8 @@
 
 # Linceu Lighthouse — Manual de Operação e Guia do Usuário
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Plataforma:** Windows 10 / Windows 11 / Windows Server 2022+ (x64)  
 **Autor:** Fernando Nillsson Cidade  
 
@@ -46,7 +46,7 @@ O Linceu Lighthouse estrutura todas as suas funcionalidades em 5 modos complemen
 | **Modo Histórico** | *O que aconteceu com meu arquivo?* | Consulta cronológica reversa detalhada (*File History* / *What Changed?*), permitindo reconstruir a genealogia e trajetória exata de qualquer arquivo ou pasta. |
 | **Modo Inteligência & Analytics** | *Quais são os padrões operacionais?* | 17 visualizações gráficas nativas em C++/Qt (Linhas do Tempo, Mapas de Calor, Fluxos Sankey, Distribuição Pareto, Treemaps de Disco), 100% determinísticas e sem uso de IA externa. |
 | **Modo Segurança & Integridade** | *Houve alguma alteração suspeita ou desvio?* | Linha de base criptográfica com hashes SHA-256, motor de regras heurísticas, pontuação de risco (0–100), quarentena e restauração assistida. |
-| **Modo Evidência** | *Como comprovar as alterações formalmente?* | Geração e exportação de pacotes auditáveis imutáveis em múltiplos formatos corporativos (.xlsx, .csv, .json, .xml, .db) para conformidade e perícia forense. |
+| **Modo Evidência e Relatórios** | *Como consolidar registros auxiliares?* | Geração e exportação de pacotes estruturados em múltiplos formatos corporativos (.xlsx, .csv, .json, .xml, .db) para auditoria técnica interna e apoio a conformidade (sem caráter pericial judicial autônomo). |
 
 ---
 
@@ -90,7 +90,7 @@ A tabela central é o ponto focal de interação do Linceu Lighthouse:
 3. Clique em qualquer alerta para visualizar as regras violadas, caminhos envolvidos e pontuação de risco.
 
 ### 4.3. Quarentena e Restauração Assistida (`RecoveryDialog`)
-1. Ao identificar um arquivo malicioso ou indevido, selecione-o e clique em **Enviar para Quarentena**. O arquivo tem seus bytes isolados e o hash SHA-256 registrado no banco SQLite.
+1. Ao identificar um arquivo suspeito ou relevante para análise, selecione-o e clique em **Enviar para Quarentena**. É capturado um snapshot lógico no banco SQLite local (protegido em repouso via Windows DPAPI para novos registros) com hash SHA-256 — o arquivo original no disco não é apagado nem bloqueado automaticamente.
 2. Para recuperar um item:
    - Abra a janela **Recuperação e Quarentena**. A listagem é atualizada diferencialmente sem tremulação (*flicker-free*), preservando sua linha selecionada e rolagem.
    - Selecione o item e clique em **Restaurar**.
@@ -121,7 +121,7 @@ A tabela central é o ponto focal de interação do Linceu Lighthouse:
    - **Excel (.xlsx):** Planilha estruturada com formatação executiva e abas analíticas.
    - **CSV (UTF-8 BOM):** Dados brutos tabulares prontos para Power BI e Excel sem falhas de acentuação.
    - **JSON / XML:** Formato universal para integração com plataformas SIEM (Splunk, Elastic, Sentinel).
-   - **SQLite (.db):** Banco de dados relacional completo para custódia forense digital.
+   - **SQLite (.db):** Banco de dados relacional local para auditoria técnica interna e consultas estruturadas (ferramenta auxiliar; não constitui mídia WORM ou cadeia de custódia pericial oficial).
 
 ---
 
@@ -148,8 +148,8 @@ A tabela central é o ponto focal de interação do Linceu Lighthouse:
 
 # Linceu Lighthouse — End-User Operations Guide
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Platform:** Windows 10 / Windows 11 / Windows Server 2022+ (x64)  
 **Author:** Fernando Nillsson Cidade  
 
@@ -180,7 +180,7 @@ Linceu Lighthouse structures its functionality across 5 complementary operationa
 | **History Mode** | *What happened to my file?* | In-depth chronological reverse investigation (*File History* / *What Changed?*), reconstructing the complete genealogy and trajectory of any file or directory. |
 | **Intelligence & Analytics Mode** | *What are the operational patterns?* | 17 native C++/Qt hardware-accelerated charts (Timelines, Heatmaps, Sankey Flows, Pareto Distributions, Disk Treemaps), 100% deterministic without external AI. |
 | **Security & Integrity Mode** | *Was there any suspicious tampering or drift?* | Cryptographic SHA-256 baselining, heuristic rule engine, cumulative risk scoring (0–100), quarantine, and assisted recovery. |
-| **Evidence Mode** | *How can I formally prove these changes?* | Generation and export of tamper-evident compliance packages across multiple enterprise formats (.xlsx, .csv, .json, .xml, .db) for forensics and audits. |
+| **Evidence & Reporting Mode** | *How can I consolidate auxiliary records?* | Generation and export of structured audit packages across multiple enterprise formats (.xlsx, .csv, .json, .xml, .db) for internal technical review and compliance support (not replacing certified legal forensics). |
 
 ---
 
@@ -224,7 +224,7 @@ The central event table is the primary operational workspace:
 3. Select any alert to inspect triggered rules, involved file paths, and calculated risk scores.
 
 ### 4.3. Quarantine and Assisted Recovery (`RecoveryDialog`)
-1. To isolate a suspicious file, right-click and select **Send to Quarantine**. The file contents are secured and its SHA-256 hash stored in the SQLite database.
+1. To snapshot a suspicious or monitored file for analysis, right-click and select **Send to Quarantine**. A logical binary snapshot is captured in local SQLite (encrypted at rest via Windows DPAPI for newly stored blobs) alongside its SHA-256 hash — the original on-disk file is left untouched unless removed separately.
 2. To recover a quarantined file:
    - Open the **Recovery & Quarantine** window. The list synchronizes differentially without visual flicker, maintaining your selected row and scroll position.
    - Select the file and click **Restore**.
@@ -255,7 +255,7 @@ The central event table is the primary operational workspace:
    - **Excel Spreadsheet (.xlsx):** Formatted workbook with analytical sheets and summaries.
    - **CSV (UTF-8 BOM):** Structured tabular file optimized for Power BI and Excel without character encoding corruption.
    - **JSON / XML:** Standard structured format for SIEM ingestion (Splunk, Elastic, Sentinel).
-   - **SQLite Database (.db):** Standalone relational database providing an immutable digital chain of custody.
+   - **SQLite Database (.db):** Standalone relational database for internal technical auditing and structured inspection (auxiliary support; does not replace hardware WORM immutability or judicial chain-of-custody tooling).
 
 ---
 

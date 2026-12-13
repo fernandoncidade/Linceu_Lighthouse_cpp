@@ -14,8 +14,8 @@
 
 # Linceu Lighthouse — Arquitetura de Sistema e Especificações Técnicas
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Padrão:** C++23 | Qt 6.12.0 | Win32 API (`ReadDirectoryChangesW`, `wintrust`, `version`, `crypt32`) | SQLite3  
 **Plataforma Alvo:** Windows 11 / Windows 10 / Windows Server 2022+ (x64)  
 **Autor:** Fernando Nillsson Cidade  
@@ -95,15 +95,15 @@ Em termos funcionais e estruturais, o sistema opera como uma **pipeline de dados
 |                                 (source/security/ - C++23)                              |
 |                                                                                         |
 |  +-----------------------------+  +--------------------------------------------------+  |
-|  |  Baseline & Integridade     |  |  Quarentena e Restauração Segura                 |  |
-|  |  - Baseline Criptográfico   |  |  - Isolamento de Binários Suspeitos              |  |
+|  |  Baseline & Integridade     |  |  Quarentena Lógica e Restauração Validada        |  |
+|  |  - Baseline Criptográfico   |  |  - Snapshots em SQLite (DPAPI em repouso)         |  |
 |  |  - Assinatura Hash SHA-256  |  |  - Validação Criptográfica pré-restauração       |  |
 |  |  - Detecção de Alterações   |  |  - Prevenção de substituição acidental de arquivos| |
 |  +-----------------------------+  +--------------------------------------------------+  |
 |  +-----------------------------+  +--------------------------------------------------+  |
-|  |  Motor de Regras e Risco    |  |  Exportação de Evidências                        |  |
-|  |  - Score de Risco (0-100)   |  |  - Pacotes de Auditoria Forense (.xlsx, .json)   |  |
-|  |  - Alertas em Tempo Real    |  |  - Cadeia de Custódia Imutável                   |  |
+|  |  Motor de Regras e Risco    |  |  Exportação Auxiliar de Auditoria                 |  |
+|  |  - Score de Risco (0-100)   |  |  - Pacotes de Auditoria Auxiliar (.xlsx, .json)  |  |
+|  |  - Alertas em Tempo Real    |  |  - Trilha Local Estruturada em SQLite             |  |
 |  +-----------------------------+  +--------------------------------------------------+  |
 +-----------------------------------------------------------------------------------------+
                                              |
@@ -111,7 +111,7 @@ Em termos funcionais e estruturais, o sistema opera como uma **pipeline de dados
 +-----------------------------------------------------------------------------------------+
 |                                 APIS NATIVAS DO WINDOWS                                 |
 |                                                                                         |
-|      kernel32.dll (ReadDirectoryChangesW) |  crypt32.dll (CNG SHA-256)                  |
+|      kernel32.dll (ReadDirectoryChangesW) |  crypt32.dll (CNG SHA-256 & DPAPI)          |
 |      wintrust.dll (Validação de Assinatura) |  version.dll (Metadados de Executáveis)     |
 |      user32.dll                           |  shell32.dll                                |
 +-----------------------------------------------------------------------------------------+
@@ -288,7 +288,7 @@ O módulo `GerenciamentoMetadados` inspeciona e cataloga mais de **30 categorias
 
 ---
 
-## 9. Subsistema de Segurança, Quarentena e Forense
+## 9. Subsistema de Segurança, Quarentena Lógica e Auditoria Auxiliar
 
 `source::security::SecurityManager` atua como a fachada central do subsistema de segurança:
 
@@ -298,7 +298,7 @@ O módulo `GerenciamentoMetadados` inspeciona e cataloga mais de **30 categorias
          ┌──────────────────┬──────────────┴─────┬──────────────────┐
          ▼                  ▼                    ▼                  ▼
 base_01_baseline    agre_01_motor_regras    quar_01_quarentena   evid_01_exportacao
-- Hash SHA-256      - Regras locais         - Isolamento         - Pacotes Forenses
+- Hash SHA-256      - Regras locais         - Snapshot DPAPI     - Relatórios Auxiliares
 - Inventário drift  - Score Risco (0-100)   - Restauração Segura - XLSX, JSON, CSV
 ```
 
@@ -306,7 +306,7 @@ base_01_baseline    agre_01_motor_regras    quar_01_quarentena   evid_01_exporta
 - **`base_01_baseline_criptografico`:** Gera e armazena assinaturas hash CNG SHA-256 e calcula entropia de Shannon em passagem única (`analyze_file_crypto`) para os arquivos da árvore (leitura integral até 64 MB; amostragem em 3 janelas de 4 MB acima de 64 MB), sinalizando `high_entropy_binary` em arquivos monitorados com entropia `≥ 7,25 bits/byte`.
 - **`risk_01_score_risco` & `agre_01_motor_regras`:** Motor analítico com tabelas `constexpr` e janela de exclusão `std::deque` (`O(log n)` via `std::ranges::lower_bound`) que avalia regras como `entropia_anomala_payload`, soma **+15** pontos no risco (`alta_entropia_shannon`) e gera alertas determinísticos (Baixo, Médio, Alto e Crítico).
 - **`SecurityManager` (`secore_02_SecurityManager`):** Expõe APIs tipadas `std::expected<void, QString>` para limpeza do banco de segurança e restauração segura de quarentena e versões monitoradas.
-- **`quar_01_quarentena`:** Isola bytes de binários suspeitos com registro do hash SHA-256 original.
+- **`quar_01_quarentena`:** Captura snapshots lógicos em SQLite (protegidos por DPAPI para novos blobs via `CryptProtectData`) com registro do hash SHA-256, preservando o arquivo original intacto salvo remoção externa.
 - **`RecoveryDialog`:** Diálogo de quarentena com atualização diferencial sem tremulação (`find_row_by_text`) e restauração com verificação criptográfica estrita prévia.
 - **`AlertCenterDialog`:** Central de triagem de incidentes com correlação direta entre regras violadas e evidências.
 - **`SessionCenterDialog`:** Carregamento assíncrono em segundo plano (`run_on_security_runtime_thread`) para análise temporal sem travamento da UI.
@@ -431,8 +431,8 @@ Para suportar operações de alta intensidade sem comprometer a fluidez da inter
 
 # Linceu Lighthouse — System Architecture & Technical Specifications
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Standard:** C++23 | Qt 6.12.0 | Win32 API (`ReadDirectoryChangesW`, `wintrust`, `version`, `crypt32`) | SQLite3  
 **Target Platform:** Windows 11 / Windows 10 / Windows Server 2022+ (x64)  
 **Author:** Fernando Nillsson Cidade  
@@ -441,9 +441,9 @@ Para suportar operações de alta intensidade sem comprometer a fluidez da inter
 
 ## 1. Architectural Overview & Vision
 
-**Linceu Lighthouse** is a native Windows desktop platform engineered in C++23 with Qt 6.12.0, designed to provide absolute visibility, structured chronological history, non-AI file activity intelligence, and local forensic security auditing.
+**Linceu Lighthouse** is a native Windows desktop platform engineered in C++23 with Qt 6.12.0, designed to provide visibility, structured chronological history, non-AI file activity intelligence, and local auxiliary security auditing.
 
-The architecture is built upon the **Sovereign Privacy (Local-First)** foundation: all filesystem events, enriched metadata, SQLite databases, memory caches, and forensic audit evidence are processed and stored strictly on the user's host machine. There are **zero external network calls, zero telemetry beacons, zero cloud dependencies, and zero reliance on external AI APIs or Large Language Models (LLMs)**. All classification, behavioral analysis, and risk scoring routines operate using pure algorithmic logic and deterministic mathematics.
+The architecture is built upon the **Local-First Privacy** foundation: all filesystem events, enriched metadata, SQLite databases, memory caches, and auxiliary audit exports are processed and stored strictly on the user's host machine. There are **zero external network calls, zero application telemetry beacons, zero cloud dependencies, and zero reliance on external AI APIs or Large Language Models (LLMs)**. All classification, behavioral analysis, and risk scoring routines operate using pure algorithmic logic and deterministic mathematics.
 
 Structurally, the application functions as a **local data pipeline organized into 7 cooperating domains**:
 
@@ -512,15 +512,15 @@ Structurally, the application functions as a **local data pipeline organized int
 |                                 (source/security/ - C++23)                              |
 |                                                                                         |
 |  +-----------------------------+  +--------------------------------------------------+  |
-|  |  Baseline & Integrity       |  |  Quarantine & Secure Restoration                 |  |
-|  |  - Cryptographic Baseline   |  |  - Malicious / Suspicious File Isolation         |  |
+|  |  Baseline & Integrity       |  |  Logical Quarantine & Validated Recovery        |  |
+|  |  - Cryptographic Baseline   |  |  - DPAPI-Protected SQLite Snapshots              |  |
 |  |  - SHA-256 Hash Fingerprint |  |  - Pre-restoration SHA-256 Hash Verification     |  |
 |  |  - Baseline Drift Detection |  |  - Accidental File Overwrite Prevention          |  |
 |  +-----------------------------+  +--------------------------------------------------+  |
 |  +-----------------------------+  +--------------------------------------------------+  |
-|  |  Rule Engine & Risk Scoring |  |  Forensic Evidence Export                        |  |
-|  |  - Risk Score (0-100)       |  |  - Forensic Audit Packages (.xlsx, .json, .csv)  |  |
-|  |  - Real-time Alert Center   |  |  - Tamper-evident Chain of Custody               |  |
+|  |  Rule Engine & Risk Scoring |  |  Auxiliary Audit Export                          |  |
+|  |  - Risk Score (0-100)       |  |  - Auxiliary Audit Packages (.xlsx, .json, .csv) |  |
+|  |  - Real-time Alert Center   |  |  - Structured Local SQLite Trail                 |  |
 |  +-----------------------------+  +--------------------------------------------------+  |
 +-----------------------------------------------------------------------------------------+
                                              |
@@ -528,7 +528,7 @@ Structurally, the application functions as a **local data pipeline organized int
 +-----------------------------------------------------------------------------------------+
 |                                 NATIVE WINDOWS OS APIS                                  |
 |                                                                                         |
-|      kernel32.dll (ReadDirectoryChangesW) |  crypt32.dll (CNG SHA-256)                  |
+|      kernel32.dll (ReadDirectoryChangesW) |  crypt32.dll (CNG SHA-256 & DPAPI)          |
 |      wintrust.dll (Authenticode Checking) |  version.dll (Executable Metadata)          |
 |      user32.dll                           |  shell32.dll                                |
 +-----------------------------------------------------------------------------------------+
@@ -705,7 +705,7 @@ The `GerenciamentoMetadados` subsystem extracts over **30 attribute dimensions**
 
 ---
 
-## 9. Security, Forensic & Quarantine Subsystem
+## 9. Security, Logical Quarantine & Auxiliary Audit Subsystem
 
 `source::security::SecurityManager` acts as the security facade:
 
@@ -715,7 +715,7 @@ The `GerenciamentoMetadados` subsystem extracts over **30 attribute dimensions**
          ┌──────────────────┬──────────────┴─────┬──────────────────┐
          ▼                  ▼                    ▼                  ▼
 base_01_baseline    agre_01_motor_regras    quar_01_quarentena   evid_01_exportacao
-- SHA-256 Hashes    - Local Rules Engine    - Isolation          - Forensic Packages
+- SHA-256 Hashes    - Local Rules Engine    - DPAPI Snapshots    - Auxiliary Packages
 - Drift Auditing    - Risk Score (0-100)    - Safe Restoration   - XLSX, JSON, CSV
 ```
 
@@ -723,7 +723,7 @@ base_01_baseline    agre_01_motor_regras    quar_01_quarentena   evid_01_exporta
 - **`base_01_baseline_criptografico`:** Computes and stores Windows CNG SHA-256 hashes paired with single-pass Shannon entropy (`analyze_file_crypto`; full read ≤ 64 MB, deterministic 3-window 4 MB sampling > 64 MB), flagging `high_entropy_binary` on monitored items reaching `≥ 7.25 bits/byte`.
 - **`risk_01_score_risco` & `agre_01_motor_regras`:** Algorithmic heuristic engine using `constexpr` tables and `O(log n)` `std::deque` pruning (`std::ranges::lower_bound`), evaluating rules such as `entropia_anomala_payload`, adding **+15** risk points (`alta_entropia_shannon`), and raising alerts across 4 deterministic tiers (Low, Medium, High, Critical).
 - **`SecurityManager` (`secore_02_SecurityManager`):** Provides typed `std::expected<void, QString>` APIs for security database cleanup and safe quarantine/monitored-version restoration.
-- **`quar_01_quarentena`:** Safely isolates suspected files while recording original SHA-256 checksums in SQLite.
+- **`quar_01_quarentena`:** Captures logical snapshots of flagged files in SQLite (with Windows DPAPI encryption for new blobs) and original SHA-256 digests without modifying or blocking original on-disk files.
 - **`RecoveryDialog`:** Quarantine recovery interface featuring flicker-free differential updating (`find_row_by_text`) and mandatory pre-restoration SHA-256 cryptographic validation.
 - **`AlertCenterDialog`:** Incident triage console directly correlating triggered security rules with forensic evidence.
 - **`SessionCenterDialog`:** Asynchronous background session loading (`run_on_security_runtime_thread`) preventing UI latency during historical reviews.

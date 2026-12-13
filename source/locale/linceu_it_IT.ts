@@ -6991,5 +6991,91 @@ I nuovi eventi potranno essere registrati di nuovo immediatamente se il monitora
         <source>save_and_apply</source>
         <translation>Salva e Applica</translation>
     </message>
+    <message>
+        <source>security_quarantine_logical_notice</source>
+        <translation>Quarantena Logica (Snapshot DPAPI): le voci elencate sono copie preservate nel database SQLite locale (nuovi blob protetti con Windows DPAPI). Il file originale su disco NON viene eliminato né bloccato automaticamente. Strumento ausiliario (non sostituisce antivirus/EDR né perizie forensi giudiziarie).</translation>
+    </message>
+    <message>
+        <source>eula_consent_window_title</source>
+        <translation>Linceu Lighthouse — Condizioni d'Uso e Privacy</translation>
+    </message>
+    <message>
+        <source>eula_consent_header_title</source>
+        <translation>LINCEU LIGHTHOUSE — Accettazione Obbligatoria dei Termini (Versione %1)</translation>
+    </message>
+    <message>
+        <source>eula_consent_language_label</source>
+        <translation>Lingua:</translation>
+    </message>
+    <message>
+        <source>eula_consent_summary_text</source>
+        <translation>Prima di avviare il monitoraggio, leggi le Condizioni d'Uso (EULA / Licenza) e l'Informativa sulla Privacy. Linceu Lighthouse opera al 100% in locale come strumento ausiliario di audit e sicurezza (i nuovi snapshot in quarantena logica sono cifrati via DPAPI senza eliminare gli originali; non sostituisce antivirus/EDR né una perizia forense giudiziaria).</translation>
+    </message>
+    <message>
+        <source>eula_consent_tab_terms</source>
+        <translation>Condizioni d'Uso / Licenza</translation>
+    </message>
+    <message>
+        <source>eula_consent_tab_privacy</source>
+        <translation>Informativa sulla Privacy</translation>
+    </message>
+    <message>
+        <source>eula_consent_checkbox_text</source>
+        <translation>Ho letto, compreso e accetto integralmente le Condizioni d'Uso e l'Informativa sulla Privacy, incluso l'ambito ausiliario e non forense del software.</translation>
+    </message>
+    <message>
+        <source>eula_consent_decline_button</source>
+        <translation>Rifiuta ed Esci</translation>
+    </message>
+    <message>
+        <source>eula_consent_accept_button</source>
+        <translation>Accetta e Continua</translation>
+    </message>
+    <message>
+        <source>fork_placeholder_eula</source>
+        <translation>Compilazione Indipendente (GNU AGPLv3-only)
+
+I documenti commerciali ufficiali del Microsoft Store sono stati omessi o rimossi in questa build.
+Questo eseguibile deriva dal codice sorgente aperto rilasciato sotto GNU Affero General Public License v3 (AGPL-3.0-only).
+Chi compila o distribuisce versioni derivate è pienamente responsabile di fornire i propri termini d'uso, avvisi legali e conformità normativa applicabile, senza utilizzare i segni distintivi ufficiali.
+
+Ambito tecnico: strumento ausiliario local-first di monitoraggio e audit dei file (non è un antivirus, EDR né una suite peritale forense giudiziaria certificata).</translation>
+    </message>
+    <message>
+        <source>fork_placeholder_privacy</source>
+        <translation>Informativa sulla Privacy per Compilazione Indipendente
+
+L'informativa ufficiale del Microsoft Store non è inclusa in questa build derivata.
+Per impostazione predefinita nel codice aperto, l'applicazione elabora i file localmente senza telemetria propria; tuttavia, il responsabile di questa build o distribuzione derivata è tenuto a pubblicare la propria Informativa sulla Privacy e informare gli interessati sul trattamento dei dati.</translation>
+    </message>
+    <message>
+        <source>fork_placeholder_generic</source>
+        <translation>Documento istituzionale ufficiale non incluso in questa compilazione indipendente.
+Codice sorgente aperto sotto GNU AGPLv3-only (AGPL-3.0-only); librerie Qt collegate dinamicamente sotto GNU LGPLv3.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_empty_content_error</source>
+        <translation>Impossibile proteggere contenuto vuoto nella quarantena logica.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_size_limit_error</source>
+        <translation>Lo snapshot supera la dimensione massima supportata da DPAPI.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_protect_error</source>
+        <translation>Errore durante la protezione del blob in quarantena tramite Windows DPAPI (errore %1).</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_invalid_size_error</source>
+        <translation>Il blob protetto in quarantena ha una dimensione non valida.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_unprotect_error</source>
+        <translation>Errore durante la decifratura del blob in quarantena tramite Windows DPAPI (errore %1). Verifica che il ripristino avvenga sullo stesso utente/computer Windows.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_sha256_mismatch_error</source>
+        <translation>Verifica crittografica SHA-256 non riuscita per lo snapshot in quarantena.</translation>
+    </message>
 </context>
 </TS>

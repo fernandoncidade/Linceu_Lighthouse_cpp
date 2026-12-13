@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "gadmfil_08_atualizar_contagem_apos_idioma.h"
 
 #include "source/tools/fil_01_Filtros.h"

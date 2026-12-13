@@ -1,3 +1,34 @@
+RELEASE NOTES: Version 2026.12.1.0
+
+GENERAL SUMMARY OF IMPROVEMENTS AND NEW FEATURES
+
+Version 2026.12.1.0 delivers greater transparency and local data safety for everyday operation: it introduces a required first-launch window to review and accept the Terms of Use and Privacy Policy across all six languages, strengthens protection for saved quarantine copies by tying them to your Windows user account, clarifies the software's auxiliary role across the interface, manuals, and command-line tool, expands real-time dynamic translations, and streamlines distributed packages.
+
+
+1. FIRST-LAUNCH TERMS AND PRIVACY ACCEPTANCE SCREEN (SIX LANGUAGES)
+- Clear Review Before Monitoring: On first startup, or whenever terms are updated, a dedicated welcome dialog displays the Terms of Use and Privacy Policy in separate tabs before monitoring begins.
+- Instant Language Switching and Local Confirmation: You can switch languages directly inside the welcome screen with immediate live translation of all visible texts; after checking the confirmation box and accepting, both your language choice and consent are saved locally on your computer.
+
+
+2. STRONGER PROTECTION AND CLARITY IN QUARANTINE AND RECOVERY
+- Protection Tied to Your Windows Account: Newly captured backup copies in quarantine are now automatically protected using native Windows user-account security, helping prevent unauthorized access from other user accounts or devices.
+- Compatibility With Earlier Records and Restore Verification: Copies saved by previous versions remain accessible without compatibility breaks, and every restoration strictly verifies file integrity before writing to your chosen destination folder.
+- Clear Guidance on Preserved Copies: Both the Quarantine and Recovery screen and the command-line tool now clearly explain that quarantine stores preserved local copies for inspection without automatically deleting or blocking the original files on disk.
+
+
+3. CLEARER PRIVACY POLICY, LEGAL NOTICES, MANUALS, AND COMMAND-LINE TOOL
+- Offline Operation and Store Diagnostics Clarity: The Privacy Policy now explains fully local offline processing with zero application telemetry in greater detail, clarifies how optional system diagnostics work when installed via the Microsoft Store, and outlines data-controller responsibilities in corporate deployments.
+- Clear Auxiliary Utility Scope Across Guides: The About window, copyright notices, third-party component notices, Privacy Policy, and built-in manuals in six languages were updated to make clear that the program serves as an auxiliary auditing and security tool rather than replacing antivirus protection or formal judicial forensics.
+- Aligned Command-Line Utility: The command-line tool has been aligned with the current release and now shows concise scope and logical-quarantine notices in text mode while keeping structured outputs clean for automation.
+
+
+4. CLEANER PACKAGES, REAL-TIME TRANSLATIONS, AND INDEPENDENT BUILDS
+- Updated Component Notices Without Legacy Clutter: Outdated third-party license files no longer used by the program were removed from distributed packages, and component notices now give clear guidance on library replacement and rebuilding.
+- Faithful Dynamic Translations and Neutral Independent Mode: All new interface messages now switch languages dynamically at runtime with strict consistency across Portuguese, English, Spanish, French, Italian, and German; independent open-source builds that omit official Store documents automatically display clear neutral notices.
+- Streamlined Project Organization: Legacy internal helper tools were removed after consolidating version, date, and translation maintenance into an external unified workflow.
+
+_________________________________________________
+
 RELEASE NOTES: Version 2026.11.22.0
 
 GENERAL SUMMARY OF IMPROVEMENTS AND NEW FEATURES

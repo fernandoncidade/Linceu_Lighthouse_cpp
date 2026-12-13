@@ -14,8 +14,8 @@
 
 # Linceu Lighthouse — Referência da Linha de Comando (CLI) & Console
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Executáveis:** `Linceu_Lighthouse.exe` (Interface gráfica com suporte a parâmetros) | `linceu-lighthouse-cli.exe` (Utilitário de console headless)  
 **Plataforma Alvo:** Windows 10 / Windows 11 / Windows Server 2022+ (x64)  
 
@@ -81,7 +81,7 @@ linceu-lighthouse-cli.exe <comando> [opções]
 | `metadata <arquivo>` | Extrai metadados técnicos avançados de arquivos PE/Executáveis (validação Authenticode, arquitetura, carimbos temporais, seções) e calcula a entropia de Shannon em passagem única (`bits/byte`, razão normalizada, bytes distintos e flag `high_entropy` para `≥ 7,25 bits/byte` em arquivos `≥ 256` bytes) nos formatos `text`, `json` e `csv`. |
 | `baseline <caminho>` | Compara o estado atual dos arquivos contra a baseline criptográfica armazenada no SQLite, detectando desvios (*drift*). |
 | `alerts` | Consulta e lista alertas de segurança e violações de regras registradas no banco de auditoria. |
-| `quarantine <ação>` | Gerencia o cofre criptográfico de quarentena (`list` ou `restore <id> <destino>`). |
+| `quarantine <ação>` | Gerencia o cofre local de quarentena lógica (`list` ou `restore <id> <destino>`). |
 | `sessions` | Lista o histórico de sessões de monitoramento e auditoria persistidas. |
 
 ### 3.3. Opções Globais
@@ -134,10 +134,10 @@ linceu-lighthouse-cli.exe baseline "C:\ScriptsOperacionais" --update
 
 ### 4.6. Gestão do Cofre de Quarentena
 ```powershell
-# Listar artefatos em quarentena
+# Listar snapshots registrados na quarentena lógica
 linceu-lighthouse-cli.exe quarantine list --format text
 
-# Restaurar arquivo da quarentena após análise forense
+# Restaurar snapshot da quarentena lógica após análise técnica (com verificação SHA-256)
 linceu-lighthouse-cli.exe quarantine restore 5 "C:\Restaurados\arquivo_analisado.dll"
 ```
 
@@ -165,8 +165,8 @@ O `linceu-lighthouse-cli.exe` emite códigos de saída padronizados para garanti
 
 # Linceu Lighthouse — Command-Line Interface (CLI) & Console Reference
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Executables:** `Linceu_Lighthouse.exe` (GUI with CLI parameters) | `linceu-lighthouse-cli.exe` (Headless Console CLI)  
 **Target Platform:** Windows 10 / Windows 11 / Windows Server 2022+ (x64)  
 
@@ -232,8 +232,8 @@ linceu-lighthouse-cli.exe <command> [options]
 | `metadata <file>` | Extracts deep technical metadata from PE/executable files (Authenticode digital signature, architecture, timestamps, section headers) and computes single-pass Shannon entropy (`bits/byte`, normalized ratio, distinct bytes, and `high_entropy` flag for `≥ 7.25 bits/byte` on files `≥ 256` bytes) across `text`, `json`, and `csv` outputs. |
 | `baseline <path>` | Compares current filesystem state against cryptographic baselines stored in SQLite, reporting detected drift. |
 | `alerts` | Queries and lists recorded security alerts and rule violations from the audit database. |
-| `quarantine <action>` | Manages the cryptographic quarantine vault (`list` or `restore <id> <destination>`). |
-| `sessions` | Lists the historical record of filesystem observation and forensic audit sessions. |
+| `quarantine <action>` | Manages the local logical-quarantine vault (`list` or `restore <id> <destination>`). |
+| `sessions` | Lists the historical record of filesystem observation and local audit sessions. |
 
 ### 3.3. Global Options
 
@@ -285,10 +285,10 @@ linceu-lighthouse-cli.exe baseline "C:\ProductionScripts" --update
 
 ### 4.6. Quarantine Vault Management
 ```powershell
-# List items currently held in quarantine
+# List snapshots currently stored in logical quarantine
 linceu-lighthouse-cli.exe quarantine list --format text
 
-# Safely restore an analyzed file from quarantine
+# Safely restore a snapshot from logical quarantine (with DPAPI unprotect and SHA-256 check)
 linceu-lighthouse-cli.exe quarantine restore 5 "C:\Restored\verified_file.dll"
 ```
 

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "src_02_SplashAppStarter.h"
 
 #include <QApplication>
@@ -21,6 +24,7 @@
 #include "source/gui/ic_08_Internacionalizador.h"
 #include "source/security/secore_01_postgres_utils.h"
 #include "source/services/GerenciamentoBaseEvento/gbank_20_db_writer.h"
+#include "source/ui/GerenciamentoMenusUI/gmui_28_EulaConsentDialog.h"
 #include "source/utils/IconUtils.h"
 #include "source/utils/LogManager.h"
 
@@ -284,6 +288,32 @@ void SplashAppStarter::loader() {
         try {
             source::gui::Internacionalizador::inicializar_sistema_traducao(app_);
         } catch (...) {
+        }
+
+        if (!source::ui::GerenciamentoMenusUI::has_accepted_current_terms()) {
+            if (splash_ != nullptr) {
+                splash_->hide();
+            }
+            const bool accepted = source::ui::GerenciamentoMenusUI::ensure_eula_consent_accepted(nullptr);
+            if (!accepted) {
+                if (app_ != nullptr) {
+                    app_->setQuitOnLastWindowClosed(true);
+                }
+                if (splash_ != nullptr) {
+                    splash_->close();
+                }
+                if (app_ != nullptr) {
+                    app_->quit();
+                }
+                return;
+            }
+            try {
+                source::gui::Internacionalizador::inicializar_sistema_traducao(app_);
+            } catch (...) {
+            }
+            if (splash_ != nullptr) {
+                splash_->show();
+            }
         }
 
         source::utils::LogManager::get_logger().debug("SplashAppStarter: criando InterfaceMonitor");

@@ -1,85 +1,57 @@
-TERMINI DI LICENZA COMMERCIALE E DISTRIBUZIONE MICROSOFT STORE — LINCEU LIGHTHOUSE
-Versione 2026.11.22.0, 22 novembre 2026
-Autore e Titolare: Fernando Nillsson Cidade (Sviluppatore Indipendente, Persona Fisica)
+NOTA DI DOPPIA LICENZA E DISTRIBUZIONE COMMERCIALE (MICROSOFT STORE) — LINCEU LIGHTHOUSE
+Versione 2026.12.1.0, 1 dicembre 2026
+Autore e Titolare: Fernando Nillsson Cidade
 Canale Ufficiale di Assistenza: linceu_lighthouse@outlook.com
 Canale Ufficiale di Distribuzione Commerciale: Microsoft Store
 
 ================================================================================
-1. TITOLARITÀ E NATURA DELLO SVILUPPO
+1. TITOLARITÀ, DOPPIA LICENZA E RISERVA PROSPETTICA SULLA DOCUMENTAZIONE
 ================================================================================
 
-1.1. Il software Linceu Lighthouse è un'opera dell'ingegno di titolarità esclusiva di Fernando 
-     Nillsson Cidade, persona fisica e sviluppatore indipendente, protetto dalla Legge sui 
-     Software (Legge Federale n. 9.609/1998) e dalla Legge sul Diritto d'Autore (Legge n. 9.610/1998).
+1.1. Il software Linceu Lighthouse è opera intellettuale di titolarità esclusiva di Fernando Nillsson Cidade, protetta dalle leggi applicabili su software e diritto d'autore (Legge brasiliana n. 9.609/1998 e Legge n. 9.610/1998).
 
-1.2. Lo sviluppatore opera come persona fisica, non costituendo un istituto finanziario o 
-     persona giuridica commerciale. Non vi è addebito diretto di interessi moratori, penali 
-     o fatturazione diretta tramite mezzi bancari terzi (come bonifici emessi dall'autore).
+1.2. Il presente documento integra l'EULA ufficiale, chiarendo la coesistenza tra il codice sorgente comunitario (GNU AGPLv3) e la licenza commerciale del binario ufficiale su Microsoft Store.
+
+1.3. Mentre il codice sorgente nel repository è distribuito sotto GNU AGPLv3 (ferma l'irrevocabilità delle versioni precedenti ai sensi della Sezione 2), la documentazione tecnica e istituzionale e i segni distintivi ufficiali restano sotto riserva esclusiva prospettica del titolare (Tutti i diritti riservati; GNU AGPLv3 Sezione 7(e)).
 
 ================================================================================
-2. DISTRIBUZIONE COMMERCIALE TRAMITE MICROSOFT STORE
+2. DISTRIBUZIONE MICROSOFT STORE E SOSTITUZIONE DEI SALT
 ================================================================================
 
-2.1. La commercializzazione ufficiale della versione compilata (eseguibile binario) di Linceu Lighthouse è 
-     effettuata prioritariamente tramite la piattaforma digitale Microsoft Store.
+2.1. La distribuzione commerciale ufficiale del binario compilato di Linceu Lighthouse avviene tramite Microsoft Store, la cui infrastruttura gestita da Microsoft Corporation cura pagamenti, rimborsi e dispositivi collegati.
 
-2.2. L'elaborazione dei pagamenti, incassi, rimborsi, conversioni di valuta e la 
-     gestione del diritto di installazione su più dispositivi Windows collegati all'account 
-     dell'utente sono gestiti e garantiti direttamente dall'infrastruttura di 
-     Microsoft Corporation, conformemente alle Condizioni di Vendita del Microsoft Store e alle 
-     Condizioni Standard di Licenza per Applicazioni (Standard Application License Terms - SALT).
+2.2. SOSTITUZIONE FORMALE DEI SALT (ADA SEZIONE 4.i) E CONFORMITÀ GNU LGPLv3:
+     Ai sensi della Sezione 4.i del Microsoft Store App Developer Agreement (ADA), l'EULA proprio di Linceu Lighthouse SOSTITUISCE i Termini Standard di Licenza Applicazione (SALT) di Microsoft Store.
+     In stretta conformità alla Sezione 4 della GNU LGPLv3, restano integralmente tutelati i diritti dell'utente di modificare, sostituire, ricollegare ed eseguire il debug delle modifiche (anche mediante estrazione del pacchetto MSIX o ricompilazione aperta sotto AGPLv3) relative ai 10 moduli dinamici di Qt 6.12.0 (Core, Gui, Widgets, Sql, Xml, Concurrent, OpenGL, OpenGLWidgets, Quick e Qml).
 
-2.3. L'acquisto commerciale tramite Microsoft Store garantisce all'acquirente il diritto 
-     di utilizzare l'applicazione conformemente all'EULA commerciale, inclusi aggiornamenti 
-     automatici dello Store ed esenzione dagli obblighi copyleft di GNU AGPLv3 per uso interno.
+2.3. L'acquisto commerciale su Microsoft Store esenta l'uso interno del binario ufficiale dagli obblighi reciproci di divulgazione del codice della Sezione 13 della GNU AGPLv3.
 
 ================================================================================
-3. CONVIVENZA CON L'EDIZIONE OPEN SOURCE (GNU AGPLv3)
+3. COESISTENZA CON L'EDIZIONE OPEN SOURCE (GNU AGPLv3)
 ================================================================================
 
-3.1. La distribuzione commerciale su Microsoft Store coesiste con la disponibilità pubblica 
-     del codice sorgente nel repository GitHub sotto licenza GNU Affero General Public License v3.
-
-3.2. Gli utenti e gli sviluppatori che non desiderano acquistare la versione commerciale su 
-     Microsoft Store hanno pieno diritto legale di ottenere il codice sorgente, verificarlo, compilare 
-     le proprie versioni e utilizzarle gratuitamente, mantenendo la stretta 
-     osservanza delle clausole di condivisione e reciprocità previste dalla GNU AGPLv3.
+3.1. L'edizione commerciale coesiste con il codice sorgente pubblico sotto GNU AGPLv3. Chiunque può verificare, modificare e compilare le proprie versioni rispettando la reciprocità della GNU AGPLv3 e senza impiegare il segno distintivo ufficiale per contraddistinguere prodotti derivati (Sezione 7(e)).
 
 ================================================================================
-4. AMBITO E LIMITAZIONI DEL SUPPORTO TECNICO
+4. AMBITO TECNICO, VALIDITÀ TECNICA E SUPPORTO (LEGGE N. 9.609/1998)
 ================================================================================
 
-4.1. Trattandosi di un progetto mantenuto individualmente dallo sviluppatore, il supporto 
-     tecnico agli acquirenti di Microsoft Store e agli utenti della community è fornito 
-     esclusivamente tramite l'email ufficiale: linceu_lighthouse@outlook.com.
+4.1. Validità Tecnica: Ai sensi degli Artt. 7 e 8 della Legge brasiliana n. 9.609/1998, il termine di validità tecnica di questa versione commerciale è di 12 (dodici) mesi dalla pubblicazione/acquisto, assicurando chiarimenti tecnici complementari tramite e-mail ufficiale (linceu_lighthouse@outlook.com) in regime best-effort (senza supporto telefonico, accesso remoto o SLA 24/7).
 
-4.2. LIMITAZIONI ESPRESSE DI ASSISTENZA:
-     - NON viene fornito supporto telefonico;
-     - NON viene fornito accesso remoto a computer o server degli utenti;
-     - NON vi è impegno per un SLA (Accordo sul Livello di Servizio) commerciale continuo di 24 ore;
-     - L'assistenza viene fornita in regime di miglior sforzo ragionevole (best-effort), in 
-       tempi compatibili con la disponibilità del manutentore.
+4.2. Limiti Peritali e Quarantena Logica: Linceu Lighthouse (GUI e CLI) è uno strumento tecnico ausiliario di audit locale (NON sostituisce antivirus/EDR certificati né costituisce perizia forense ufficiale o catena di custodia autonoma). La funzione Quarantena esegue acquisizione logica di snapshot in SQLite locale (cifrata con Windows DPAPI per le nuove acquisizioni) senza rimuovere né bloccare il file originale su disco.
 
 ================================================================================
-5. PROTEZIONE DEI DATI PERSONALI E PRIVACY (LGPD - LEGGE N. 13.709/2018)
+5. PRIVACY, TITOLARE DEL TRATTAMENTO E DIAGNOSTICA STORE
 ================================================================================
 
-5.1. Linceu Lighthouse è stato strutturato secondo il concetto di Privacy Locale (Local-First). L'autore 
-     non raccoglie, non memorizza e non tratta dati personali, telemetrici o di fatturazione.
+5.1. L'applicazione opera in modalità Local-First senza telemetria propria. La distribuzione su Microsoft Store può comportare la raccolta facoltativa di segnalazioni di errore e analisi della piattaforma (Error Reporting Data / App Analytics — ADA Sezione 9.b) soggetta alle impostazioni sulla privacy di Windows dell'utente.
 
-5.2. I dati anagrafici e finanziari raccolti durante l'atto di acquisto su Microsoft Store 
-     sono di esclusiva responsabilità di Microsoft Corporation, applicandosi l'Informativa 
-     sulla Privacy di detta piattaforma.
+5.2. Nei contesti aziendali, il cliente agisce quale esclusivo Titolare del Trattamento (GDPR Art. 4(7) / LGPD Art. 5, VI) per metadati e percorsi locali. I dati di fatturazione sono gestiti esclusivamente da Microsoft Corporation.
 
 ================================================================================
-6. ESCLUSIONE DI RESPONSABILITÀ CIVILE (LEGGE SUI SOFTWARE E CODICE CIVILE)
+6. LIMITI DI RESPONSABILITÀ E SALVAGUARDIA IMPERATIVA (ITALIA, UE E BRASILE)
 ================================================================================
 
-6.1. Ai sensi degli articoli 7 e 8 della Legge n. 9.609/1998 e del Codice Civile Brasiliano, 
-     il software viene fornito "così com'è" (as-is). Lo sviluppatore declina ogni responsabilità 
-     per eventuali incompatibilità operative con sistemi terzi, guasti hardware, lucri 
-     cessanti, perdite commerciali o corruzione di file.
+6.1. Esclusivamente nei contratti B2B paritari (Codice Civile brasiliano Art. 421-A e disciplina commerciale equivalente), la responsabilità dell'autore per danni diretti imputabili al binario ufficiale è limitata al corrispettivo versato negli ultimi 12 mesi, salvo dolo o colpa grave.
 
-6.2. La responsabilità dello sviluppatore nei confronti dell'acquirente della versione commerciale, 
-     in caso di condanna giudiziale definitiva, sarà strettamente limitata all'importo pagato 
-     per l'acquisizione della licenza su Microsoft Store.
+6.2. SALVAGUARDIA IMPERATIVA: Nessuna disposizione della presente Nota o dell'EULA esclude o limita diritti irrinunciabili di consumatori o danneggiati previsti dal Codice del Consumo Artt. 33/36 (Italia), dalle Direttive 2011/83/UE, (UE) 2019/770 e (UE) 2024/2853 Art. 15, dal BGB §§ 305/307/309 Nr. 7 (Germania), dal Code de la consommation Art. R.212-1(6) e Code Civil Art. 1641 (Francia), dal TRLGDCU Art. 86 (Spagna), dal CDC (Brasile) o dalle norme inderogabili sulla competenza (Bruxelles I bis Artt. 17–19; CDC Art. 101, I).

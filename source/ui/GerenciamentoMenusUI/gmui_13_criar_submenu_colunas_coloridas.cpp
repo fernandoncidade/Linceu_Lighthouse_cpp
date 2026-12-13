@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "gmui_13_criar_submenu_colunas_coloridas.h"
 
 #include <QAction>

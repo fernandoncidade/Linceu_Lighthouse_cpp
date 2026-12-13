@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "gfil_01_on_idioma_alterado.h"
 
 #include <QDateTimeEdit>

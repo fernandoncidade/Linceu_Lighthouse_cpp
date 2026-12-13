@@ -6,8 +6,6 @@
 /cmake/
 CMakePresets.json
 CMakeUserPresets.json
-/mocks/CMakePresets.json
-/mocks/limpar_build_qt6_regeneravel.ps1
 /library/
 /library
 

@@ -6991,5 +6991,91 @@ Novos eventos poderão voltar a ser gravados imediatamente se o monitoramento co
         <source>save_and_apply</source>
         <translation>Salvar e Aplicar</translation>
     </message>
+    <message>
+        <source>security_quarantine_logical_notice</source>
+        <translation>Quarentena Lógica (Snapshot DPAPI): os itens listados são cópias preservadas no banco SQLite local (novos registros protegidos com Windows DPAPI). O arquivo original em disco NÃO é apagado nem bloqueado automaticamente. Ferramenta auxiliar (não substitui antivírus/EDR nem perícia forense judicial).</translation>
+    </message>
+    <message>
+        <source>eula_consent_window_title</source>
+        <translation>Linceu Lighthouse — Termos de Uso e Privacidade</translation>
+    </message>
+    <message>
+        <source>eula_consent_header_title</source>
+        <translation>LINCEU LIGHTHOUSE — Aceite Obrigatório dos Termos (Versão %1)</translation>
+    </message>
+    <message>
+        <source>eula_consent_language_label</source>
+        <translation>Idioma:</translation>
+    </message>
+    <message>
+        <source>eula_consent_summary_text</source>
+        <translation>Antes de iniciar o monitoramento, leia os Termos de Uso (EULA / Licença) e a Política de Privacidade. O Linceu Lighthouse atua 100% localmente como utilitário auxiliar de auditoria e segurança (novos snapshots em quarentena lógica protegidos por DPAPI sem excluir originais; não substitui antivírus/EDR nem perícia forense judicial).</translation>
+    </message>
+    <message>
+        <source>eula_consent_tab_terms</source>
+        <translation>Termos de Uso / Licença</translation>
+    </message>
+    <message>
+        <source>eula_consent_tab_privacy</source>
+        <translation>Política de Privacidade</translation>
+    </message>
+    <message>
+        <source>eula_consent_checkbox_text</source>
+        <translation>Li, compreendi e aceito integralmente os Termos de Uso e a Política de Privacidade, inclusive o escopo auxiliar e não pericial deste software.</translation>
+    </message>
+    <message>
+        <source>eula_consent_decline_button</source>
+        <translation>Recusar e Sair</translation>
+    </message>
+    <message>
+        <source>eula_consent_accept_button</source>
+        <translation>Aceitar e Continuar</translation>
+    </message>
+    <message>
+        <source>fork_placeholder_eula</source>
+        <translation>Compilação Independente (GNU AGPLv3-only)
+
+Os documentos comerciais oficiais distribuídos pela Microsoft Store foram removidos ou omitidos nesta compilação.
+Este executável deriva do código-fonte aberto do projeto sob os termos da GNU Affero General Public License v3 (AGPL-3.0-only).
+Quem compila e distribui versões derivadas é integralmente responsável por fornecer seus próprios termos de uso, avisos legais e conformidade aplicável, sem utilizar os sinais distintivos oficiais.
+
+Escopo técnico: utilitário local-first auxiliar de monitoramento e auditoria de arquivos (não é antivírus, EDR nem perícia forense judicial certificada).</translation>
+    </message>
+    <message>
+        <source>fork_placeholder_privacy</source>
+        <translation>Aviso de Privacidade para Compilação Independente
+
+Os documentos institucionais oficiais da Microsoft Store não acompanham esta compilação.
+Por padrão no código aberto, o aplicativo opera localmente sem telemetria aplicativa própria; contudo, o responsável por esta compilação ou distribuição derivada é integralmente responsável por publicar sua própria Política de Privacidade e informar os titulares sobre o tratamento de dados.</translation>
+    </message>
+    <message>
+        <source>fork_placeholder_generic</source>
+        <translation>Documento institucional oficial não incluído nesta compilação independente.
+Código-fonte aberto licenciado sob GNU AGPLv3-only (AGPL-3.0-only); bibliotecas Qt vinculadas dinamicamente conforme GNU LGPLv3.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_empty_content_error</source>
+        <translation>Não é possível proteger conteúdo vazio na quarentena lógica.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_size_limit_error</source>
+        <translation>Snapshot excede o limite máximo suportado pela DPAPI.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_protect_error</source>
+        <translation>Falha ao proteger blob de quarentena via Windows DPAPI (erro %1).</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_invalid_size_error</source>
+        <translation>Blob protegido em quarentena possui tamanho inválido.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_unprotect_error</source>
+        <translation>Falha ao decifrar blob da quarentena via Windows DPAPI (erro %1). Verifique se a restauração ocorre no mesmo usuário/máquina do Windows.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_sha256_mismatch_error</source>
+        <translation>Falha na verificação criptográfica SHA-256 do snapshot em quarentena.</translation>
+    </message>
 </context>
 </TS>

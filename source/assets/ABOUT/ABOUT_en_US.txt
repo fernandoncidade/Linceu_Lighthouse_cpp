@@ -1,15 +1,15 @@
 Project: LINCEU LIGHTHOUSE
-Version: 2026.11.22.0
+Version: 2026.12.1.0
 Authors: Fernando Nillsson Cidade
 
 Description: Local File Activity Intelligence, History & Audit Platform
 "Know exactly what happened to your files — locally, visually, deterministically."
 
-Linceu Lighthouse is a native C++23 desktop application with Qt 6.11.1 designed to provide total visibility, structured history, and deterministic auditing over the Windows file system. Rather than operating as a simple ephemeral monitor or a restrictive security tool, Linceu Lighthouse integrates three essential layers into a single fluid and modern experience:
+Linceu Lighthouse is a native C++23 desktop application with Qt 6.12.0 designed to provide total visibility, structured history, and deterministic auditing over the Windows file system. Rather than operating as a simple ephemeral monitor or a restrictive security tool, Linceu Lighthouse integrates three essential layers into a single fluid and modern experience:
 
 1. Continuous Activity Monitoring: Real-time tracking of events in the file system (creation, modification, deletion, renaming, moving, and initial scan), with precise semantic correlation of complex events (such as real identification of RENAMED and MOVED without false deletion records).
 2. Searchable History and File Intelligence without AI: Automatic construction of a local historical database in SQLite, enriched with over 30 categories of metadata before and after each change, accompanied by 17 types of native graphical visualizations and detailed statistics.
-3. Security, Audit, and Evidence Generation: Cryptographic baseline, deterministic risk score calculation, local rules engine, quarantine, restoration, and export of forensic evidence packages and executive reports (XLSX, CSV, JSON, XML, TXT, and SQLite).
+3. Security, Audit, and Auxiliary Evidence Export: Cryptographic baseline, deterministic risk score calculation, local rules engine, logical quarantine (DPAPI-protected snapshots in local SQLite without deleting or blocking the original file), restoration, and export of auxiliary operational reports (XLSX, CSV, JSON, XML, TXT, and SQLite) — acting as a technical support utility rather than an antivirus, EDR, or certified judicial-forensics suite.
 
 Absolute Commitment to Privacy (Local-First):
 Your data never leaves your computer. Linceu Lighthouse operates 100% offline, without cloud dependency, without telemetry collection, without account creation, and without artificial intelligence or language models (LLM/RAG). All analytical intelligence stems from deterministic statistical and computational algorithms executed directly on your processor.
@@ -21,7 +21,7 @@ The 5 Operating Modes of Linceu Lighthouse
 * History Mode (File History / What Changed?): Temporal query to answer "What happened to my file?", tracking its genealogical tree of edits, renames, and moves.
 * Intelligence & Analytics Mode: Understanding operational patterns, peak activity times, most modified file types, and temporal heatmaps.
 * Security & Integrity Mode: Deterministic anomaly detection, cryptographic hash auditing, integrity preservation, and session management.
-* Evidence Mode: Generation of consolidated reports and exported databases for compliance purposes, internal auditing, or incident resolution.
+* Evidence & Reporting Mode: Generation of auxiliary consolidated reports and exported databases for internal auditing, operational compliance support, or technical incident review (not replacing formal legal forensics).
 
 
 Key Use Cases and Target Audiences

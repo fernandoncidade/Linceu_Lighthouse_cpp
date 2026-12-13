@@ -14,7 +14,7 @@
 
 <h2 id="ptbr">🇧🇷 Português (BR)</h2>
 
-> **Observação:** Este repositório refere-se à versão **v2026.11.22.0** do Projeto Linceu Lighthouse. Apoie o projeto e adquira a versão paga através do link: [Instalar via Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM)
+> **Observação:** Este repositório refere-se à versão **v2026.12.1.0** do Projeto Linceu Lighthouse. Apoie o projeto e adquira a versão paga através do link: [Instalar via Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM)
 
 <details>
 <summary>Clique para expandir o README em português</summary>
@@ -33,7 +33,7 @@
 </p>
 
 Projeto: LINCEU LIGHTHOUSE  
-Versão: v2026.11.22.0<br>
+Versão: v2026.12.1.0<br>
 Autor: Fernando Nillsson Cidade<br>
 
 Descrição: Plataforma Local de Inteligência, Histórico e Auditoria de Atividades de Arquivos
@@ -60,7 +60,7 @@ O **Linceu Lighthouse** é uma aplicação desktop nativa em **C++23 com Qt6** d
 | **Modo Histórico** | *O que aconteceu com meu arquivo?* | Consulta cronológica reversa (*File History* / *What Changed?*), mostrando a genealogia completa de edições e renomeações. |
 | **Modo Analytics (Sem IA)** | *Quais são os padrões de uso?* | Mapas de calor (Heatmaps), horários de pico, tipos de arquivo mais afetados e fluxos de diretório (Sankey). |
 | **Modo Segurança** | *Houve alguma alteração suspeita?* | Verificação contra linha de base criptográfica, hashes, regras de conformidade e integridade estrutural. |
-| **Modo Evidência** | *Como comprovar as alterações?* | Exportação de relatórios imutáveis e pacotes de auditoria para conformidade interna ou investigação técnica. |
+| **Modo Evidência** | *Como consolidar registros auxiliares?* | Exportação de relatórios estruturados e pacotes de auditoria auxiliar para conformidade interna ou investigação técnica (sem substituir perícia judicial formal). |
 
 ---
 
@@ -518,13 +518,11 @@ Não existem mais os antigos subdiretórios `GerenciadorDesempenho/` e `Gerencia
 <details>
 <summary><b>📂 Diretórios Auxiliares</b></summary>
 
-- `mocks/` - Utilitários auxiliares, incluindo `find_VersionEditor` e `compile_translations`.
-- `cmake/` - Scripts de geração e validação de distribuições limpas (`gerar_distribuicoes_limpas.ps1`).
+- `cmake/` - Scripts de geração e validação de distribuições limpas (`gerar_distribuicoes_limpas.cmake`).
 - `repo/` - Scripts e arquivos de empacotamento, incluindo manifesto MSIX e instaladores Inno Setup.
 - `.vscode/` - Configuração local de IDE.
 - `.github/workflows/` - Automação de atualização documental.
 - `CMakePresets.json` - Presets principais MSVC x64 (`qt6-msvc-release` e `qt6-msvc-debug`).
-- `mocks/CMakePresets.json` - Presets MSVC x64 dos utilitários auxiliares.
 
 </details>
 
@@ -649,7 +647,6 @@ A camada `source/security` amplia o monitoramento com recursos de resposta e inv
 #### Requisitos de Build
 
 - CMake 3.28 ou superior (`3.28...4.5`) para o build principal.
-- CMake 3.28 ou superior (`3.28...4.5`) para os utilitários em `mocks/`.
 - Qt 6.12.0 (`C:/Qt/6.12.0/msvc2022_64`) nos presets atuais.
 - Visual Studio 18 (Community ou Build Tools) com toolset MSVC x64 `14.52.37025` (runtime `v145`) e Ninja `1.13.2`.
 - Windows SDK `10.0.28000.0`.
@@ -670,17 +667,9 @@ cmake --preset qt6-msvc-release
 cmake --build --preset linceu-qt6-msvc-release
 ```
 
-Compilar utilitários auxiliares (`find_VersionEditor` e `compile_translations`):
-
-```powershell
-cd mocks
-cmake --preset mock-qt6-msvc-release
-cmake --build --preset mock-qt6-msvc-release
-```
-
 #### Deploy
 
-No Windows, o `CMakeLists.txt` (alvo `Linceu_Lighthouse_deploy`) e o script `cmake/gerar_distribuicoes_limpas.ps1` utilizam `windeployqt` e empacotam:
+No Windows, o `CMakeLists.txt` (alvo `Linceu_Lighthouse_deploy`) e o script `cmake/gerar_distribuicoes_limpas.cmake` utilizam `windeployqt` e empacotam:
 
 - executável final com nome `Linceu_Lighthouse` e utilitário CLI `linceu-lighthouse-cli`;
 - dependências mínimas Qt 6.12.0 (12 DLLs necessárias ao binário, `opengl32sw.dll` e apenas os plugins essenciais `platforms/qwindows`, `styles`, `sqldrivers/qsqlite` e `imageformats`), sem módulos/plugins não utilizados;
@@ -846,7 +835,6 @@ No Windows, o `CMakeLists.txt` (alvo `Linceu_Lighthouse_deploy`) e o script `cma
 - Build declarativo em CMake.
 - Presets para toolchains.
 - Assets e traduções versionados.
-- Utilitários isolados em `mocks/`.
 - Documentos técnicos no repositório.
 
 #### Segurança e Robustez
@@ -902,9 +890,7 @@ Logs são gravados com timestamp em:
 
 #### Utilitários Auxiliares
 
-- `mocks/find_VersionEditor.cpp` atualiza versões e datas em assets, `README.md`, `OBSERVACAO.md` e trechos do diálogo Sobre.
-- `mocks/compile_translations.cpp` auxilia a compilação/validação de traduções.
-- Os utilitários usam CMake próprio em `mocks/`.
+- A atualização centralizada de datas, versões e a compilação de catálogos de tradução (`.ts`/`.qm`) são gerenciadas externamente pelo projeto unificado `Version_Compiler_Editor_cpp`.
 
 ---
 
@@ -918,11 +904,11 @@ O código-fonte deste repositório é 100% licenciado sob a **[GNU Affero Genera
 
 - **Código Aberto:** O código-fonte integral é livre para bifurcação (*fork*), compilação, estudo e adaptação sob a licença GNU AGPLv3.
 - **Documentação em `source/assets/`:** Desenvolvida especificamente para a publicação na Microsoft Store. Desenvolvedores e mantenedores de *forks* têm total liberdade para alterar, excluir, adicionar ou personalizar essa documentação para seus próprios ecossistemas e plataformas, desde que respeitem as diretrizes e leis de seus respectivos países.
-- **Edição Oficial da Microsoft Store:** O binário pré-compilado e assinado digitalmente distribuído oficialmente pelo autor na [Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM) é um pacote comercial pronto para uso, que isenta o adquirente das obrigações recíprocas de disponibilização de código para uso interno empresarial. Terceiros **não possuem autorização** para comercializar, redistribuir ou realizar engenharia reversa sobre os binários oficiais compilados e assinados pelo autor (qualquer pessoa ou organização que deseje distribuir binários pode compilá-los livremente a partir do código-fonte aberto sob a GNU AGPLv3).
+- **Edição Oficial da Microsoft Store:** O binário pré-compilado e assinado digitalmente distribuído oficialmente pelo autor na [Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM) é um pacote comercial pronto para uso, que isenta o adquirente das obrigações recíprocas de disponibilização de código para uso interno empresarial. Terceiros **não possuem autorização** para comercializar ou redistribuir comercialmente os binários oficiais compilados pelo autor, nem realizar engenharia reversa com finalidade de contornar termos comerciais, **ressalvada expressamente a exceção da Seção 4 da GNU LGPL v3** (modificação e depuração estritamente para substituição das bibliotecas compartilhadas Qt compatíveis). Consulte também [docs/privacy-policy.md](docs/privacy-policy.md) e [docs/licensing.md](docs/licensing.md).
 - Detalhes completos: [docs/licensing.md](docs/licensing.md).
 
-Versão: v2026.11.22.0<br>
-Data técnica desta revisão: 21 de outubro de 2026<br>
+Versão: v2026.12.1.0<br>
+Data técnica desta revisão: 1 de dezembro de 2026<br>
 Autor: Fernando Nillsson Cidade<br>
 
 Para mais informações, consulte também `OBSERVACAO.md`, `MANUAL.md`, `docs/`, os assets embarcados e a documentação específica nos módulos do código-fonte.
@@ -935,7 +921,7 @@ Para mais informações, consulte também `OBSERVACAO.md`, `MANUAL.md`, `docs/`,
 
 <h2 id="enus">🇺🇸 English (US)</h2>
 
-> **Note:** This repository refers to version **v2026.11.22.0** of the Linceu Lighthouse Project. Support the project and get the store release via: [Install via Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM)
+> **Note:** This repository refers to version **v2026.12.1.0** of the Linceu Lighthouse Project. Support the project and get the store release via: [Install via Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM)
 
 <details>
 <summary>Click to expand the README in English</summary>
@@ -954,7 +940,7 @@ Para mais informações, consulte também `OBSERVACAO.md`, `MANUAL.md`, `docs/`,
 </p>
 
 Project: LINCEU LIGHTHOUSE  
-Version: v2026.11.22.0<br>
+Version: v2026.12.1.0<br>
 Author: Fernando Nillsson Cidade<br>
 
 Description: Local File Activity Intelligence, History & Audit Platform
@@ -981,7 +967,7 @@ Description: Local File Activity Intelligence, History & Audit Platform
 | **History Mode** | *What happened to my file?* | Reverse chronological inquiry (*File History* / *What Changed?*), showing the complete genealogy of edits, renames, and moves. |
 | **Analytics Mode (No AI)** | *What are the usage patterns?* | Heatmaps, peak activity hours, most affected file types, and directory flows (Sankey). |
 | **Security Mode** | *Were there any suspicious changes?* | Verification against cryptographic baseline, hashes, compliance rules, and structural integrity. |
-| **Evidence Mode** | *How to prove changes?* | Export of immutable reports and audit packages for internal compliance or technical investigation. |
+| **Evidence Mode** | *How to consolidate auxiliary records?* | Export of structured reports and auxiliary audit packages for internal compliance or technical investigation (without replacing certified legal forensics). |
 
 ---
 
@@ -1440,13 +1426,11 @@ The legacy `GerenciadorDesempenho/` and `GerenciadorEstruturaDiretoriosWidget/` 
 <details>
 <summary><b>📂 Auxiliary Directories</b></summary>
 
-- `mocks/` - Auxiliary utilities, including `find_VersionEditor` and `compile_translations`.
-- `cmake/` - Clean distribution generation and validation scripts (`gerar_distribuicoes_limpas.ps1`).
+- `cmake/` - Clean distribution generation and validation scripts (`gerar_distribuicoes_limpas.cmake`).
 - `repo/` - Packaging scripts and files, including MSIX manifest and Inno Setup installers.
 - `.vscode/` - Local IDE configuration.
 - `.github/workflows/` - Documentation update automation.
 - `CMakePresets.json` - Main MSVC x64 presets (`qt6-msvc-release` and `qt6-msvc-debug`).
-- `mocks/CMakePresets.json` - Auxiliary utility MSVC x64 presets.
 
 </details>
 
@@ -1571,7 +1555,6 @@ The `source/security` layer extends monitoring with response and investigation f
 #### Build Requirements
 
 - CMake 3.28 or higher (`3.28...4.5`) for the main build.
-- CMake 3.28 or higher (`3.28...4.5`) for utilities in `mocks/`.
 - Qt 6.12.0 (`C:/Qt/6.12.0/msvc2022_64`) in the current presets.
 - Visual Studio 18 (Community or Build Tools) with MSVC x64 toolset `14.52.37025` (`v145` runtime) and Ninja `1.13.2`.
 - Windows SDK `10.0.28000.0`.
@@ -1592,17 +1575,9 @@ cmake --preset qt6-msvc-release
 cmake --build --preset linceu-qt6-msvc-release
 ```
 
-Build auxiliary utilities (`find_VersionEditor` and `compile_translations`):
-
-```powershell
-cd mocks
-cmake --preset mock-qt6-msvc-release
-cmake --build --preset mock-qt6-msvc-release
-```
-
 #### Deployment
 
-On Windows, `CMakeLists.txt` (`Linceu_Lighthouse_deploy` target) and `cmake/gerar_distribuicoes_limpas.ps1` invoke `windeployqt` and package:
+On Windows, `CMakeLists.txt` (`Linceu_Lighthouse_deploy` target) and `cmake/gerar_distribuicoes_limpas.cmake` invoke `windeployqt` and package:
 
 - final executable named `Linceu_Lighthouse` and CLI utility `linceu-lighthouse-cli`;
 - minimal Qt 6.12.0 runtime dependencies (12 required DLLs, `opengl32sw.dll`, and only essential plugins `platforms/qwindows`, `styles`, `sqldrivers/qsqlite`, and `imageformats`), excluding unused modules/plugins;
@@ -1768,7 +1743,6 @@ On Windows, `CMakeLists.txt` (`Linceu_Lighthouse_deploy` target) and `cmake/gera
 - Declarative CMake build.
 - Toolchain presets.
 - Versioned assets and translations.
-- Utilities isolated under `mocks/`.
 - Technical documents in the repository.
 
 #### Security and Robustness
@@ -1824,9 +1798,7 @@ Logs are written with timestamps to:
 
 #### Auxiliary Utilities
 
-- `mocks/find_VersionEditor.cpp` updates versions and dates in assets, `README.md`, `OBSERVACAO.md` and About dialog snippets.
-- `mocks/compile_translations.cpp` helps compile and validate translations.
-- The utilities use their own CMake setup under `mocks/`.
+- Centralized maintenance of dates, versions, and `.ts`/`.qm` translation compilation is managed externally by the unified `Version_Compiler_Editor_cpp` project.
 
 ---
 
@@ -1840,11 +1812,11 @@ The source code in this repository is 100% licensed under the **[GNU Affero Gene
 
 - **Open Source:** The full codebase is free to fork, build, study, and adapt under the GNU AGPLv3 license.
 - **Documentation in `source/assets/`:** Created specifically for the Microsoft Store release. Developers and forks have complete freedom to alter, delete, add, or customize this documentation for their own platforms and target markets, provided they comply with their local laws and platform regulations.
-- **Official Microsoft Store Edition:** The official pre-compiled and digitally signed binary distributed by the author on the [Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM) is a turnkey commercial package that exempts the licensee from reciprocal copyleft disclosure obligations for internal enterprise use. Third parties are **not authorized** to commercially resell, redistribute, or reverse-engineer the author's official compiled binaries (anyone wishing to distribute builds may compile their own binaries from the open source code under GNU AGPLv3).
+- **Official Microsoft Store Edition:** The official pre-compiled and digitally signed binary distributed by the author on the [Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM) is a turnkey commercial package that exempts the licensee from reciprocal copyleft disclosure obligations for internal enterprise use. Third parties are **not authorized** to commercially resell or redistribute the author's official compiled binaries, or reverse-engineer them beyond what is strictly permitted, **expressly preserving the GNU LGPL v3 Section 4 exception** (allowing local MSIX unpacking or source rebuild solely to modify or replace compatible Qt shared libraries). See also [docs/privacy-policy.md](docs/privacy-policy.md) and [docs/licensing.md](docs/licensing.md).
 - Complete details: [docs/licensing.md](docs/licensing.md).
 
-Version: v2026.11.22.0<br>
-Technical revision date: October 21, 2026<br>
+Version: v2026.12.1.0<br>
+Technical revision date: December 1, 2026<br>
 Author: Fernando Nillsson Cidade<br>
 
 For more information, also consult `OBSERVACAO.md`, `MANUAL.md`, `docs/`, embedded assets and module-specific source documentation.
@@ -1857,7 +1829,7 @@ For more information, also consult `OBSERVACAO.md`, `MANUAL.md`, `docs/`, embedd
 
 <h2 id="eses">🇪🇸 Español (ES)</h2>
 
-> **Nota:** Este repositorio se refiere a la versión **v2026.11.22.0** del Proyecto Linceu Lighthouse. Apoye el proyecto y adquiera la versión de pago a través del enlace: [Instalar vía Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM)
+> **Nota:** Este repositorio se refiere a la versión **v2026.12.1.0** del Proyecto Linceu Lighthouse. Apoye el proyecto y adquiera la versión de pago a través del enlace: [Instalar vía Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM)
 
 <details>
 <summary>Haga clic para expandir el README en español</summary>
@@ -1876,7 +1848,7 @@ For more information, also consult `OBSERVACAO.md`, `MANUAL.md`, `docs/`, embedd
 </p>
 
 Proyecto: LINCEU LIGHTHOUSE  
-Versión: v2026.11.22.0<br>
+Versión: v2026.12.1.0<br>
 Autor: Fernando Nillsson Cidade<br>
 
 Descripción: Plataforma Local de Inteligencia, Historial y Auditoría de Actividades de Archivos
@@ -1903,7 +1875,7 @@ El **Linceu Lighthouse** es una aplicación de escritorio nativa en **C++23 con 
 | **Modo Historial** | *¿Qué ocurrió con mi archivo?* | Consulta cronológica inversa (*File History* / *What Changed?*), mostrando la genealogía completa de ediciones y renombres. |
 | **Modo Analytics (Sin IA)** | *¿Cuáles son los patrones de uso?* | Mapas de calor (Heatmaps), horarios pico, tipos de archivo más afectados y flujos de directorios (Sankey). |
 | **Modo Seguridad** | *¿Hubo alguna alteración sospechosa?* | Verificación contra línea de base criptográfica, hashes, reglas de conformidad e integridad estructural. |
-| **Modo Evidencia** | *¿Cómo comprobar las alteraciones?* | Exportación de informes inmutables y paquetes de auditoría para conformidad interna o investigación técnica. |
+| **Modo Evidencia** | *¿Cómo consolidar registros auxiliares?* | Exportación de informes estructurados y paquetes de auditoría auxiliar para conformidad interna o investigación técnica (sin sustituir pericias judiciales formales). |
 
 ---
 
@@ -2361,13 +2333,11 @@ Ya no existen los antiguos subdirectorios `GerenciadorDesempenho/` y `Gerenciado
 <details>
 <summary><b>📂 Directorios Auxiliares</b></summary>
 
-- `mocks/` - Utilidades auxiliares, incluyendo `find_VersionEditor` y `compile_translations`.
-- `cmake/` - Scripts de generación y validación de distribuciones limpias (`gerar_distribuicoes_limpas.ps1`).
+- `cmake/` - Scripts de generación y validación de distribuciones limpias (`gerar_distribuicoes_limpas.cmake`).
 - `repo/` - Scripts y archivos de empaquetado, incluyendo manifiesto MSIX e instaladores Inno Setup.
 - `.vscode/` - Configuración local de IDE.
 - `.github/workflows/` - Automatización de actualización documental.
 - `CMakePresets.json` - Presets principales MSVC x64 (`qt6-msvc-release` y `qt6-msvc-debug`).
-- `mocks/CMakePresets.json` - Presets MSVC x64 de utilidades auxiliares.
 
 </details>
 
@@ -2492,7 +2462,6 @@ La capa `source/security` amplía la monitorización con funciones de respuesta 
 #### Requisitos de Compilación
 
 - CMake 3.28 o superior (`3.28...4.5`) para la compilación principal.
-- CMake 3.28 o superior (`3.28...4.5`) para las utilidades en `mocks/`.
 - Qt 6.12.0 (`C:/Qt/6.12.0/msvc2022_64`) en los presets actuales.
 - Visual Studio 18 (Community o Build Tools) con toolset MSVC x64 `14.52.37025` (runtime `v145`) y Ninja `1.13.2`.
 - Windows SDK `10.0.28000.0`.
@@ -2513,17 +2482,9 @@ cmake --preset qt6-msvc-release
 cmake --build --preset linceu-qt6-msvc-release
 ```
 
-Compilar utilidades auxiliares (`find_VersionEditor` y `compile_translations`):
-
-```powershell
-cd mocks
-cmake --preset mock-qt6-msvc-release
-cmake --build --preset mock-qt6-msvc-release
-```
-
 #### Despliegue (Deploy)
 
-En Windows, `CMakeLists.txt` (objetivo `Linceu_Lighthouse_deploy`) y `cmake/gerar_distribuicoes_limpas.ps1` utilizan `windeployqt` y empaquetan:
+En Windows, `CMakeLists.txt` (objetivo `Linceu_Lighthouse_deploy`) y `cmake/gerar_distribuicoes_limpas.cmake` utilizan `windeployqt` y empaquetan:
 
 - ejecutable final con el nombre `Linceu_Lighthouse` y utilidad CLI `linceu-lighthouse-cli`;
 - dependencias mínimas Qt 6.12.0 (12 DLLs requeridas por el binario, `opengl32sw.dll` y únicamente los plugins esenciales `platforms/qwindows`, `styles`, `sqldrivers/qsqlite` e `imageformats`), sin módulos ni plugins no utilizados;
@@ -2689,7 +2650,6 @@ En Windows, `CMakeLists.txt` (objetivo `Linceu_Lighthouse_deploy`) y `cmake/gera
 - Compilación declarativa en CMake.
 - Presets para toolchains.
 - Assets y traducciones versionados.
-- Utilidades aisladas en `mocks/`.
 - Documentación técnica en el repositorio.
 
 #### Seguridad y Robustez
@@ -2745,9 +2705,7 @@ Los registros se guardan con marca temporal en:
 
 #### Utilidades Auxiliares
 
-- `mocks/find_VersionEditor.cpp` actualiza versiones y fechas en assets, `README.md`, `OBSERVACAO.md` y fragmentos del diálogo Acerca de.
-- `mocks/compile_translations.cpp` ayuda en la compilación/validación de traducciones.
-- Las utilidades utilizan su propio CMake en `mocks/`.
+- La actualización centralizada de fechas, versiones y la compilación de catálogos de traducción (`.ts`/`.qm`) se gestionan externamente mediante el proyecto unificado `Version_Compiler_Editor_cpp`.
 
 ---
 
@@ -2761,11 +2719,11 @@ El código fuente de este repositorio está 100% licenciado bajo la **[GNU Affer
 
 - **Código Abierto:** El código fuente integral es libre para bifurcación (*fork*), compilación, estudio y adaptación bajo la licencia GNU AGPLv3.
 - **Documentación en `source/assets/`:** Desarrollada específicamente para la publicación en la Microsoft Store. Los desarrolladores y mantenedores de *forks* tienen total libertad para modificar, eliminar, agregar o personalizar esta documentación para sus propios ecosistemas y plataformas, siempre que cumplan con las directrices y leyes de sus respectivos países.
-- **Edición Oficial de Microsoft Store:** El binario precompilado y firmado digitalmente distribuido oficialmente por el autor en la [Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM) es un paquete comercial listo para usar, que exime al comprador de las obligaciones recíprocas de divulgación de código para uso interno empresarial. Terceros **no tienen autorización** para comercializar, redistribuir o realizar ingeniería inversa sobre los binarios oficiales compilados y firmados por el autor (cualquier persona u organización que desee distribuir binarios puede compilarlos libremente a partir del código fuente abierto bajo la GNU AGPLv3).
+- **Edición Oficial de Microsoft Store:** El binario precompilado y firmado digitalmente distribuido oficialmente por el autor en la [Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM) es un paquete comercial listo para usar, que exime al comprador de las obligaciones recíprocas de divulgación de código para uso interno empresarial. Terceros **no tienen autorización** para comercializar ni redistribuir comercialmente los binarios oficiales, ni eludir medidas técnicas, **salvaguardándose expresamente la excepción de la Sección 4 de GNU LGPL v3** (permitiendo desempaquetar el MSIX o recompilar desde el código fuente exclusivamente para sustituir bibliotecas compartidas Qt compatibles). Consulte [docs/privacy-policy.md](docs/privacy-policy.md) y [docs/licensing.md](docs/licensing.md).
 - Detalles completos: [docs/licensing.md](docs/licensing.md).
 
-Versión: v2026.11.22.0<br>
-Fecha técnica de esta revisión: 21 de octubre de 2026<br>
+Versión: v2026.12.1.0<br>
+Fecha técnica de esta revisión: 1 de diciembre de 2026<br>
 Autor: Fernando Nillsson Cidade<br>
 
 Para más información, consulte también `OBSERVACAO.md`, `MANUAL.md`, `docs/`, los assets integrados y la documentación específica en los módulos del código fuente.
@@ -2778,7 +2736,7 @@ Para más información, consulte también `OBSERVACAO.md`, `MANUAL.md`, `docs/`,
 
 <h2 id="frfr">🇫🇷 Français (FR)</h2>
 
-> **Remarque :** Ce dépôt fait référence à la version **v2026.11.22.0** du Projet Linceu Lighthouse. Soutenez le projet et procurez-vous la version payante via le lien : [Installer via Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM)
+> **Remarque :** Ce dépôt fait référence à la version **v2026.12.1.0** du Projet Linceu Lighthouse. Soutenez le projet et procurez-vous la version payante via le lien : [Installer via Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM)
 
 <details>
 <summary>Cliquez pour développer le README en français</summary>
@@ -2797,7 +2755,7 @@ Para más información, consulte también `OBSERVACAO.md`, `MANUAL.md`, `docs/`,
 </p>
 
 Projet : LINCEU LIGHTHOUSE  
-Version : v2026.11.22.0<br>
+Version : v2026.12.1.0<br>
 Auteur : Fernando Nillsson Cidade<br>
 
 Description : Plateforme Locale d'Intelligence, d'Historique et d'Audit d'Activités de Fichiers
@@ -2824,7 +2782,7 @@ Description : Plateforme Locale d'Intelligence, d'Historique et d'Audit d'Activi
 | **Mode Historique** | *Qu'est-il arrivé à mon fichier ?* | Consultation chronologique inverse (*File History* / *What Changed?*), retraçant la généalogie complète des éditions et renommages. |
 | **Mode Analytics (Sans IA)** | *Quels sont les modèles d'usage ?* | Cartes thermiques (Heatmaps), heures de pointe, types de fichiers les plus affectés et flux de répertoires (Sankey). |
 | **Mode Sécurité** | *Y a-t-il eu une modification suspecte ?* | Vérification par rapport à la ligne de base cryptographique, hachages, règles de conformité et intégrité structurelle. |
-| **Mode Preuve** | *Comment prouver les modifications ?* | Exportation de rapports immuables et de packages d'audit pour la conformité interne ou l'investigation technique. |
+| **Mode Preuve** | *Comment consolider les traces auxiliaires ?* | Exportation de rapports structurés et de packages d'audit auxiliaire pour la conformité interne ou l'investigation technique (sans remplacer une expertise médico-légale officielle). |
 
 ---
 
@@ -3282,13 +3240,11 @@ Les anciens sous-répertoires `GerenciadorDesempenho/` et `GerenciadorEstruturaD
 <details>
 <summary><b>📂 Répertoires Auxiliaires</b></summary>
 
-- `mocks/` - Utilitaires auxiliaires, incluant `find_VersionEditor` et `compile_translations`.
-- `cmake/` - Scripts de génération et de validation de distributions propres (`gerar_distribuicoes_limpas.ps1`).
+- `cmake/` - Scripts de génération et de validation de distributions propres (`gerar_distribuicoes_limpas.cmake`).
 - `repo/` - Scripts et fichiers d'empaquetage, incluant le manifeste MSIX et les installateurs Inno Setup.
 - `.vscode/` - Configuration locale de l'EDI.
 - `.github/workflows/` - Automatisation des mises à jour documentaires.
 - `CMakePresets.json` - Presets principaux MSVC x64 (`qt6-msvc-release` et `qt6-msvc-debug`).
-- `mocks/CMakePresets.json` - Presets MSVC x64 des utilitaires auxiliaires.
 
 </details>
 
@@ -3413,7 +3369,6 @@ La couche `source/security` étend la surveillance avec des capacités de répon
 #### Prérequis de Compilation (Build)
 
 - CMake 3.28 ou supérieur (`3.28...4.5`) pour la compilation principale.
-- CMake 3.28 ou supérieur (`3.28...4.5`) pour les utilitaires dans `mocks/`.
 - Qt 6.12.0 (`C:/Qt/6.12.0/msvc2022_64`) dans les presets actuels.
 - Visual Studio 18 (Community ou Build Tools) avec le jeu d'outils MSVC x64 `14.52.37025` (runtime `v145`) et Ninja `1.13.2`.
 - Windows SDK `10.0.28000.0`.
@@ -3434,17 +3389,9 @@ cmake --preset qt6-msvc-release
 cmake --build --preset linceu-qt6-msvc-release
 ```
 
-Compiler les utilitaires auxiliaires (`find_VersionEditor` et `compile_translations`) :
-
-```powershell
-cd mocks
-cmake --preset mock-qt6-msvc-release
-cmake --build --preset mock-qt6-msvc-release
-```
-
 #### Déploiement (Deploy)
 
-Sous Windows, `CMakeLists.txt` (cible `Linceu_Lighthouse_deploy`) et `cmake/gerar_distribuicoes_limpas.ps1` exécutent `windeployqt` et empaquettent :
+Sous Windows, `CMakeLists.txt` (cible `Linceu_Lighthouse_deploy`) et `cmake/gerar_distribuicoes_limpas.cmake` exécutent `windeployqt` et empaquettent :
 
 - l'exécutable final nommé `Linceu_Lighthouse` et l'outil CLI `linceu-lighthouse-cli` ;
 - les dépendances minimales Qt 6.12.0 (12 DLLs nécessaires au binaire, `opengl32sw.dll` et uniquement les plugins essentiels `platforms/qwindows`, `styles`, `sqldrivers/qsqlite` et `imageformats`), sans modules ni plugins inutilisés ;
@@ -3610,7 +3557,6 @@ Sous Windows, `CMakeLists.txt` (cible `Linceu_Lighthouse_deploy`) et `cmake/gera
 - Compilation déclarative avec CMake.
 - Presets pour les chaînes d'outils.
 - Assets et traductions versionnés.
-- Utilitaires isolés dans `mocks/`.
 - Documents techniques dans le dépôt.
 
 #### Sécurité et Robustesse
@@ -3666,9 +3612,7 @@ Les journaux sont enregistrés avec horodatage dans :
 
 #### Utilitaires Auxiliaires
 
-- `mocks/find_VersionEditor.cpp` met à jour les versions et dates dans les assets, `README.md`, `OBSERVACAO.md` et certains passages de la boîte À propos.
-- `mocks/compile_translations.cpp` facilite la compilation et la validation des traductions.
-- Les utilitaires utilisent leur propre CMake dans `mocks/`.
+- La mise à jour centralisée des dates et versions ainsi que la compilation des catalogues de traduction (`.ts`/`.qm`) sont gérées en externe par le projet unifié `Version_Compiler_Editor_cpp`.
 
 ---
 
@@ -3682,11 +3626,11 @@ Le code source de ce dépôt est sous licence 100% **[GNU Affero General Public 
 
 - **Open Source :** L'intégralité du code source est libre d'être dérivée (*fork*), compilée, étudiée et adaptée sous licence GNU AGPLv3.
 - **Documentation dans `source/assets/` :** Conçue spécifiquement pour la publication sur le Microsoft Store. Les développeurs et les responsables de *forks* ont toute liberté pour modifier, supprimer, ajouter ou personnaliser cette documentation pour leurs propres écosystèmes et plateformes, à condition de respecter les directives et lois de leurs pays respectifs.
-- **Édition Officielle du Microsoft Store :** Le binaire précompilé et signé numériquement distribué officiellement par l'auteur sur le [Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM) est un package commercial prêt à l'emploi qui exempte l'acquéreur des obligations réciproques de divulgation du code source pour un usage interne en entreprise. Les tiers **ne sont pas autorisés** à commercialiser, redistribuer ou procéder à la rétro-ingénierie des binaires officiels compilés et signés par l'auteur (toute personne ou organisation souhaitant distribuer des binaires peut librement les compiler à partir du code source ouvert sous GNU AGPLv3).
+- **Édition Officielle du Microsoft Store :** Le binaire précompilé et signé numériquement distribué officiellement par l'auteur sur le [Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM) est un package commercial prêt à l'emploi qui exempte l'acquéreur des obligations réciproques de divulgation du code source pour un usage interne en entreprise. Les tiers **ne sont pas autorisés** à commercialiser ou redistribuer ces binaires officiels, ni à en contourner les mesures commerciales, **sous réserve expresse de l'exception prévue à la Section 4 de la GNU LGPL v3** (autorisant le dépaquetage local MSIX ou la recompilation uniquement pour remplacer des bibliothèques partagées Qt compatibles). Voir également [docs/privacy-policy.md](docs/privacy-policy.md) et [docs/licensing.md](docs/licensing.md).
 - Détails complets : [docs/licensing.md](docs/licensing.md).
 
-Version : v2026.11.22.0<br>
-Date technique de cette révision : 21 octobre 2026<br>
+Version : v2026.12.1.0<br>
+Date technique de cette révision : 1 décembre 2026<br>
 Auteur : Fernando Nillsson Cidade<br>
 
 Pour plus d'informations, consultez également `OBSERVACAO.md`, `MANUAL.md`, `docs/`, les assets intégrés et la documentation spécifique dans les modules du code source.
@@ -3699,7 +3643,7 @@ Pour plus d'informations, consultez également `OBSERVACAO.md`, `MANUAL.md`, `do
 
 <h2 id="itit">🇮🇹 Italiano (IT)</h2>
 
-> **Nota:** Questo repository fa riferimento alla versione **v2026.11.22.0** del Progetto Linceu Lighthouse. Sostieni il progetto e acquista la versione a pagamento tramite il link: [Installa via Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM)
+> **Nota:** Questo repository fa riferimento alla versione **v2026.12.1.0** del Progetto Linceu Lighthouse. Sostieni il progetto e acquista la versione a pagamento tramite il link: [Installa via Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM)
 
 <details>
 <summary>Fai clic per espandere il README in italiano</summary>
@@ -3718,7 +3662,7 @@ Pour plus d'informations, consultez également `OBSERVACAO.md`, `MANUAL.md`, `do
 </p>
 
 Progetto: LINCEU LIGHTHOUSE  
-Versione: v2026.11.22.0<br>
+Versione: v2026.12.1.0<br>
 Autore: Fernando Nillsson Cidade<br>
 
 Descrizione: Piattaforma Locale di Intelligence, Cronologia e Audit delle Attività sui File
@@ -3745,7 +3689,7 @@ Descrizione: Piattaforma Locale di Intelligence, Cronologia e Audit delle Attivi
 | **Modo Cronologia** | *Cosa è successo al mio file?* | Consultazione cronologica inversa (*File History* / *What Changed?*), mostrando l'albero genealogico completo di modifiche e ridenominazioni. |
 | **Modo Analytics (Senza IA)** | *Quali sono i pattern di utilizzo?* | Mappe termiche (Heatmap), orari di picco, tipi di file più modificati e flussi di directory (Sankey). |
 | **Modo Sicurezza** | *C'è stata qualche modifica sospetta?* | Verifica rispetto alla baseline crittografica, hash, regole di conformità e integrità strutturale. |
-| **Modo Prove** | *Come certificare le modifiche?* | Esportazione di report immutabili e pacchetti di audit per conformità interna o indagini tecniche. |
+| **Modo Prove** | *Come consolidare i record ausiliari?* | Esportazione di report strutturati e pacchetti di audit ausiliario per conformità interna o indagini tecniche (senza sostituire perizie forensi formali). |
 
 ---
 
@@ -4203,13 +4147,11 @@ Le vecchie sottodirectory `GerenciadorDesempenho/` e `GerenciadorEstruturaDireto
 <details>
 <summary><b>📂 Directory Ausiliarie</b></summary>
 
-- `mocks/` - Utility ausiliarie, inclusi `find_VersionEditor` e `compile_translations`.
-- `cmake/` - Script di generazione e validazione delle distribuzioni pulite (`gerar_distribuicoes_limpas.ps1`).
+- `cmake/` - Script di generazione e validazione delle distribuzioni pulite (`gerar_distribuicoes_limpas.cmake`).
 - `repo/` - Script e file di pacchettizzazione, inclusi il manifesto MSIX e i programmi di installazione Inno Setup.
 - `.vscode/` - Configurazione locale dell'IDE.
 - `.github/workflows/` - Automazione per aggiornamenti documentali.
 - `CMakePresets.json` - Preset principali MSVC x64 (`qt6-msvc-release` e `qt6-msvc-debug`).
-- `mocks/CMakePresets.json` - Preset MSVC x64 delle utility ausiliarie.
 
 </details>
 
@@ -4334,7 +4276,6 @@ Il livello `source/security` espande il monitoraggio con funzionalità di rispos
 #### Requisiti di Compilazione (Build)
 
 - CMake 3.28 o superiore (`3.28...4.5`) per la build principale.
-- CMake 3.28 o superiore (`3.28...4.5`) per le utility in `mocks/`.
 - Qt 6.12.0 (`C:/Qt/6.12.0/msvc2022_64`) nei preset attuali.
 - Visual Studio 18 (Community o Build Tools) con toolset MSVC x64 `14.52.37025` (runtime `v145`) e Ninja `1.13.2`.
 - Windows SDK `10.0.28000.0`.
@@ -4355,17 +4296,9 @@ cmake --preset qt6-msvc-release
 cmake --build --preset linceu-qt6-msvc-release
 ```
 
-Compilare le utility ausiliarie (`find_VersionEditor` e `compile_translations`):
-
-```powershell
-cd mocks
-cmake --preset mock-qt6-msvc-release
-cmake --build --preset mock-qt6-msvc-release
-```
-
 #### Distribuzione (Deploy)
 
-Su Windows, `CMakeLists.txt` (target `Linceu_Lighthouse_deploy`) e `cmake/gerar_distribuicoes_limpas.ps1` utilizzano `windeployqt` e distribuiscono:
+Su Windows, `CMakeLists.txt` (target `Linceu_Lighthouse_deploy`) e `cmake/gerar_distribuicoes_limpas.cmake` utilizzano `windeployqt` e distribuiscono:
 
 - l'eseguibile finale denominato `Linceu_Lighthouse` e l'utility CLI `linceu-lighthouse-cli`;
 - le dipendenze minime Qt 6.12.0 (12 DLL necessarie al binario, `opengl32sw.dll` e i soli plugin essenziali `platforms/qwindows`, `styles`, `sqldrivers/qsqlite` e `imageformats`), senza moduli o plugin inutilizzati;
@@ -4531,7 +4464,6 @@ Su Windows, `CMakeLists.txt` (target `Linceu_Lighthouse_deploy`) e `cmake/gerar_
 - Build dichiarativa in CMake.
 - Preset per le toolchain.
 - Asset e traduzioni versionati.
-- Utility isolate in `mocks/`.
 - Documentazione tecnica nel repository.
 
 #### Sicurezza e Robustezza
@@ -4587,9 +4519,7 @@ I log vengono registrati con timestamp in:
 
 #### Utility Ausiliarie
 
-- `mocks/find_VersionEditor.cpp` aggiorna versioni e date negli asset, `README.md`, `OBSERVACAO.md` e passaggi del dialogo Informazioni.
-- `mocks/compile_translations.cpp` facilita la compilazione e validazione delle traduzioni.
-- Le utility utilizzano un proprio CMake in `mocks/`.
+- L'aggiornamento centralizzato di date e versioni e la compilazione dei cataloghi di traduzione (`.ts`/`.qm`) sono gestiti esternamente dal progetto unificato `Version_Compiler_Editor_cpp`.
 
 ---
 
@@ -4603,11 +4533,11 @@ Il codice sorgente di questo repository è concesso al 100% con **[GNU Affero Ge
 
 - **Open Source:** L'intero codice sorgente è libero per *fork*, compilazione, studio e adattamento sotto licenza GNU AGPLv3.
 - **Documentazione in `source/assets/`:** Creata appositamente per la pubblicazione su Microsoft Store. Gli sviluppatori e i manutentori di *fork* hanno la totale libertà di modificare, eliminare, aggiungere o personalizzare questa documentazione per i propri ecosistemi e piattaforme, purché rispettino le linee guida e le leggi vigenti nei rispettivi paesi.
-- **Edizione Ufficiale di Microsoft Store:** Il binario precompilato e firmato digitalmente distribuito ufficialmente dall'autore su [Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM) è un pacchetto commerciale pronto all'uso che esonera l'acquirente dagli obblighi reciproci di divulgazione del codice sorgente per l'uso interno aziendale. Terze parti **non sono autorizzate** a commercializzare, ridistribuire o effettuare ingegneria inversa sui binari ufficiali compilati e firmati dall'autore (chiunque desideri distribuire binari può compilarli liberamente a partire dal codice sorgente aperto sotto licenza GNU AGPLv3).
+- **Edizione Ufficiale di Microsoft Store:** Il binario precompilato e firmato digitalmente distribuito ufficialmente dall'autore su [Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM) è un pacchetto commerciale pronto all'uso che esonera l'acquirente dagli obblighi reciproci di divulgazione del codice sorgente per l'uso interno aziendale. Terze parti **non sono autorizzate** a commercializzare o ridistribuire tali binari ufficiali, **fatta espressamente salva l'eccezione della Sezione 4 della GNU LGPL v3** (che consente l'estrazione locale del pacchetto MSIX o la ricompilazione unicamente per sostituire librerie condivise Qt compatibili). Vedi anche [docs/privacy-policy.md](docs/privacy-policy.md) e [docs/licensing.md](docs/licensing.md).
 - Dettagli completi: [docs/licensing.md](docs/licensing.md).
 
-**Versione:** v2026.11.22.0<br>
-Data tecnica di questa revisione: 21 ottobre 2026<br>
+**Versione:** v2026.12.1.0<br>
+Data tecnica di questa revisione: 1 dicembre 2026<br>
 Autore: Fernando Nillsson Cidade<br>
 
 Per ulteriori informazioni, consultare anche `OBSERVACAO.md`, `MANUAL.md`, `docs/`, gli asset integrati e la documentazione specifica nei moduli del codice sorgente.
@@ -4620,7 +4550,7 @@ Per ulteriori informazioni, consultare anche `OBSERVACAO.md`, `MANUAL.md`, `docs
 
 <h2 id="dede">🇩🇪 Deutsch (DE)</h2>
 
-> **Hinweis:** Dieses Repository bezieht sich auf die Version **v2026.11.22.0** des Projekts Linceu Lighthouse. Unterstützen Sie das Projekt und erwerben Sie die kostenpflichtige Version über den Link: [Über Microsoft Store installieren](https://apps.microsoft.com/detail/9NN8Z5Z700TM)
+> **Hinweis:** Dieses Repository bezieht sich auf die Version **v2026.12.1.0** des Projekts Linceu Lighthouse. Unterstützen Sie das Projekt und erwerben Sie die kostenpflichtige Version über den Link: [Über Microsoft Store installieren](https://apps.microsoft.com/detail/9NN8Z5Z700TM)
 
 <details>
 <summary>Klicken Sie hier, um die README auf Deutsch zu erweitern</summary>
@@ -4639,7 +4569,7 @@ Per ulteriori informazioni, consultare anche `OBSERVACAO.md`, `MANUAL.md`, `docs
 </p>
 
 Projekt: LINCEU LIGHTHOUSE  
-Version: v2026.11.22.0<br>
+Version: v2026.12.1.0<br>
 Autor: Fernando Nillsson Cidade<br>
 
 Beschreibung: Lokale Plattform für Datei-Intelligenz, Verlauf und Dateiaktivitäts-Audit
@@ -4666,7 +4596,7 @@ Beschreibung: Lokale Plattform für Datei-Intelligenz, Verlauf und Dateiaktivit�
 | **Verlaufsmodus** | *Was ist mit meiner Datei geschehen?* | Umgekehrte chronologische Abfrage (*File History* / *What Changed?*), welche die vollständige Genealogie von Bearbeitungen und Umbenennungen aufzeigt. |
 | **Analytics-Modus (Ohne KI)** | *Welche Nutzungsmuster liegen vor?* | Heatmaps, Spitzenzeiten, am häufigsten betroffene Dateitypen und Verzeichnisflüsse (Sankey). |
 | **Sicherheitsmodus** | *Gab es verdächtige Änderungen?* | Prüfung gegen kryptografische Baseline, Hashes, Compliance-Regeln und strukturelle Integrität. |
-| **Beweissicherungsmodus** | *Wie lassen sich Änderungen belegen?* | Export unveränderlicher Berichte und Audit-Pakete für interne Compliance oder technische Untersuchungen. |
+| **Beweissicherungsmodus** | *Wie lassen sich Hilfsprotokolle zusammenführen?* | Export strukturierter Berichte und technischer Hilfs-Auditpakete für interne Compliance oder Vorfallanalysen (kein Ersatz für gerichtsfeste forensische Gutachten). |
 
 ---
 
@@ -5124,13 +5054,11 @@ Die früheren Unterverzeichnisse `GerenciadorDesempenho/` und `GerenciadorEstrut
 <details>
 <summary><b>📂 Zusätzliche Verzeichnisse</b></summary>
 
-- `mocks/` - Hilfsprogramme, einschließlich `find_VersionEditor` und `compile_translations`.
-- `cmake/` - Skripte zur Erstellung und Validierung bereinigter Distributionen (`gerar_distribuicoes_limpas.ps1`).
+- `cmake/` - Skripte zur Erstellung und Validierung bereinigter Distributionen (`gerar_distribuicoes_limpas.cmake`).
 - `repo/` - Skripte und Paketierungsdateien, einschließlich MSIX-Manifest und Inno-Setup-Installationsprogrammen.
 - `.vscode/` - Lokale IDE-Konfiguration.
 - `.github/workflows/` - Automatisierung von Dokumentationsaktualisierungen.
 - `CMakePresets.json` - Haupt-Presets für MSVC x64 (`qt6-msvc-release` und `qt6-msvc-debug`).
-- `mocks/CMakePresets.json` - MSVC-x64-Presets für Hilfsprogramme.
 
 </details>
 
@@ -5255,7 +5183,6 @@ Die Schicht `source/security` erweitert die Überwachung um Reaktions- und Unter
 #### Build-Anforderungen
 
 - CMake 3.28 oder höher (`3.28...4.5`) für den Hauptbuild.
-- CMake 3.28 oder höher (`3.28...4.5`) für die Hilfsprogramme in `mocks/`.
 - Qt 6.12.0 (`C:/Qt/6.12.0/msvc2022_64`) in den aktuellen Presets.
 - Visual Studio 18 (Community oder Build Tools) mit MSVC-x64-Toolset `14.52.37025` (Runtime `v145`) und Ninja `1.13.2`.
 - Windows SDK `10.0.28000.0`.
@@ -5276,17 +5203,9 @@ cmake --preset qt6-msvc-release
 cmake --build --preset linceu-qt6-msvc-release
 ```
 
-Hilfsprogramme kompilieren (`find_VersionEditor` und `compile_translations`):
-
-```powershell
-cd mocks
-cmake --preset mock-qt6-msvc-release
-cmake --build --preset mock-qt6-msvc-release
-```
-
 #### Bereitstellung (Deploy)
 
-Unter Windows verwenden `CMakeLists.txt` (Target `Linceu_Lighthouse_deploy`) und `cmake/gerar_distribuicoes_limpas.ps1` `windeployqt` und paketieren:
+Unter Windows verwenden `CMakeLists.txt` (Target `Linceu_Lighthouse_deploy`) und `cmake/gerar_distribuicoes_limpas.cmake` `windeployqt` und paketieren:
 
 - die fertige ausführbare Datei namens `Linceu_Lighthouse` sowie das CLI-Werkzeug `linceu-lighthouse-cli`;
 - minimale Qt-6.12.0-Abhängigkeiten (12 benötigte DLLs, `opengl32sw.dll` sowie ausschließlich die essenziellen Plugins `platforms/qwindows`, `styles`, `sqldrivers/qsqlite` und `imageformats`) ohne ungenutzte Module oder Plugins;
@@ -5452,7 +5371,6 @@ Unter Windows verwenden `CMakeLists.txt` (Target `Linceu_Lighthouse_deploy`) und
 - Deklarativer CMake-Build.
 - Presets für Toolchains.
 - Versionierte Assets und Übersetzungen.
-- Isolierte Hilfsprogramme in `mocks/`.
 - Technische Dokumentation im Repository.
 
 #### Sicherheit und Robustheit
@@ -5508,9 +5426,7 @@ Protokolle werden mit Zeitstempel gespeichert unter:
 
 #### Hilfsprogramme
 
-- `mocks/find_VersionEditor.cpp` aktualisiert Versionen und Daten in Assets, `README.md`, `OBSERVACAO.md` und Abschnitten des Über-Dialogs.
-- `mocks/compile_translations.cpp` unterstützt die Kompilierung und Validierung von Übersetzungen.
-- Die Hilfsprogramme verwenden ein eigenes CMake unter `mocks/`.
+- Die zentrale Aktualisierung von Daten und Versionen sowie die Kompilierung der Übersetzungskataloge (`.ts`/`.qm`) werden extern durch das vereinheitlichte Projekt `Version_Compiler_Editor_cpp` verwaltet.
 
 ---
 
@@ -5524,11 +5440,11 @@ Der Quellcode in diesem Repository ist zu 100 % unter der **[GNU Affero General 
 
 - **Open Source:** Der gesamte Quellcode kann unter der GNU AGPLv3-Lizenz frei geforkt, kompiliert, analysiert und angepasst werden.
 - **Dokumentation in `source/assets/`:** Speziell für die Veröffentlichung im Microsoft Store erstellt. Entwickler und Betreiber von Forks haben die uneingeschränkte Freiheit, diese Dokumentation für ihre eigenen Plattformen und Zielmärkte zu ändern, zu löschen, zu ergänzen oder anzupassen, vorausgesetzt, sie halten sich an die Richtlinien und Gesetze ihrer jeweiligen Länder.
-- **Offizielle Microsoft Store-Edition:** Die vom Autor im [Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM) offiziell vertriebene, vorkompilierte und digital signierte Binärdatei ist ein schlüsselfertiges kommerzielles Paket, das den Erwerber von den reziproken Verpflichtungen zur Offenlegung des Quellcodes für die interne Unternehmensnutzung befreit. Dritte sind **nicht berechtigt**, die vom Autor offiziell kompilierten und signierten Binärdateien kommerziell weiterzuverkaufen, weiterzuverbreiten oder durch Reverse Engineering zu analysieren (jeder, der Binärdateien vertreiben möchte, kann diese frei aus dem offenen Quellcode unter der GNU AGPLv3 selbst kompilieren).
+- **Offizielle Microsoft Store-Edition:** Die vom Autor im [Microsoft Store](https://apps.microsoft.com/detail/9NN8Z5Z700TM) offiziell vertriebene, vorkompilierte und digital signierte Binärdatei ist ein schlüsselfertiges kommerzielles Paket, das den Erwerber von den reziproken Verpflichtungen zur Offenlegung des Quellcodes für die interne Unternehmensnutzung befreit. Dritte sind **nicht berechtigt**, offizielle Binärdateien kommerziell weiterzuverkaufen oder weiterzuverbreiten, **wobei die Ausnahme gemäß Abschnitt 4 der GNU LGPL v3 ausdrücklich gewahrt bleibt** (lokales Entpacken des MSIX-Pakets oder Neubau aus dem Quellcode zum Ersetzen kompatibler Qt-Shared-Libraries). Siehe auch [docs/privacy-policy.md](docs/privacy-policy.md) und [docs/licensing.md](docs/licensing.md).
 - Vollständige Details: [docs/licensing.md](docs/licensing.md).
 
-Version: v2026.11.22.0<br>
-Technisches Revisionsdatum: 21. Oktober 2026<br>
+Version: v2026.12.1.0<br>
+Technisches Revisionsdatum: 1. Dezember 2026<br>
 Autor: Fernando Nillsson Cidade<br>
 
 Weitere Informationen finden Sie auch in `OBSERVACAO.md`, `MANUAL.md`, `docs/`, den integrierten Assets und der spezifischen Dokumentation in den Quellcodemodulen.

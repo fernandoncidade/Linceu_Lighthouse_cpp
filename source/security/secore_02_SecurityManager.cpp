@@ -1,5 +1,10 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "secore_02_SecurityManager.h"
 
+#include <QCoreApplication>
+#include <QCryptographicHash>
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
@@ -841,7 +846,8 @@ std::expected<void, QString> SecurityManager::restore_quarantine_item_expected(
     const QVariantList rows = query_rows(
         db_path_,
         QStringLiteral("restore_quarantine"),
-        QStringLiteral("SELECT COALESCE(b.blob_content, q.quarantine_blob) AS quarantine_blob "
+        QStringLiteral("SELECT COALESCE(b.blob_content, q.quarantine_blob) AS quarantine_blob, "
+                       "q.sha256 AS expected_sha256 "
                        "FROM security_quarantine q "
                        "LEFT JOIN security_quarantine_blobs b ON b.quarantine_path = q.quarantine_path "
                        "WHERE q.id = ? LIMIT 1"),
@@ -850,9 +856,37 @@ std::expected<void, QString> SecurityManager::restore_quarantine_item_expected(
         return std::unexpected(QStringLiteral("Registro de quarentena não encontrado."));
     }
 
-    const QByteArray content = rows.first().toMap().value(QStringLiteral("quarantine_blob")).toByteArray();
+    const QVariantMap row = rows.first().toMap();
+    const QByteArray stored_blob = row.value(QStringLiteral("quarantine_blob")).toByteArray();
+    if (stored_blob.isEmpty()) {
+        return std::unexpected(QStringLiteral("Arquivo em quarentena não está mais disponível."));
+    }
+
+    const auto plain_result = unprotect_quarantine_blob(stored_blob);
+    if (!plain_result.has_value()) {
+        return std::unexpected(plain_result.error());
+    }
+
+    const QByteArray& content = plain_result.value();
     if (content.isEmpty()) {
         return std::unexpected(QStringLiteral("Arquivo em quarentena não está mais disponível."));
+    }
+
+    const QString expected_sha256 =
+        row.value(QStringLiteral("expected_sha256")).toString().trimmed().toLower();
+    if (expected_sha256.size() == 64) {
+        const QString actual_sha256 =
+            QString::fromLatin1(QCryptographicHash::hash(content, QCryptographicHash::Sha256).toHex()).toLower();
+        if (actual_sha256 != expected_sha256) {
+            const QString translated = QCoreApplication::translate(
+                "LinceuLighthouse", "security_quarantine_sha256_mismatch_error");
+            const QString msg = (translated.isEmpty() ||
+                                 translated == QStringLiteral("security_quarantine_sha256_mismatch_error"))
+                                    ? QStringLiteral(
+                                          "Falha na verificação criptográfica SHA-256 do snapshot em quarentena.")
+                                    : translated;
+            return std::unexpected(msg);
+        }
     }
 
     return write_binary_file(content, destination_path);

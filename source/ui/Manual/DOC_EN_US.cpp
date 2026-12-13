@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "DOC_EN_US.h"
 
 namespace source::ui::manual {
@@ -10,8 +13,8 @@ std::vector<ManualSection> doc_en_us() {
             QStringLiteral("New features and capabilities"),
             {
                 QStringLiteral("Version 2026.11.18.0 adds automatic Shannon entropy anomaly detection to flag potentially encrypted, packed, or obfuscated files in the Alert Center and risk scoring, enriches the CLI tool with Shannon entropy in 'metadata' and file-size statistics in 'scan', and delivers even faster file classification, sorting, filtering, and responsive pause/stop control."),
-                QStringLiteral("Version 2026.11.2.0 introduces a massive processing performance leap, delivering over 30x faster directory scanning and real-time monitoring, along with the integrated Summary Filters Panel on the main window, full row insertion order customization, and intelligent zero-gap dynamic resizing."),
-                QStringLiteral("Version 2026.10.21.0 introduced the dedicated console CLI tool (linceu-lighthouse-cli), new command-line parameters for the desktop graphical application, visual asset optimization for High-DPI screens, and formalization of terms under the MIT License."),
+                QStringLiteral("Version 2026.12.1.0 introduces a massive processing performance leap, delivering over 30x faster directory scanning and real-time monitoring, along with the integrated Summary Filters Panel on the main window, full row insertion order customization, and intelligent zero-gap dynamic resizing."),
+                QStringLiteral("Version 2026.10.21.0 introduced the dedicated console CLI tool (linceu-lighthouse-cli), new command-line parameters for the desktop graphical application, visual asset optimization for High-DPI screens, and initial licensing formalization (source code currently licensed under GNU AGPLv3-only)."),
                 QStringLiteral("The instructions below guide you through using these capabilities safely, predictably, and efficiently during daily operations."),
             },
             {
@@ -104,9 +107,9 @@ std::vector<ManualSection> doc_en_us() {
                     QStringLiteral("How to use Smart Quarantine & Recovery"),
                     {
                         QStringLiteral("Open Settings > Security > Quarantine and restoration."),
-                        QStringLiteral("Navigate between the Quarantine tab (isolated suspect files) and Monitored versions tab (cryptographic baseline snapshots)."),
+                        QStringLiteral("Navigate between the Quarantine tab (logical SQLite snapshots protected with DPAPI, without deleting or blocking the original on-disk file) and Monitored versions tab (cryptographic baseline snapshots)."),
                         QStringLiteral("Table polling is differential: newly arrived records will not disrupt your active row selection or scroll position."),
-                        QStringLiteral("Select any item and click Open selected folder to view the isolated file directly in Windows Explorer."),
+                        QStringLiteral("Select any item and click Open selected folder to open its original location in Windows Explorer."),
                         QStringLiteral("Click Restore selected copy (or Restore monitored version) to choose a safe destination folder and recover the verified file with cryptographic integrity validation."),
                     },
                     {}
@@ -126,7 +129,7 @@ std::vector<ManualSection> doc_en_us() {
                 QStringLiteral("Global options: --format <text|json|csv>, --depth <n>, --risks-only, --duration <seconds>, --no-banner, --help, and --version."),
                 QStringLiteral("Graphical desktop parameters: Linceu_Lighthouse.exe [path], --dir <path>, --profile <name>, --scan-only, and --export <format> <file>."),
                 QStringLiteral("Graphic optimization: streamlined startup and reduced RAM consumption through removal of legacy low-resolution assets."),
-                QStringLiteral("MIT Licensing: open-source freedom for source code modification and integration, preserving official binary distribution rights."),
+                QStringLiteral("GNU AGPLv3-only Source Licensing: freedom to study, modify, and redistribute source code under GNU AGPLv3 (while official Store packages remain governed by their commercial EULA)."),
             },
             {
                 {
@@ -170,8 +173,8 @@ std::vector<ManualSection> doc_en_us() {
                     QStringLiteral("How to manage security alerts and quarantine (alerts and quarantine)"),
                     {
                         QStringLiteral("Query security alerts: linceu-lighthouse-cli.exe alerts --format json"),
-                        QStringLiteral("List files in quarantine vault: linceu-lighthouse-cli.exe quarantine list"),
-                        QStringLiteral("Restore isolated file with cryptographic check: linceu-lighthouse-cli.exe quarantine restore <id> \"C:\\SafeDestination\""),
+                        QStringLiteral("List snapshots registered in logical quarantine: linceu-lighthouse-cli.exe quarantine list"),
+                        QStringLiteral("Restore logical-quarantine snapshot with cryptographic SHA-256 verification: linceu-lighthouse-cli.exe quarantine restore <id> \"C:\\SafeDestination\""),
                     },
                     {}
                 },
@@ -433,7 +436,7 @@ std::vector<ManualSection> doc_en_us() {
                     {
                         QStringLiteral("Open Settings > Security > Quarantine and restoration to access the Quarantine and Monitored versions tabs."),
                         QStringLiteral("Tables use flicker-free differential synchronization: your active selection, scroll position, and sorting order stay intact during automatic updates."),
-                        QStringLiteral("Under the Quarantine tab, select an isolated file and click Open selected folder to view its directory in Windows Explorer."),
+                        QStringLiteral("Under the Quarantine tab, select a logical-quarantine snapshot and click Open selected folder to open its original directory in Windows Explorer."),
                         QStringLiteral("Click Restore selected copy to open a target destination dialog: restore to the original path or choose an alternative safe folder for analysis."),
                         QStringLiteral("Under the Monitored versions tab, select a baseline snapshot version and click Restore monitored version to recover it."),
                         QStringLiteral("The system validates cryptographic SHA-256 integrity and displays an immediate success confirmation upon restoration."),

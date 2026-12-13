@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "glqt_10_get_idiomas_disponiveis.h"
 
 #include "source/ui/ui_12_LocalizadorQt.h"

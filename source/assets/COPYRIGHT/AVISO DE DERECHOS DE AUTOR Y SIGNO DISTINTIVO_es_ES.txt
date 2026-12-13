@@ -1,0 +1,14 @@
+AVISO DE DERECHOS DE AUTOR Y SIGNO DISTINTIVO
+=============================================
+
+Copyright (C) 2025-2026 Fernando Nillsson Cidade. Todos los derechos reservados.
+
+1. TITULARIDAD Y RÉGIMEN DE DERECHOS DE AUTOR (CÓDIGO VS. DOCUMENTACIÓN OFICIAL)
+- Código Fuente: El código fuente original de Linceu Lighthouse se publica en el repositorio oficial bajo la licencia GNU Affero General Public License v3 (GNU AGPLv3), con conservación obligatoria de los créditos de autoría original. Las versiones previamente distribuidas bajo GNU AGPLv3 siguen irrevocablemente regidas por sus términos (Sección 2).
+- Documentación y Activos Institucionales (Reserva Prospectiva): Con carácter prospectivo para nuevas ediciones oficiales, toda la documentación técnica y operativa (incluidos manuales, guías y textos de conformidad), así como los activos institucionales, contractuales, textos descriptivos y elementos visuales de la edición oficial permanecen bajo reserva exclusiva de derechos de autor de Fernando Nillsson Cidade (Todos los derechos reservados).
+
+2. DEPENDENCIAS DE TERCEROS
+Todas las bibliotecas y dependencias de terceros (incluido el framework Qt 6.12.0 bajo GNU LGPLv3, SQLite de Dominio Público y las APIs nativas de Windows) pertenecen a sus respectivos autores y titulares, conforme se detalla en los Avisos de Terceros (NOTICES) y en LICENSES/.
+
+3. SIGNO DISTINTIVO EN USO
+El nombre "Linceu Lighthouse" y su logotipo constituyen un Signo Distintivo en Uso perteneciente a Fernando Nillsson Cidade, protegido frente al uso no autorizado, imitación o confusión sobre el origen oficial (Sección 7(e) de la GNU AGPLv3 y normativa contra la competencia desleal). Queda prohibido el uso del nombre, logotipo o identidad visual oficial para identificar bifurcaciones (forks), compilaciones derivadas o productos de terceros sin autorización previa y expresa.

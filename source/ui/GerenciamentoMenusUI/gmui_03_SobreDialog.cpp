@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "gmui_03_SobreDialog.h"
 
 #include <algorithm>
@@ -154,7 +157,7 @@ QString build_about_header_html(QObject* loc) {
     return QStringLiteral(
                "<div style=\"margin:0; padding:0;\">"
                "<span style=\"font-size:13pt; font-weight:600;\">LINCEU LIGHTHOUSE</span><br><br>"
-               "<b>%1:</b> 2026.11.22.0<br>"
+               "<b>%1:</b> 2026.12.1.0<br>"
                "<b>%2:</b> Fernando Nillsson Cidade<br>"
                "<b>%3:</b> %4"
                "</div>")
@@ -327,6 +330,10 @@ SobreDialog::SobreDialog(QWidget* parent,
                        Qt::WindowMinMaxButtonsHint | Qt::WindowCloseButtonHint);
         setModal(false);
 
+        register_license_document(QStringLiteral("gnu-agpl-v3"),
+                                  source::ui::OpcoesSobre::GNU_AGPL_V3_LICENSE_PATH,
+                                  QStringLiteral("GNU AFFERO GENERAL PUBLIC LICENSE Version 3"),
+                                  source::ui::OpcoesSobre::GNU_AGPL_V3_LICENSE_TEXT);
         register_license_document(QStringLiteral("gnu-lgpl-v3"),
                                   source::ui::OpcoesSobre::GNU_LGPL_V3_LICENSE_PATH,
                                   QStringLiteral("GNU LESSER GENERAL PUBLIC LICENSE Version 3"),
@@ -639,47 +646,65 @@ void SobreDialog::on_idioma_alterado(const QString& novo_idioma) {
         const QString idioma = (loc_ != nullptr) ? loc_->property("idioma_atual").toString()
                                                  : (novo_idioma.isEmpty() ? QStringLiteral("en_US") : novo_idioma);
 
-        const QString texto_sobre = (idioma == QStringLiteral("pt_BR"))   ? source::ui::OpcoesSobre::ABOUT_TEXT_PT_BR
-                                  : (idioma == QStringLiteral("es_ES")) ? source::ui::OpcoesSobre::ABOUT_TEXT_ES_ES
-                                  : (idioma == QStringLiteral("fr_FR")) ? source::ui::OpcoesSobre::ABOUT_TEXT_FR_FR
-                                  : (idioma == QStringLiteral("it_IT")) ? source::ui::OpcoesSobre::ABOUT_TEXT_IT_IT
-                                  : (idioma == QStringLiteral("de_DE")) ? source::ui::OpcoesSobre::ABOUT_TEXT_DE_DE
-                                                                        : source::ui::OpcoesSobre::ABOUT_TEXT_EN_US;
+        auto resolve_asset_text = [&](const QString& raw, const QString& section) -> QString {
+            return raw.trimmed().isEmpty()
+                       ? source::ui::OpcoesSobre::build_fork_neutral_placeholder(section, idioma)
+                       : raw;
+        };
 
-        const QString texto_licenca = (idioma == QStringLiteral("pt_BR"))   ? source::ui::OpcoesSobre::LICENSE_TEXT_PT_BR
-                                    : (idioma == QStringLiteral("es_ES")) ? source::ui::OpcoesSobre::LICENSE_TEXT_ES_ES
-                                    : (idioma == QStringLiteral("fr_FR")) ? source::ui::OpcoesSobre::LICENSE_TEXT_FR_FR
-                                    : (idioma == QStringLiteral("it_IT")) ? source::ui::OpcoesSobre::LICENSE_TEXT_IT_IT
-                                    : (idioma == QStringLiteral("de_DE")) ? source::ui::OpcoesSobre::LICENSE_TEXT_DE_DE
-                                                                          : source::ui::OpcoesSobre::LICENSE_TEXT_EN_US;
+        const QString texto_sobre = resolve_asset_text(
+            (idioma == QStringLiteral("pt_BR"))   ? source::ui::OpcoesSobre::ABOUT_TEXT_PT_BR
+            : (idioma == QStringLiteral("es_ES")) ? source::ui::OpcoesSobre::ABOUT_TEXT_ES_ES
+            : (idioma == QStringLiteral("fr_FR")) ? source::ui::OpcoesSobre::ABOUT_TEXT_FR_FR
+            : (idioma == QStringLiteral("it_IT")) ? source::ui::OpcoesSobre::ABOUT_TEXT_IT_IT
+            : (idioma == QStringLiteral("de_DE")) ? source::ui::OpcoesSobre::ABOUT_TEXT_DE_DE
+                                                  : source::ui::OpcoesSobre::ABOUT_TEXT_EN_US,
+            QStringLiteral("about"));
 
-        const QString texto_aviso = (idioma == QStringLiteral("pt_BR"))   ? source::ui::OpcoesSobre::NOTICE_TEXT_PT_BR
-                                  : (idioma == QStringLiteral("es_ES")) ? source::ui::OpcoesSobre::NOTICE_TEXT_ES_ES
-                                  : (idioma == QStringLiteral("fr_FR")) ? source::ui::OpcoesSobre::NOTICE_TEXT_FR_FR
-                                  : (idioma == QStringLiteral("it_IT")) ? source::ui::OpcoesSobre::NOTICE_TEXT_IT_IT
-                                  : (idioma == QStringLiteral("de_DE")) ? source::ui::OpcoesSobre::NOTICE_TEXT_DE_DE
-                                                                        : source::ui::OpcoesSobre::NOTICE_TEXT_EN_US;
+        const QString texto_licenca = resolve_asset_text(
+            (idioma == QStringLiteral("pt_BR"))   ? source::ui::OpcoesSobre::LICENSE_TEXT_PT_BR
+            : (idioma == QStringLiteral("es_ES")) ? source::ui::OpcoesSobre::LICENSE_TEXT_ES_ES
+            : (idioma == QStringLiteral("fr_FR")) ? source::ui::OpcoesSobre::LICENSE_TEXT_FR_FR
+            : (idioma == QStringLiteral("it_IT")) ? source::ui::OpcoesSobre::LICENSE_TEXT_IT_IT
+            : (idioma == QStringLiteral("de_DE")) ? source::ui::OpcoesSobre::LICENSE_TEXT_DE_DE
+                                                  : source::ui::OpcoesSobre::LICENSE_TEXT_EN_US,
+            QStringLiteral("eula"));
 
-        const QString texto_privacidade = (idioma == QStringLiteral("pt_BR"))   ? source::ui::OpcoesSobre::PRIVACY_POLICY_PT_BR
-                                       : (idioma == QStringLiteral("es_ES")) ? source::ui::OpcoesSobre::PRIVACY_POLICY_ES_ES
-                                       : (idioma == QStringLiteral("fr_FR")) ? source::ui::OpcoesSobre::PRIVACY_POLICY_FR_FR
-                                       : (idioma == QStringLiteral("it_IT")) ? source::ui::OpcoesSobre::PRIVACY_POLICY_IT_IT
-                                       : (idioma == QStringLiteral("de_DE")) ? source::ui::OpcoesSobre::PRIVACY_POLICY_DE_DE
-                                                                             : source::ui::OpcoesSobre::PRIVACY_POLICY_EN_US;
+        const QString texto_aviso = resolve_asset_text(
+            (idioma == QStringLiteral("pt_BR"))   ? source::ui::OpcoesSobre::NOTICE_TEXT_PT_BR
+            : (idioma == QStringLiteral("es_ES")) ? source::ui::OpcoesSobre::NOTICE_TEXT_ES_ES
+            : (idioma == QStringLiteral("fr_FR")) ? source::ui::OpcoesSobre::NOTICE_TEXT_FR_FR
+            : (idioma == QStringLiteral("it_IT")) ? source::ui::OpcoesSobre::NOTICE_TEXT_IT_IT
+            : (idioma == QStringLiteral("de_DE")) ? source::ui::OpcoesSobre::NOTICE_TEXT_DE_DE
+                                                  : source::ui::OpcoesSobre::NOTICE_TEXT_EN_US,
+            QStringLiteral("notices"));
 
-        const QString texto_history = (idioma == QStringLiteral("pt_BR"))   ? source::ui::OpcoesSobre::HISTORY_APP_PT_BR
-                                    : (idioma == QStringLiteral("es_ES")) ? source::ui::OpcoesSobre::HISTORY_APP_ES_ES
-                                    : (idioma == QStringLiteral("fr_FR")) ? source::ui::OpcoesSobre::HISTORY_APP_FR_FR
-                                    : (idioma == QStringLiteral("it_IT")) ? source::ui::OpcoesSobre::HISTORY_APP_IT_IT
-                                    : (idioma == QStringLiteral("de_DE")) ? source::ui::OpcoesSobre::HISTORY_APP_DE_DE
-                                                                          : source::ui::OpcoesSobre::HISTORY_APP_EN_US;
+        const QString texto_privacidade = resolve_asset_text(
+            (idioma == QStringLiteral("pt_BR"))   ? source::ui::OpcoesSobre::PRIVACY_POLICY_PT_BR
+            : (idioma == QStringLiteral("es_ES")) ? source::ui::OpcoesSobre::PRIVACY_POLICY_ES_ES
+            : (idioma == QStringLiteral("fr_FR")) ? source::ui::OpcoesSobre::PRIVACY_POLICY_FR_FR
+            : (idioma == QStringLiteral("it_IT")) ? source::ui::OpcoesSobre::PRIVACY_POLICY_IT_IT
+            : (idioma == QStringLiteral("de_DE")) ? source::ui::OpcoesSobre::PRIVACY_POLICY_DE_DE
+                                                  : source::ui::OpcoesSobre::PRIVACY_POLICY_EN_US,
+            QStringLiteral("privacy"));
 
-        const QString texto_release_notes = (idioma == QStringLiteral("pt_BR"))   ? source::ui::OpcoesSobre::RELEASE_NOTES_PT_BR
-                                          : (idioma == QStringLiteral("es_ES")) ? source::ui::OpcoesSobre::RELEASE_NOTES_ES_ES
-                                          : (idioma == QStringLiteral("fr_FR")) ? source::ui::OpcoesSobre::RELEASE_NOTES_FR_FR
-                                          : (idioma == QStringLiteral("it_IT")) ? source::ui::OpcoesSobre::RELEASE_NOTES_IT_IT
-                                          : (idioma == QStringLiteral("de_DE")) ? source::ui::OpcoesSobre::RELEASE_NOTES_DE_DE
-                                                                                : source::ui::OpcoesSobre::RELEASE_NOTES_EN_US;
+        const QString texto_history = resolve_asset_text(
+            (idioma == QStringLiteral("pt_BR"))   ? source::ui::OpcoesSobre::HISTORY_APP_PT_BR
+            : (idioma == QStringLiteral("es_ES")) ? source::ui::OpcoesSobre::HISTORY_APP_ES_ES
+            : (idioma == QStringLiteral("fr_FR")) ? source::ui::OpcoesSobre::HISTORY_APP_FR_FR
+            : (idioma == QStringLiteral("it_IT")) ? source::ui::OpcoesSobre::HISTORY_APP_IT_IT
+            : (idioma == QStringLiteral("de_DE")) ? source::ui::OpcoesSobre::HISTORY_APP_DE_DE
+                                                  : source::ui::OpcoesSobre::HISTORY_APP_EN_US,
+            QStringLiteral("history"));
+
+        const QString texto_release_notes = resolve_asset_text(
+            (idioma == QStringLiteral("pt_BR"))   ? source::ui::OpcoesSobre::RELEASE_NOTES_PT_BR
+            : (idioma == QStringLiteral("es_ES")) ? source::ui::OpcoesSobre::RELEASE_NOTES_ES_ES
+            : (idioma == QStringLiteral("fr_FR")) ? source::ui::OpcoesSobre::RELEASE_NOTES_FR_FR
+            : (idioma == QStringLiteral("it_IT")) ? source::ui::OpcoesSobre::RELEASE_NOTES_IT_IT
+            : (idioma == QStringLiteral("de_DE")) ? source::ui::OpcoesSobre::RELEASE_NOTES_DE_DE
+                                                  : source::ui::OpcoesSobre::RELEASE_NOTES_EN_US,
+            QStringLiteral("release"));
 
         if (loc_ != nullptr) {
             info_not_available_text_ =

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "src_01_InicializadorMain.h"
 
 #include <QApplication>
@@ -14,6 +17,7 @@
 #include "source/security/secore_01_postgres_utils.h"
 #include "source/gui/ic_08_Internacionalizador.h"
 #include "source/services/GerenciamentoBaseEvento/gbank_20_db_writer.h"
+#include "source/ui/GerenciamentoMenusUI/gmui_28_EulaConsentDialog.h"
 #include "source/utils/IconUtils.h"
 #include "source/utils/LogManager.h"
 
@@ -135,6 +139,12 @@ int iniciar_aplicacao(int argc, char* argv[]) {
         }
 
         source::gui::Internacionalizador::inicializar_sistema_traducao(&app);
+        if (!source::ui::GerenciamentoMenusUI::has_accepted_current_terms()) {
+            if (!source::ui::GerenciamentoMenusUI::ensure_eula_consent_accepted(nullptr)) {
+                return 0;
+            }
+            source::gui::Internacionalizador::inicializar_sistema_traducao(&app);
+        }
         auto* window = new source::gui::InterfaceMonitor();
 
         try {

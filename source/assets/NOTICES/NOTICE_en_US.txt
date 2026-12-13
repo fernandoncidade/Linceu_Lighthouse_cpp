@@ -21,14 +21,16 @@ Modules used by the project:
 Purpose in the project:
 - graphical interface, internationalization, concurrency, chart/diagram rendering, XML, and database access.
 
-Licensing:
-- the Qt framework is made available by The Qt Company under commercial licensing and, in open-source distributions, under terms such as LGPL v3, depending on the Qt package actually redistributed;
-- this project was prepared to operate with Qt libraries provided as separate and replaceable binaries in the standard shared-library distribution scenario.
+Licensing & GNU LGPL v3 Section 4 Compliance:
+- the Qt 6 framework (including Qt 6.12.0 runtime DLLs) is made available by The Qt Company under commercial licensing and, in open-source distributions, under GNU LGPL v3;
+- Linceu Lighthouse source code itself is licensed under GNU AGPLv3-only (`LICENSE` / `source/assets/LICENSES/GNU AFFERO GENERAL PUBLIC LICENSE Version3.txt`), whereas official commercial/Microsoft Store builds are distributed by the sole author under dual-licensing authority alongside the applicable EULA;
+- this project dynamically links Qt libraries provided as separate and replaceable shared libraries (DLLs), enabling modification/replacement under GNU LGPL v3 Section 4 (Combined Works).
 
-Relevant obligations for LGPL-based redistribution:
+Relevant obligations and MSIX / Windows relinking workflow under GNU LGPL v3 § 4:
 - preserve Qt copyright notices and license texts;
-- allow replacement of redistributed Qt libraries with compatible versions;
-- provide, when required by the applicable license, the information needed for relinking/library replacement and access to the corresponding source code of the licensed component.
+- allow end users to modify or replace redistributed Qt shared libraries (`Qt6Core.dll`, `Qt6Gui.dll`, `Qt6Widgets.dll`, `Qt6Sql.dll`, `Qt6Xml.dll`, `Qt6Concurrent.dll`, `Qt6OpenGL.dll`, `Qt6OpenGLWidgets.dll`, `Qt6Quick.dll`, `Qt6Qml.dll`, and Qt plugins) with API/ABI-compatible versions;
+- MSIX / Microsoft Store package note: because Windows MSIX packages run from a signed read-only `WindowsApps` container directory, an end user exercising GNU LGPL v3 § 4 library-replacement rights may unpack the MSIX archive (`makeappx unpack` or archive extraction) to a user-writable folder or build the open-source tree from `https://github.com/fernandoncidade/Linceu_Lighthouse_cpp` and replace any Qt 6.12.x DLLs locally;
+- debugging information and corresponding Qt source access remain available via The Qt Company open-source repositories.
 
 Official Qt references:
 - https://www.qt.io/licensing
@@ -70,7 +72,7 @@ Components identified in the build/code:
 - `wintrust`
 - `version`
 - `crypt32`
-- Windows/Windows SDK APIs such as `ReadDirectoryChangesW`, `CreateFileW`, `WinVerifyTrust`, `GetFileVersionInfoW`, and `VerQueryValueW`.
+- Windows/Windows SDK APIs such as `ReadDirectoryChangesW`, `CreateFileW`, `WinVerifyTrust`, `GetFileVersionInfoW`, `VerQueryValueW`, `CryptProtectData`, and `CryptUnprotectData` (Windows DPAPI).
 
 Licensing note:
 - these components are part of Microsoft Windows and/or the Windows SDK;
@@ -81,5 +83,5 @@ Licensing note:
 - this tool is part of the build/maintenance flow and is not, by itself, a runtime dependency of the final application.
 
 Final note
-- previous notices about PySide6, pandas, NumPy, matplotlib, openpyxl, pyOpenSSL, pywin32, and related Python libraries no longer describe the current C++/Qt6 implementation;
-- the license texts bundled in `source/assets/LICENSES` must be interpreted together with the components actually redistributed in the final application package.
+- previous notices about PySide6, pandas, NumPy, matplotlib, openpyxl, pyOpenSSL, pywin32, Python Software Foundation License, ISC License, and GNU LGPL v2.1 no longer apply to the current C++/Qt6 implementation and were removed from `source/assets/LICENSES`;
+- the license texts retained in `source/assets/LICENSES` (GNU AGPLv3, GNU GPLv3, GNU LGPLv3, Apache 2.0, BSD 2-Clause, BSD 3-Clause, and MIT) must be interpreted together with the components actually redistributed in the final application package.

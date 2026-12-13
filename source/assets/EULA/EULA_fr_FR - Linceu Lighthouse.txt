@@ -1,94 +1,95 @@
 CONTRAT DE LICENCE UTILISATEUR FINAL (CLUF / EULA) — LINCEU LIGHTHOUSE
-Version 2026.11.22.0, 22 novembre 2026
-Auteur et Développeur : Fernando Nillsson Cidade (Personne Physique)
-Contact Officiel d'Assistance : linceu_lighthouse@outlook.com
+Version 2026.12.1.0, 1 décembre 2026
+Auteur et Titulaire : Fernando Nillsson Cidade
+Contact Officiel de Support : linceu_lighthouse@outlook.com
 
 ================================================================================
 1. MODÈLE DE DOUBLE LICENCE (DUAL-LICENSING FRAMEWORK)
 ================================================================================
 
-Le projet LINCEU LIGHTHOUSE est distribué sous un modèle transparent de Double Licence :
+Le projet LINCEU LIGHTHOUSE repose sur un modèle transparent de Double Licence :
 
 A. ÉDITION OPEN SOURCE (COMMUNAUTAIRE - GNU AGPLv3) :
-   Le code source intégral de ce logiciel est publié sous les termes de la GNU Affero 
-   General Public License version 3 (AGPLv3). Toute personne a la liberté 
-   d'étudier, d'auditer, de modifier, de compiler et de redistribuer le code source, à condition 
-   de conserver la même licence AGPLv3 et les mentions de paternité originale appropriées.
+   Le code source original du logiciel est publié dans le dépôt officiel sous la licence GNU Affero General Public License version 3 (GNU AGPLv3). Toute personne est libre d'étudier, d'auditer, de modifier, de compiler et de redistribuer le code source selon la GNU AGPLv3, en conservant les mentions d'auteur original. Les versions antérieurement distribuées sous GNU AGPLv3 restent irrévocablement régies par celle-ci (Section 2).
+   RÉSERVE PROSPECTIVE SUR LA DOCUMENTATION ET LES ACTIFS OFFICIELS : À titre prospectif pour les nouvelles éditions officielles, la documentation technique et institutionnelle (manuels, guides, notices légales et signes distinctifs officiels) demeure sous réserve exclusive des droits d'auteur du titulaire (Tous droits réservés), sans concession de marque (GNU AGPLv3 Section 7(e)).
 
-B. ÉDITION COMMERCIALE ET BINAIRES OFFICIELS (MICROSOFT STORE & DISTRIBUTION DIRECTE) :
-   Le présent CLUF s'applique exclusivement aux utilisateurs finaux qui acquièrent ou 
-   installent les versions compilées (binaires) officielles rendues disponibles commercialement 
-   via le Microsoft Store ou par autorisation commerciale directe de l'auteur.
+B. ÉDITION COMMERCIALE OFFICIELLE (MICROSOFT STORE ET DISTRIBUTION DIRECTE) :
+   Le présent CLUF s'applique exclusivement aux utilisateurs finaux qui acquièrent ou installent les binaires officiels compilés et distribués commercialement par l'auteur sur le Microsoft Store ou sous licence commerciale directe.
 
 ================================================================================
-2. CONCESSION DE LICENCE COMMERCIALE (MICROSOFT STORE)
+2. CONCESSION DE LICENCE, SUBSTITUTION DES SALT ET CONFORMITÉ GNU LGPLv3
 ================================================================================
 
-2.1. En acquérant ou en installant la version officielle compilée de Linceu Lighthouse via 
-     le Microsoft Store, le Concédant (Fernando Nillsson Cidade) vous concède (personne 
-     physique ou morale) une licence commerciale d'usage personnel ou professionnel sur 
-     les appareils Windows compatibles associés à votre compte Microsoft, selon les termes 
-     des politiques de distribution du Microsoft Store.
+2.1. CONCESSION COMMERCIALE ET EXEMPTION DE COPYLEFT :
+     Lors de l'acquisition ou de l'installation de la version officielle compilée de Linceu Lighthouse sur le Microsoft Store, le Concédant vous accorde une licence non exclusive et incessible d'utilisation personnelle ou professionnelle interne sur les appareils Windows compatibles liés à votre compte, dispensant votre usage opérationnel interne des obligations de mise à disposition du code source prévues à la Section 13 de la GNU AGPLv3.
 
-2.2. EXEMPTION DE COPYLEFT POUR LE BINAIRE COMMERCIAL :
-     L'utilisation de l'exécutable binaire officiel acquis commercialement sur le Microsoft 
-     Store dispense l'utilisateur des obligations de mise à disposition du code source prévues 
-     à la Section 13 de la GNU AGPLv3 pour ses opérations et modifications locales d'usage interne.
+2.2. SUBSTITUTION DES CONDITIONS STANDARD (SALT — MICROSOFT ADA SECTION 4.i) :
+     Conformément à la Section 4.i du Microsoft Store App Developer Agreement (ADA), le présent CLUF constitue le contrat de licence propre à l'éditeur et REMPLACE les Conditions Standard de Licence d'Application (Standard Application License Terms — SALT) du Microsoft Store pour toute disposition spécifique, prévalant pleinement afin de garantir les droits issus des bibliothèques GNU LGPLv3.
 
-2.3. PRÉSERVATION DES DROITS OPEN SOURCE :
-     Rien dans ce CLUF ne restreint, n'annule ou ne révoque les droits des tiers d'obtenir, 
-     de compiler et d'utiliser le code source disponible publiquement sur le dépôt 
-     officiel sous les termes et conditions de la GNU AGPLv3.
+2.3. CONFORMITÉ À LA GNU LGPLv3 SECTION 4 (BIBLIOTHÈQUES QT 6.12.0) :
+     Cette application est liée dynamiquement à 10 modules de Qt 6.12.0 sous licence GNU Lesser General Public License v3 (GNU LGPLv3) : Qt6Core.dll, Qt6Gui.dll, Qt6Widgets.dll, Qt6Sql.dll, Qt6Xml.dll, Qt6Concurrent.dll, Qt6OpenGL.dll, Qt6OpenGLWidgets.dll, Qt6Quick.dll et Qt6Qml.dll.
+     Aucune clause de ce CLUF ne restreint les droits accordés à l'utilisateur par la Section 4 de la GNU LGPLv3. L'utilisateur est expressément autorisé à modifier, remplacer et relier ces bibliothèques dynamiques Qt, ainsi qu'à procéder à la rétro-ingénierie de l'application dans la stricte mesure nécessaire au débogage des modifications qu'il a apportées à ces bibliothèques Qt.
+     ORIENTATION PRATIQUE (INTÉGRITÉ DES PAQUETS MSIX) : Lorsque le logiciel est fourni sous forme de paquet MSIX signé avec contrôle d'intégrité (uap10:PackageIntegrity), le remplacement direct des DLL à l'intérieur du paquet scellé peut invalider la signature ; l'utilisateur peut alors exercer pleinement ses droits GNU LGPLv3 en extrayant les fichiers pour une exécution dépaquetée avec ses DLL Qt modifiées ou en recompilant l'application à partir du code source ouvert sous GNU AGPLv3.
+
+2.4. PRÉSERVATION DE L'OPEN SOURCE ET ABSENCE DE RESPONSABILITÉ POUR LES FORKS :
+     Rien dans ce CLUF ne restreint le droit d'obtenir et de compiler le code source public sous GNU AGPLv3. Le titulaire décline toute responsabilité concernant les compilations, paquets dérivés ou forks réalisés par des tiers.
 
 ================================================================================
-3. SUPPORT TECHNIQUE ET MISES À JOUR
+3. PÉRIMÈTRE TECHNIQUE, LIMITES JUDICIAIRES ET QUARANTAINE LOGIQUE
 ================================================================================
 
-3.1. Le support technique est fourni par le développeur (personne physique indépendante) 
-     strictement selon le principe du meilleur effort (best-effort basis), exclusivement par 
-     le biais de l'adresse e-mail officielle : linceu_lighthouse@outlook.com.
+3.1. OUTIL TECHNIQUE AUXILIAIRE (NI ANTIVIRUS/EDR NI EXPERTISE JUDICIAIRE) :
+     Linceu Lighthouse (interface graphique et CLI linceu-lighthouse-cli.exe) est un outil technique auxiliaire de surveillance locale de fichiers, d'inventaire SHA-256, d'analyse d'entropie et de triage technique.
+     Le Logiciel NE remplace PAS un antivirus ou un EDR certifié, NE constitue PAS un conseil juridique ou en cybersécurité, et NE produit PAS un rapport d'expertise judiciaire officiel ni une chaîne de conservation légale autonome (telle que prévue aux Arts. 158-A à 158-F du CPP brésilien ou par la norme ISO/IEC 27037). Les bases SQLite (.db) et les rapports exportés peuvent être modifiés par tout utilisateur ou administrateur disposant d'un accès au système d'exploitation et ne reposent ni sur un support WORM ni sur un horodatage qualifié (RFC 3161).
 
-3.2. Ne sont pas couverts les services de support téléphonique, de conseil médicolégal 
-     personnalisé en présentiel, de SLA d'entreprise à plein temps ni d'accès à distance.
+3.2. NATURE STRICTEMENT LOGIQUE DE LA QUARANTAINE :
+     La fonction « Quarantaine » effectue exclusivement une capture logique de copie de référence (instantané binaire jusqu'à 64 Mo) dans la base SQLite locale — chiffrée par Windows DPAPI pour les nouvelles captures — SANS supprimer, déplacer, renommer ni bloquer le fichier d'origine sur le disque. Tout fichier suspect ou potentiellement malveillant demeure intact et actif dans son dossier d'origine jusqu'à intervention de l'utilisateur ou d'un outil de protection dédié.
 
-3.3. Les mises à jour et améliorations de version sont rendues disponibles périodiquement via la 
-     plateforme Microsoft Store elle-même ou le dépôt officiel, à la discrétion de l'auteur.
-
-================================================================================
-4. VIE PRIVÉE ET SOUVERAINETÉ DES DONNÉES (LOCAL-FIRST)
-================================================================================
-
-4.1. Linceu Lighthouse fonctionne selon le principe strict de Confidentialité Locale (Local-First) : tout 
-     le traitement d'audit, de métadonnées, de rapports et de hachages SHA-256 est exécuté 
-     à 100 % hors ligne sur l'appareil de l'utilisateur. Aucune information personnelle ou de fichier 
-     n'est envoyée à des serveurs cloud ou collectée par télémétrie par l'auteur.
+3.3. USAGE AUTORISÉ ET VALIDATION HUMAINE :
+     L'utilisateur demeure seul responsable de détenir une autorisation légitime préalable sur les répertoires et systèmes surveillés (conformément à la législation applicable en matière d'accès aux systèmes informatisés, dont la loi brésilienne n° 12.737/2012, le CFAA et le Code pénal applicable) et de faire vérifier les résultats par un professionnel qualifié.
 
 ================================================================================
-5. EXCLUSION DE GARANTIE ET LIMITATION DE RESPONSABILITÉ CIVILE
+4. DURÉE DE VALIDITÉ TECHNIQUE, SUPPORT ET MISES À JOUR
 ================================================================================
 
-5.1. LE LOGICIEL EST FOURNI « EN L'ÉTAT » (AS-IS), « AVEC TOUS SES DÉFAUTS » ET 
-     « SELON DISPONIBILITÉ ». L'UTILISATEUR ASSUME PLEINEMENT LES RISQUES LIÉS À 
-     L'UTILISATION, L'ADÉQUATION À UN USAGE PARTICULIER ET LES RÉSULTATS OBTENUS.
+4.1. DURÉE DE VALIDITÉ TECHNIQUE (LOI BRÉSILIENNE N° 9.609/1998, ARTS. 7 ET 8) :
+     Conformément aux articles 7 et 8 de la loi brésilienne n° 9.609/1998, la durée de validité technique de la présente version commerciale (2026.12.1.0) est fixée à 12 (douze) mois à compter de sa mise à disposition ou de son acquisition sur la boutique officielle, période durant laquelle sont assurées les précisions techniques complémentaires relatives à son bon fonctionnement selon la documentation officielle.
 
-5.2. AUX TERMES DE LA LOI BRÉSILIENNE SUR LES LOGICIELS (LOI Nº 9.609/1998, ART. 7 ET 8) ET DU 
-     CODE CIVIL BRÉSILIEN, LE CONCÉDANT NE SAURAIT EN AUCUN CAS ÊTRE TENU RESPONSABLE DES 
-     DOMMAGES INDIRECTS, ACCESSOIRES, SPÉCIAUX, PUNITIFS OU CONSÉCUTIFS, 
-     Y COMPRIS, SANS S'Y LIMITER, LE MANQUE À GAGNER, L'INTERRUPTION D'ACTIVITÉ, LES PANNES DE 
-     PÉRIPHÉRIQUES DE STOCKAGE OU LA PERTE DE DONNÉES DÉCOULANT DE L'UTILISATION OU DE 
-     L'INCAPACITÉ D'UTILISER CE LOGICIEL.
+4.2. CANAL ET PORTÉE DU SUPPORT :
+     Le support technique est assuré directement par l'auteur via le courriel officiel (linceu_lighthouse@outlook.com), selon une obligation de moyens raisonnables (best-effort), sans support téléphonique, intervention sur site, accès à distance ni SLA d'entreprise 24/7 sauf accord distinct.
 
-5.3. La responsabilité totale du Concédant pour d'éventuels dommages prouvés envers 
-     l'acquéreur de la version commerciale sur le Microsoft Store est strictement limitée au montant 
-     effectivement payé pour la licence de l'application sur ledit Store.
+4.3. MISES À JOUR :
+     Les correctifs et mises à jour sont diffusés via le Microsoft Store ou les canaux officiels de l'auteur.
 
 ================================================================================
-6. LÉGISLATION APPLICABLE ET TRIBUNAL COMPÉTENT
+5. CONFIDENTIALITÉ, SOUVERAINETÉ LOCALE ET DIAGNOSTICS DE PLATEFORME
 ================================================================================
 
-6.1. Le présent contrat est régi principalement par la législation de la République 
-     Fédérative du Brésil (Loi nº 9.609/1998, Loi nº 10.406/2002 et Loi nº 12.965/2014).
+5.1. FONCTIONNEMENT LOCAL-FIRST :
+     L'ensemble de la surveillance, des empreintes cryptographiques, de l'entropie, de l'historique SQLite et des exportations s'exécute localement sans transmission de fichiers ni de métadonnées vers des serveurs exploités par l'auteur. Les nouvelles captures logiques de quarantaine dans SQLite sont protégées par Windows DPAPI (CryptProtectData) liée à l'utilisateur Windows local.
 
-6.2. Pour la résolution de tout litige résultant de ce CLUF, les parties élisent 
-     le tribunal du district judiciaire du domicile de l'auteur, sous réserve des règles impératives 
-     d'ordre public protectrices des consommateurs applicables aux ventes du Microsoft Store.
+5.2. PLATEFORME MICROSOFT STORE ET RÔLE DE RESPONSABLE DE TRAITEMENT :
+     Le Logiciel ne comporte aucune télémétrie propre. Toutefois, la distribution via Microsoft Store peut impliquer la collecte agrégée et anonyme de rapports d'erreur et de statistiques par Microsoft (Error Reporting Data / App Analytics conformément à la Section 9.b de l'ADA et aux paramètres de confidentialité Windows de l'utilisateur). Dans le cadre d'un usage professionnel, le client agit en qualité de Responsable de Traitement exclusif (RGPD Art. 4(7) / LGPD Art. 5, VI) pour toute donnée personnelle figurant dans les noms ou chemins audités localement. Les détails complets figurent dans la Politique de Confidentialité officielle.
+
+================================================================================
+6. LIMITATION DE RESPONSABILITÉ ET CLAUSE DE SAUVEGARDE IMPÉRATIVE (FRANCE, UE ET BRÉSIL)
+================================================================================
+
+6.1. PORTÉE DES GARANTIES ET PLAFOND DANS LES CONTRATS B2B PARITAIRES :
+     Sous réserve des garanties légales et durées de validité technique applicables, le Logiciel est fourni en tant qu'outil technique auxiliaire et ne garantit pas la détection exhaustive de toute menace, défaillance matérielle ou incompatibilité causée par des logiciels tiers ou des modifications non autorisées.
+     Uniquement dans les contrats conclus entre professionnels sur une base paritaire (B2B — Code civil brésilien Art. 421-A et droit commercial équivalent), la responsabilité cumulée du Concédant pour tout dommage direct prouvé résultant exclusivement d'un défaut du binaire officiel est plafonnée au montant effectivement payé pour la licence au cours des 12 derniers mois, à l'exclusion des pertes d'exploitation et dommages indirects, SAUF en cas de dol ou de faute lourde.
+
+6.2. CLAUSE DE SAUVEGARDE DES DISPOSITIONS IMPÉRATIVES (CONSOMMATEURS ET PRODUITS DÉFECTUEUX) :
+     AUCUNE CLAUSE DU PRÉSENT CLUF N'EXCLUT, NE RESTREINT NI NE LIMITE LES DROITS D'ORDRE PUBLIC NON SUSCEPTIBLES DE RENONCIATION DES CONSOMMATEURS OU PERSONNES LÉSÉES EN VERTU DES LOIS IMPÉRATIVES APPLICABLES, NOTAMMENT :
+     a) France : Code de la consommation, en particulier l'article R.212-1(6) (interdiction des clauses supprimant ou réduisant le droit à réparation du consommateur) et la garantie légale des vices cachés prévue à l'article 1641 du Code civil ;
+     b) Union Européenne : Directive 2011/83/UE (droit de rétractation de 14 jours), Directive (UE) 2019/770 (garantie légale de conformité de 2 ans pour les contenus et services numériques et mises à jour de sécurité), Règlement (UE) 2024/2847 (Cyber Resilience Act) et Directive (UE) 2024/2853 Art. 15 (interdiction absolue de limiter la responsabilité du fait des logiciels défectueux) ;
+     c) Allemagne (BGB §§ 305, 307 et 309 Nr. 7), Italie (Codice del Consumo Arts. 33 et 36) et Espagne (TRLGDCU Art. 86) ;
+     d) Brésil : Code de défense du consommateur (Loi n° 8.078/1990, Arts. 24, 25, 26 II, 46, 49, 51 et 101 I), Code civil (Arts. 424 et 945) et Loi n° 9.609/1998.
+
+================================================================================
+7. DROIT APPLICABLE ET COMPÉTENCE PROTECTRICE DU CONSOMMATEUR
+================================================================================
+
+7.1. Le présent CLUF est régi par le droit de la République fédérative du Brésil, sans préjudice de l'application des dispositions impératives plus protectrices de l'État de résidence habituelle du consommateur (conformément à l'article 6, paragraphe 1, point b), du Règlement (CE) n° 593/2008 — Rome I).
+
+7.2. Pour les litiges strictement professionnels (B2B) non soumis à une règle impérative de compétence, les juridictions du domicile du titulaire sont compétentes. Le consommateur conserve expressément le droit d'agir ou d'être attrait exclusivement devant les juridictions de son domicile en France ou dans l'État membre de l'UE où il réside (Règlement (UE) n° 1215/2012 — Bruxelles I bis, Arts. 17 à 19), ou au Brésil (CDC Art. 101, I).

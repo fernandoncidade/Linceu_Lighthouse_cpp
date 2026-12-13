@@ -21,14 +21,16 @@ Modules utilisés par le projet :
 Finalité dans le projet :
 - interface graphique, internationalisation, concurrence, rendu de graphiques/diagrammes, XML et accès à la base de données.
 
-Licences :
-- le framework Qt est fourni par The Qt Company sous licence commerciale et, dans les distributions open source, sous des termes tels que LGPL v3, selon le paquet Qt effectivement redistribué ;
-- ce projet a été préparé pour fonctionner avec des bibliothèques Qt fournies sous forme de binaires séparés et remplaçables dans le scénario standard de distribution en bibliothèques partagées.
+Licences et Conformité GNU LGPL v3 Section 4 :
+- le framework Qt 6 (y compris les DLL d'exécution Qt 6.12.0) est fourni par The Qt Company sous licence commerciale et, dans les distributions open source, sous GNU LGPL v3 ;
+- le code source de Linceu Lighthouse est publié sous GNU AGPLv3-only (`LICENSE` / `source/assets/LICENSES/GNU AFFERO GENERAL PUBLIC LICENSE Version3.txt`), tandis que les distributions officielles/Microsoft Store sont diffusées par l'auteur unique sous son régime de double licence avec le CLUF (EULA) applicable ;
+- ce projet lie dynamiquement les bibliothèques Qt en tant que bibliothèques partagées (DLL) séparées et remplaçables conformément à la Section 4 de la GNU LGPL v3 (Combined Works).
 
-Obligations pertinentes pour une redistribution fondée sur la LGPL :
+Obligations et procédure MSIX / Windows sous GNU LGPL v3 § 4 :
 - conserver les avis de copyright et les textes de licence de Qt ;
-- permettre le remplacement des bibliothèques Qt redistribuées par des versions compatibles ;
-- fournir, lorsque la licence applicable l'exige, les informations nécessaires au relink/remplacement dynamique ainsi que l'accès au code source correspondant du composant sous licence.
+- permettre à l'utilisateur final de modifier ou de remplacer les bibliothèques partagées Qt redistribuées (`Qt6Core.dll`, `Qt6Gui.dll`, `Qt6Widgets.dll`, `Qt6Sql.dll`, `Qt6Xml.dll`, `Qt6Concurrent.dll`, `Qt6OpenGL.dll`, `Qt6OpenGLWidgets.dll`, `Qt6Quick.dll`, `Qt6Qml.dll` et plugins Qt) par des versions compatibles ;
+- note relative au format MSIX / Microsoft Store : les paquets MSIX signés s'exécutant dans un répertoire système protégé en lecture seule (`WindowsApps`), tout utilisateur exerçant ses droits selon la GNU LGPL v3 § 4 peut décompresser l'archive MSIX (`makeappx unpack` ou extraction dans un dossier local accessible en écriture) ou recompiler le code source depuis `https://github.com/fernandoncidade/Linceu_Lighthouse_cpp` pour remplacer librement les DLL Qt 6.12.x ;
+- l'accès au code source correspondant de Qt reste disponible dans les dépôts officiels de The Qt Company.
 
 Références officielles Qt :
 - https://www.qt.io/licensing
@@ -70,7 +72,7 @@ Composants identifiés dans le build/code :
 - `wintrust`
 - `version`
 - `crypt32`
-- API Windows/Windows SDK telles que `ReadDirectoryChangesW`, `CreateFileW`, `WinVerifyTrust`, `GetFileVersionInfoW` et `VerQueryValueW`.
+- API Windows/Windows SDK telles que `ReadDirectoryChangesW`, `CreateFileW`, `WinVerifyTrust`, `GetFileVersionInfoW`, `VerQueryValueW`, `CryptProtectData` et `CryptUnprotectData` (Windows DPAPI).
 
 Observation de licence :
 - ces composants font partie du système d'exploitation Windows et/ou du SDK Microsoft ;
@@ -81,5 +83,5 @@ Observation de licence :
 - cet outil fait partie du flux de build/maintenance et ne constitue pas, à lui seul, une dépendance de runtime de l'application finale.
 
 Observation finale
-- les anciens avis concernant PySide6, pandas, NumPy, matplotlib, openpyxl, pyOpenSSL, pywin32 et les bibliothèques Python associées ne décrivent plus l'implémentation actuelle en C++/Qt6 ;
-- les textes de licence inclus dans `source/assets/LICENSES` doivent être interprétés conjointement avec les composants effectivement redistribués dans le paquet final de l'application.
+- les anciens avis concernant PySide6, pandas, NumPy, matplotlib, openpyxl, pyOpenSSL, pywin32, la Python Software Foundation License, l'ISC License et la GNU LGPL v2.1 ne décrivent plus l'implémentation actuelle en C++/Qt6 et ont été retirés de `source/assets/LICENSES` ;
+- les textes de licence conservés dans `source/assets/LICENSES` (GNU AGPLv3, GNU GPLv3, GNU LGPLv3, Apache 2.0, BSD 2-Clause, BSD 3-Clause et MIT) doivent être interprétés conjointement avec les composants effectivement redistribués dans le paquet final de l'application.

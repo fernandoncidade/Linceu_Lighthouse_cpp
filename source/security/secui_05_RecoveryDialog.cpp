@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "secui_05_RecoveryDialog.h"
 
 #include <QDesktopServices>
@@ -140,6 +143,7 @@ RecoveryDialog::RecoveryDialog(QWidget* parent, QObject* interface_obj)
       interface_(interface_obj),
       loc_(get_localizador(interface_obj)),
       summary_label_(nullptr),
+      quarantine_notice_label_(nullptr),
       tabs_(nullptr),
       quarantine_table_(nullptr),
       baseline_table_(nullptr),
@@ -169,6 +173,11 @@ RecoveryDialog::RecoveryDialog(QWidget* parent, QObject* interface_obj)
 
     auto* quarantine_tab = new QWidget(this);
     auto* quarantine_layout = new QVBoxLayout(quarantine_tab);
+    quarantine_notice_label_ = new QLabel(quarantine_tab);
+    quarantine_notice_label_->setWordWrap(true);
+    quarantine_notice_label_->setStyleSheet(
+        QStringLiteral("padding: 6px 8px; border: 1px solid palette(mid); border-radius: 4px;"));
+    quarantine_layout->addWidget(quarantine_notice_label_);
     quarantine_table_ = create_table(quarantine_tab, 6);
     quarantine_layout->addWidget(quarantine_table_, 1);
     auto* quarantine_buttons = new QHBoxLayout();
@@ -273,6 +282,16 @@ void RecoveryDialog::refresh_texts() {
     tabs_->setTabText(1,
                       get_text(loc_, QStringLiteral("security_baseline_status"),
                                QStringLiteral("Versões monitoradas")));
+
+    if (quarantine_notice_label_ != nullptr) {
+        quarantine_notice_label_->setText(get_text(
+            loc_,
+            QStringLiteral("security_quarantine_logical_notice"),
+            QStringLiteral("Quarentena Lógica (Snapshot DPAPI): os itens listados são cópias preservadas no banco "
+                           "SQLite local (novos registros protegidos com Windows DPAPI). O arquivo original em disco "
+                           "NÃO é apagado nem bloqueado automaticamente. Ferramenta auxiliar (não substitui "
+                           "antivírus/EDR nem perícia forense judicial).")));
+    }
 
     quarantine_open_button_->setText(
         get_text(loc_, QStringLiteral("security_open_selected_folder"),

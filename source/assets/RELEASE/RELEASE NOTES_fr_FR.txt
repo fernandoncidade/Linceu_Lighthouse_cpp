@@ -1,3 +1,34 @@
+NOTES DE VERSION : Version 2026.12.1.0
+
+RÉSUMÉ GÉNÉRAL DES AMÉLIORATIONS ET NOUVEAUTÉS
+
+La version 2026.12.1.0 apporte davantage de transparence et de sécurité locale au quotidien : elle ajoute une fenêtre d'accueil obligatoire pour consulter et accepter les Conditions d'Utilisation et la Politique de Confidentialité dans les six langues, renforce la protection des copies mises en quarantaine en les liant à votre compte Windows, précise le rôle auxiliaire du logiciel dans l'interface, les manuels et l'outil en ligne de commande, étend les traductions dynamiques en temps réel et assainit les paquets distribués.
+
+
+1. ÉCRAN D'ACCUEIL DES CONDITIONS ET DE LA CONFIDENTIALITÉ (SIX LANGUES)
+- Lecture Claire Avant Utilisation : Au premier démarrage, ou lors d'une mise à jour des conditions, une fenêtre dédiée présente les Conditions d'Utilisation et la Politique de Confidentialité dans des onglets distincts avant le début de la surveillance.
+- Changement Instantané de Langue et Confirmation Locale : Vous pouvez choisir la langue directement depuis l'écran d'accueil avec traduction immédiate de tous les textes affichés ; après avoir coché la case de confirmation et accepté, votre choix de langue et votre accord sont enregistrés localement sur votre ordinateur.
+
+
+2. PROTECTION RENFORCÉE ET CLARTÉ DANS LA QUARANTAINE ET LA RÉCUPÉRATION
+- Protection Liée au Compte Windows : Les nouvelles copies de sauvegarde placées en quarantaine sont désormais protégées automatiquement grâce à la sécurité native de votre compte utilisateur Windows, limitant les accès non autorisés depuis d'autres comptes ou appareils.
+- Compatibilité avec les Anciens Enregistrements et Vérification à la Restauration : Les copies enregistrées par les versions précédentes restent accessibles sans rupture de compatibilité, et chaque restauration vérifie rigoureusement l'intégrité du contenu avant son écriture dans le dossier de destination choisi.
+- Mention Claire sur les Copies Conservées : L'écran Quarantaine et Restauration ainsi que l'outil en ligne de commande indiquent désormais clairement que la quarantaine conserve des copies locales pour examen sans supprimer ni bloquer automatiquement les fichiers d'origine sur le disque.
+
+
+3. POLITIQUE DE CONFIDENTIALITÉ, NOTICES, MANUELS ET LIGNE DE COMMANDE PLUS CLAIRS
+- Fonctionnement Hors Ligne et Diagnostics de la Boutique : La Politique de Confidentialité précise désormais le traitement entièrement local sans télémétrie propre à l'application, clarifie le rôle des diagnostics système optionnels lors d'une installation via le Microsoft Store et rappelle les responsabilités de l'organisation en environnement professionnel.
+- Portée Auxiliaire Précisée dans Tous les Guides : La fenêtre À propos, les mentions de droits d'auteur, les informations sur les composants tiers, la Politique de Confidentialité et les manuels dans les six langues ont été actualisés pour indiquer clairement que le logiciel est un outil auxiliaire d'audit et de sécurité, ne remplaçant ni un antivirus ni une expertise médico-légale officielle.
+- Outil en Ligne de Commande Aligné : L'utilitaire console a été aligné sur l'édition actuelle et affiche désormais de courts avis sur son périmètre et la quarantaine logique en mode texte, tout en préservant la propreté des sorties structurées destinées à l'automatisation.
+
+
+4. PAQUETS PLUS PROPRES, TRADUCTIONS DYNAMIQUES ET COMPILATIONS INDÉPENDANTES
+- Informations de Licences Actualisées et Épurées : Les anciens fichiers de licence inutilisés par le programme ont été supprimés des paquets distribués, et les notices des composants tiers expliquent clairement les modalités de remplacement et de recompilation.
+- Traduction Dynamique Fidèle et Mode Neutre des Compilations Indépendantes : Tous les nouveaux messages de l'interface s'adaptent dynamiquement au changement de langue en temps réel avec une stricte fidélité entre le Portugais, l'Anglais, l'Espagnol, le Français, l'Italien et l'Allemand ; les compilations ouvertes sans documents officiels de boutique affichent automatiquement des avis neutres clairs.
+- Organisation Interne Simplifiée : D'anciens outils auxiliaires internes ont été retirés après l'unification externe de la mise à jour des versions, dates et traductions.
+
+_________________________________________________
+
 NOTES DE VERSION : Version 2026.11.22.0
 
 RÉSUMÉ GÉNÉRAL DES AMÉLIORATIONS ET NOUVEAUTÉS

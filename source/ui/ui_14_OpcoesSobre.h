@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #pragma once
 
 #include <QString>
@@ -5,6 +8,8 @@
 namespace source::ui::OpcoesSobre {
 
 extern QString SITE_LICENSES;
+extern QString GNU_AGPL_V3_LICENSE_PATH;
+extern QString GNU_AGPL_V3_LICENSE_TEXT;
 extern QString GNU_LGPL_V3_LICENSE_PATH;
 extern QString GNU_LGPL_V3_LICENSE_TEXT;
 
@@ -51,5 +56,7 @@ extern QString RELEASE_NOTES_IT_IT;
 extern QString RELEASE_NOTES_DE_DE;
 
 void carregar_conteudos();
+[[nodiscard]] bool has_official_legal_assets();
+[[nodiscard]] QString build_fork_neutral_placeholder(const QString& section, const QString& idioma);
 
 }  // namespace source::ui::OpcoesSobre

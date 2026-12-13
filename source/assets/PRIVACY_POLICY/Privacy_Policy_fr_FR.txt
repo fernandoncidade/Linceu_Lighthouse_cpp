@@ -1,66 +1,70 @@
 Politique de Confidentialité de Linceu Lighthouse
-Dernière mise à jour: 22 novembre 2026
-Version: 2026.11.22.0
+Dernière mise à jour : 1 décembre 2026
+Version : 2026.12.1.0
+URL canonique : https://github.com/fernandoncidade/Linceu_Lighthouse_cpp/blob/main/docs/privacy-policy.md
 
-Votre vie privée est fondamentale pour nous. Cette Politique de Confidentialité explique quelles informations Linceu Lighthouse ("Logiciel") utilise et, plus important encore, comment elles restent sous votre contrôle.
+Votre vie privée est fondamentale pour nous. Cette Politique de Confidentialité explique quelles informations Linceu Lighthouse (« Logiciel ») traite localement et comment elles restent sous votre contrôle.
 
-En utilisant Linceu Lighthouse, vous acceptez les pratiques décrites ici.
+En acceptant les conditions dans l'application ou en utilisant Linceu Lighthouse, vous acceptez les pratiques décrites ci-après.
 
-1. Principe Fondamental : Confidentialité Locale
+1. Principe Fondamental : Confidentialité Locale (Local-First)
 
-Linceu Lighthouse a été conçu avec la confidentialité comme pilier central. Toutes les informations et données générées par la surveillance sont traitées et stockées exclusivement sur votre ordinateur local. Aucune information n'est transmise à nos serveurs ou à des tiers.
+Linceu Lighthouse est conçu avec la confidentialité locale comme pilier central. Toutes les informations, métadonnées, empreintes et journaux générés par la surveillance sont traités et stockés exclusivement sur votre ordinateur local. Le Logiciel n'établit aucune connexion réseau sortante et ne transmet aucune donnée vers les serveurs du développeur ou vers des tiers.
 
-2. Informations Traitées par le Logiciel
+2. Informations Traitées Localement par le Logiciel
 
-Pour exécuter ses fonctions, le Logiciel accède et traite les types de données suivants :
+Pour exécuter ses fonctions, le Logiciel accède aux données suivantes et les conserve localement (dans %LOCALAPPDATA%\LinceuLighthouse ou un répertoire choisi par vous) :
 
- - Données de Surveillance de Fichiers : Le Logiciel lit les métadonnées des fichiers et des dossiers dans les répertoires que vous choisissez de surveiller. Cela inclut les noms de fichiers, les chemins de répertoire, les dates de création/modification, la taille et le type. Ces informations sont nécessaires pour détecter et enregistrer les opérations de création, modification, suppression et renommage.
- - Données de Diagnostic et Système : Pour assurer un fonctionnement correct et optimiser l'expérience, le Logiciel peut vérifier des informations de base sur votre système, telles que la version du système d'exploitation et les paramètres de langue. Il peut également générer des journaux d'erreurs locaux pour aider à diagnostiquer les problèmes techniques.
+ - Données de Surveillance des Fichiers : Le Logiciel lit les métadonnées des fichiers et dossiers dans les répertoires surveillés (noms, chemins complets, dates de création/modification, taille, type MIME réel et hachages cryptographiques SHA-256) pour détecter créations, modifications, suppressions et renommages.
+ - Instantanés de Quarantaine Logique : Lors de la capture dans la table locale security_quarantine_blobs, les nouveaux contenus binaires sont chiffrés au repos par utilisateur et par machine via Windows DPAPI (CryptProtectData). Les anciens blobs enregistrés avant l'adoption de la DPAPI restent lisibles par compatibilité jusqu'à leur suppression par l'utilisateur.
+ - Préférences, Consentement et Diagnostics Locaux : Le Logiciel conserve localement vos paramètres (langue dans language_config.json, preuve locale d'acceptation des termes dans legal_consent.json) ainsi que des journaux d'erreurs locaux pour le dépannage personnel.
 
-Bien que le Logiciel accède à des chemins de fichiers pouvant contenir des informations personnelles (ex : "C:\Utilisateurs\VotreNom\Documents"), il ne collecte ni ne transmet ces informations en dehors de votre appareil.
+Bien que les chemins surveillés puissent contenir des noms d'utilisateur personnels (ex : « C:\Users\VotreNom\Documents »), le Logiciel ne collecte ni ne transmet ces informations hors de votre appareil.
 
 3. Utilisation des Informations
 
-Les informations traitées par Linceu Lighthouse sont utilisées exclusivement pour :
+Les informations traitées localement par Linceu Lighthouse servent exclusivement à :
 
- - Fournir la fonctionnalité principale de surveillance des fichiers et des dossiers.
- - Afficher le journal d'activités dans l'interface graphique du programme.
- - Vous permettre de filtrer, rechercher et analyser les événements surveillés.
- - Générer des graphiques et des statistiques pour une visualisation locale.
- - Vous permettre d'exporter les données vers des formats de fichiers de votre choix.
+ - Assurer la surveillance continue des fichiers et dossiers sur l'appareil local ;
+ - Afficher le journal d'activités dans l'interface graphique et en ligne de commande (CLI) ;
+ - Permettre le filtrage, la recherche, la vérification d'intégrité et l'analyse historique ;
+ - Générer des graphiques et des statistiques pour une consultation locale ;
+ - Permettre l'exportation manuelle des données et rapports dans les formats de votre choix.
 
-4. Stockage, Sécurité et Partage des Données
+4. Stockage, Sécurité, Partage et Environnements d'Entreprise
 
- - Stockage : Toutes les données de surveillance sont stockées dans une base de données locale sur votre ordinateur. Vous avez un contrôle total sur ce fichier.
- - Sécurité : La sécurité de vos données dépend de la sécurité de votre propre ordinateur. Comme le Logiciel ne transmet pas de données sur Internet, le risque d'accès externe est minimisé.
- - Partage : Linceu Lighthouse ne collecte, ne transmet ni ne partage aucune de vos informations de surveillance avec le développeur ou des tiers. Tout partage de données, comme l'exportation d'un rapport, est une action effectuée et contrôlée exclusivement par vous.
+ - Stockage et Sécurité : Toutes les données demeurent dans votre base SQLite locale et vos fichiers utilisateur. Les nouveaux blobs en quarantaine logique sont chiffrés au repos via Windows DPAPI ; il est recommandé de sécuriser votre session Windows et d'activer le chiffrement de disque (tel que BitLocker).
+ - Partage : Linceu Lighthouse ne transmet aucune donnée à l'extérieur. Tout partage externe résulte uniquement d'une exportation manuelle déclenchée et envoyée par vos soins.
+ - Déploiement en Entreprise et Responsable de Traitement (RGPD Art. 4(7) / LGPD Art. 5 VI) : Lorsque le Logiciel est installé ou exploité par un employeur, une entreprise ou un administrateur informatique sur des postes gérés, cette organisation agit seule en qualité de Responsable de Traitement pour définir la base légale, l'information des utilisateurs, la durée de conservation et la suppression. Le développeur n'agit ni comme Responsable de Traitement ni comme Sous-traitant sur les bases locales ou rapports exportés.
 
-5. Vos Droits et Votre Contrôle Total
+5. Vos Droits et Contrôle Total (RGPD Arts. 15–22 / LGPD Art. 18)
 
-Vous avez un contrôle absolu sur vos données. À tout moment, vous pouvez :
+Vous gardez un contrôle direct sur vos données locales et pouvez à tout moment :
 
- - Choisir exactement les répertoires à surveiller.
- - Démarrer et arrêter la surveillance quand vous le souhaitez.
- - Visualiser, filtrer et rechercher toutes les données enregistrées.
- - Exporter les données vers un emplacement de votre choix sur votre ordinateur.
- - Effacer tout l'historique de surveillance directement depuis l'interface du Logiciel.
- - Désinstaller le Logiciel, ce qui supprimera l'application et ses composants de votre système. Les fichiers de base de données et les journaux peuvent être supprimés manuellement par vous pour garantir une suppression complète.
+ - Choisir exactement quels répertoires surveiller, démarrer ou arrêter la surveillance ;
+ - Consulter, filtrer, rechercher ou exporter les enregistrements locaux ;
+ - Effacer l'historique de surveillance et la quarantaine logique depuis l'interface ou la CLI ;
+ - Supprimer manuellement %LOCALAPPDATA%\LinceuLighthouse et désinstaller le Logiciel ;
+ - En environnement professionnel géré, exercer vos droits directement auprès du Responsable de Traitement de votre organisation.
 
-6. Zéro Télémétrie et Diagnostics Locaux
+6. Zéro Télémétrie Applicative et Diagnostics Optionnels du Microsoft Store
 
-Linceu Lighthouse fonctionne selon le principe de Confidentialité Locale et Zéro Télémétrie applicative. Le Logiciel n'implémente aucun mécanisme propriétaire de télémétrie, d'analyse à distance, de suivi d'utilisation ou de transmission automatisée de rapports d'erreur sur Internet. Tous les journaux d'erreurs ou de diagnostics sont strictement générés et conservés dans des fichiers locaux sur l'appareil de l'utilisateur pour le dépannage personnel, sans aucune transmission vers des serveurs distants.
+Linceu Lighthouse fonctionne selon le principe de Zéro Télémétrie Applicative : l'exécutable n'intègre aucune télémétrie propriétaire, aucune analyse distante, aucune publicité et aucune transmission automatique de rapports de plantage sur Internet. Tous les journaux restent strictement sur votre appareil.
+
+Toutefois, si vous utilisez le package officiel distribué via le Microsoft Store (https://apps.microsoft.com/detail/9NN8Z5Z700TM), Windows et la plateforme Microsoft Store peuvent collecter et fournir à l'éditeur des données agrégées et anonymisées d'App Analytics et d'Error Reporting Data (Windows Error Reporting), selon vos seuls paramètres de confidentialité Windows et de votre compte Microsoft (ADA Section 9.b). Les compilations open source réalisées hors Microsoft Store ne participent pas à ces mesures de la plateforme.
 
 7. Confidentialité des Enfants
 
-Linceu Lighthouse n'est pas destiné aux enfants de moins de 13 ans, et nous ne collectons intentionnellement aucune information personnelle.
+Linceu Lighthouse est un utilitaire technique d'audit et de sécurité des fichiers qui ne s'adresse pas aux enfants de moins de 13 ans (ou âge minimum légal applicable), et nous ne collectons sciemment aucune donnée personnelle de mineurs.
 
 8. Modifications de cette Politique
 
-Cette Politique de Confidentialité peut être mise à jour occasionnellement. Nous vous informerons de tout changement en mettant à jour la date en haut de ce document et, le cas échéant, par une notification dans le Logiciel.
+Cette Politique de Confidentialité peut être mise à jour occasionnellement. Toute mise à jour substantielle actualisera la date et la version en haut de ce document et, le cas échéant, sera présentée de nouveau dans l'écran de consentement du Logiciel.
 
 9. Contact
 
-Si vous avez des questions sur cette Politique de Confidentialité, veuillez contacter :
+Pour toute question relative à cette Politique de Confidentialité ou au package officiel de Linceu Lighthouse, veuillez contacter :
 
 Fernando Nillsson Cidade
 E-mail : linceu_lighthouse@outlook.com
+Dépôt : https://github.com/fernandoncidade/Linceu_Lighthouse_cpp

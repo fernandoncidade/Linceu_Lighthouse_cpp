@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 cmake_minimum_required(VERSION 3.28...4.5)
 project(Linceu_Lighthouse_cpp LANGUAGES CXX)
 
@@ -16,6 +19,7 @@ set(LINCEU_QT_VERSION "6.12.0" CACHE STRING "Target Qt6 version for Linceu Light
 
 set(LINCEU_OUTPUT_NAME "Linceu_Lighthouse" CACHE STRING "Output executable base name")
 option(BUILD_CLI "Compilar utilitario de linha de comando linceu-lighthouse-cli" ON)
+option(BUILD_TESTS "Compilar suite de testes automatizados (CTest + Qt6::Test)" ON)
 set(LINCEU_DEFAULT_DEPLOY_DIR "D:/MISCELANEAS/VSCode/LinceuLighthouse/Linceu_Lighthouse")
 if(WIN32)
         if(MSVC)
@@ -97,7 +101,7 @@ if(WIN32)
                 set(QT_DIR "${LINCEU_SELECTED_QT_CMAKE_DIR}/Qt6" CACHE PATH "Qt6 package directory" FORCE)
                 set(Qt6_DIR "${LINCEU_SELECTED_QT_CMAKE_DIR}/Qt6" CACHE PATH "Qt6 package directory" FORCE)
 
-                foreach(LINCEU_QT_COMPONENT Core Gui Widgets Sql Xml Concurrent OpenGL OpenGLWidgets Quick Qml)
+                foreach(LINCEU_QT_COMPONENT Core Gui Widgets Sql Xml Concurrent OpenGL OpenGLWidgets Quick Qml Test)
                         if(EXISTS "${LINCEU_SELECTED_QT_CMAKE_DIR}/Qt6${LINCEU_QT_COMPONENT}/Qt6${LINCEU_QT_COMPONENT}Config.cmake")
                                 set(Qt6${LINCEU_QT_COMPONENT}_DIR
                                         "${LINCEU_SELECTED_QT_CMAKE_DIR}/Qt6${LINCEU_QT_COMPONENT}"
@@ -402,6 +406,8 @@ endforeach()
 list(APPEND LINCEU_PREPARE_ASSETS_TO_TARGET_COMMANDS
         COMMAND "${CMAKE_COMMAND}" -E rm -f
                 "$<TARGET_FILE_DIR:Linceu_Lighthouse_cpp>/assets/LICENSES/PYTHON SOFTWARE FOUNDATION LICENSE.txt"
+                "$<TARGET_FILE_DIR:Linceu_Lighthouse_cpp>/assets/LICENSES/ISC LICENSE.txt"
+                "$<TARGET_FILE_DIR:Linceu_Lighthouse_cpp>/assets/LICENSES/GNU LESSER GENERAL PUBLIC LICENSE Version 2.1.txt"
         COMMAND "${CMAKE_COMMAND}" -E copy_if_different
                 ${LINCEU_REQUIRED_ICON_FILES}
                 "$<TARGET_FILE_DIR:Linceu_Lighthouse_cpp>/assets/images/icons"
@@ -412,6 +418,8 @@ list(APPEND LINCEU_PREPARE_ASSETS_TO_TARGET_COMMANDS
 list(APPEND LINCEU_PREPARE_ASSETS_TO_DEPLOY_COMMANDS
         COMMAND "${CMAKE_COMMAND}" -E rm -f
                 "${LINCEU_DEPLOY_DIR}/assets/LICENSES/PYTHON SOFTWARE FOUNDATION LICENSE.txt"
+                "${LINCEU_DEPLOY_DIR}/assets/LICENSES/ISC LICENSE.txt"
+                "${LINCEU_DEPLOY_DIR}/assets/LICENSES/GNU LESSER GENERAL PUBLIC LICENSE Version 2.1.txt"
         COMMAND "${CMAKE_COMMAND}" -E copy_if_different
                 ${LINCEU_REQUIRED_ICON_FILES}
                 "${LINCEU_DEPLOY_DIR}/assets/images/icons"
@@ -515,12 +523,12 @@ add_executable(Linceu_Lighthouse_cpp ${LINCEU_APP_KIND}
         "source/assets/CLC/CLC_fr_FR - Linceu Lighthouse.txt"
         "source/assets/CLC/CLC_it_IT - Linceu Lighthouse.txt"
         "source/assets/CLC/CLC_pt_BR - Linceu Lighthouse.txt"
-        "source/assets/COPYRIGHT/AVIS DE COPYRIGHT ET DE MARQUE DÉPOSÉE_fr_FR.txt"
-        "source/assets/COPYRIGHT/AVISO DE COPYRIGHT E MARCA REGISTRA_pt_BR.txt"
-        "source/assets/COPYRIGHT/AVISO DE DERECHOS DE AUTOR Y MARCA REGISTRADA_es_ES.txt"
-        "source/assets/COPYRIGHT/AVVISO SU COPYRIGHT E MARCHIO REGISTRATO_it_IT.txt"
-        "source/assets/COPYRIGHT/COPYRIGHT AND TRADEMARK NOTICE_en_US.txt"
-        "source/assets/COPYRIGHT/HINWEIS ZU URHEBERRECHT UND MARKENZEICHEN_de_DE.txt"
+        "source/assets/COPYRIGHT/AVIS DE COPYRIGHT ET DE SIGNE DISTINCTIF_fr_FR.txt"
+        "source/assets/COPYRIGHT/AVISO DE COPYRIGHT E SINAL DISTINTIVO_pt_BR.txt"
+        "source/assets/COPYRIGHT/AVISO DE DERECHOS DE AUTOR Y SIGNO DISTINTIVO_es_ES.txt"
+        "source/assets/COPYRIGHT/AVVISO SU COPYRIGHT E SEGNO DISTINTIVO_it_IT.txt"
+        "source/assets/COPYRIGHT/COPYRIGHT AND DISTINCTIVE SIGN NOTICE_en_US.txt"
+        "source/assets/COPYRIGHT/HINWEIS ZU URHEBERRECHT UND KENNZEICHEN_de_DE.txt"
         "source/assets/EULA/EULA_de_DE - Linceu Lighthouse.txt"
         "source/assets/EULA/EULA_en_US - Linceu Lighthouse.txt"
         "source/assets/EULA/EULA_es_ES - Linceu Lighthouse.txt"
@@ -588,11 +596,10 @@ add_executable(Linceu_Lighthouse_cpp ${LINCEU_APP_KIND}
         "source/assets/LICENSES/Apache License Version 2.0.txt"
         "source/assets/LICENSES/BSD License Clause-2.txt"
         "source/assets/LICENSES/BSD License Clause-3.txt"
-        "source/assets/LICENSES/GNU LESSER GENERAL PUBLIC LICENSE Version 2.1.txt"
+        "source/assets/LICENSES/GNU AFFERO GENERAL PUBLIC LICENSE Version3.txt"
+        "source/assets/LICENSES/GNU GENERAL PUBLIC LICENSE Version 3.txt"
         "source/assets/LICENSES/GNU LESSER GENERAL PUBLIC LICENSE Version 3.txt"
-        "source/assets/LICENSES/ISC LICENSE.txt"
         "source/assets/LICENSES/MIT License.txt"
-        "source/assets/LICENSES/PYTHON SOFTWARE FOUNDATION LICENSE.txt"
         "source/assets/LICENSES/SQLite Is Public Domain.txt"
         source/assets/NOTICES/NOTICE_de_DE.txt
         source/assets/NOTICES/NOTICE_en_US.txt
@@ -1230,6 +1237,8 @@ add_executable(Linceu_Lighthouse_cpp ${LINCEU_APP_KIND}
         source/ui/GerenciamentoMenusUI/gmui_26_criar_submenu_ordem_linhas.h
         source/ui/GerenciamentoMenusUI/gmui_27_DialogoOrdemLinhas.cpp
         source/ui/GerenciamentoMenusUI/gmui_27_DialogoOrdemLinhas.h
+        source/ui/GerenciamentoMenusUI/gmui_28_EulaConsentDialog.cpp
+        source/ui/GerenciamentoMenusUI/gmui_28_EulaConsentDialog.h
         source/ui/GerenciamentoTradutorMetadadosQt/gtmqt_01_verificar_idioma_cache.cpp
         source/ui/GerenciamentoTradutorMetadadosQt/gtmqt_01_verificar_idioma_cache.h
         source/ui/GerenciamentoTradutorMetadadosQt/gtmqt_02_traduzir_tipo_operacao.cpp
@@ -1653,4 +1662,9 @@ if (WIN32)
         else()
                 message(WARNING "Qt windeployqt target not available; Qt runtime dependencies will not be copied automatically.")
         endif()
+endif()
+
+if(BUILD_TESTS)
+        enable_testing()
+        add_subdirectory(tests)
 endif()

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "gtab_20_AplicarCoresTodasColunas.h"
 
 #include "source/services/ob_10_GerenciadorTabela.h"

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -268,7 +271,9 @@ static QString classifyFile(const QString& filePath) {
 static void printBanner() {
     std::cout << "===============================================================\n";
     std::cout << "  Linceu Lighthouse CLI — File Integrity & Security Auditor   \n";
-    std::cout << "  Version 2026.11.6.0 | C++23 & Qt 6.11.1 Security Engine      \n";
+    std::cout << "  Version 2026.12.1.0 | C++23 & Qt 6.12.0 Security Engine     \n";
+    std::cout << "  Local-first auxiliary audit tool (not AV/EDR or legal-grade  \n";
+    std::cout << "  forensics). Use solely on systems you are authorized to audit.\n";
     std::cout << "===============================================================\n\n";
 }
 
@@ -301,7 +306,11 @@ static void printHelp() {
     std::cout << "  linceu-lighthouse-cli.exe baseline \"D:\\ImportantDocs\" --format csv\n";
     std::cout << "  linceu-lighthouse-cli.exe alerts --risks-only\n";
     std::cout << "  linceu-lighthouse-cli.exe quarantine list\n";
-    std::cout << "  linceu-lighthouse-cli.exe quarantine restore 12 \"C:\\Restored\\file.bin\"\n";
+    std::cout << "  linceu-lighthouse-cli.exe quarantine restore 12 \"C:\\Restored\\file.bin\"\n\n";
+    std::cout << "Notice:\n";
+    std::cout << "  Auxiliary offline utility (not AV/EDR or certified legal forensics).\n";
+    std::cout << "  New quarantine blobs are protected via Windows DPAPI; originals stay on disk.\n";
+    std::cout << "  Source licensed under GNU AGPLv3-only; Store builds governed by EULA.\n";
 }
 
 struct ScannedItem {
@@ -928,7 +937,8 @@ static int handleQuarantine(const QString& action, qint64 restoreId, const QStri
     // Default action: list
     if (!noBanner && format == QStringLiteral("text")) {
         printBanner();
-        std::cout << "[*] Listing quarantined items in security vault...\n\n";
+        std::cout << "[*] Listing logical-quarantine snapshots in local SQLite vault...\n";
+        std::cout << "[*] Note: New blobs are DPAPI-protected; original files are NOT deleted or blocked on disk.\n\n";
     }
 
     const QVariantList items = sec.list_quarantine_items(500);
@@ -1220,7 +1230,7 @@ int main(int argc, char* argv[]) {
 
     QCoreApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("LinceuLighthouseCLI"));
-    app.setApplicationVersion(QStringLiteral("2026.10.21.0"));
+    app.setApplicationVersion(QStringLiteral("2026.12.1.0"));
 
     if (argc < 2) {
         printHelp();
@@ -1236,7 +1246,7 @@ int main(int argc, char* argv[]) {
 
     if (cmdArg == QStringLiteral("--version") || cmdArg == QStringLiteral("-v") ||
         cmdArg == QStringLiteral("version")) {
-        std::cout << "Linceu Lighthouse CLI v2026.10.21.0\n";
+        std::cout << "Linceu Lighthouse CLI v2026.12.1.0\n";
         return 0;
     }
 

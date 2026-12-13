@@ -14,17 +14,17 @@
 
 # Linceu Lighthouse — Mapeamento de Conformidade Regulatória
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Frameworks:** ISO/IEC 27001:2022 | NIST SP 800-53 | CIS Controls v8 | LGPD / GDPR | SOX  
 
 ---
 
 ## 1. Visão Geral de Conformidade
 
-Normas internacionais de governança da informação, legislações de proteção de dados e frameworks de cibersegurança exigem das organizações o **Monitoramento Contínuo de Integridade de Arquivos (FIM - File Integrity Monitoring)**, a manutenção de trilhas de auditoria imutáveis e o rastreamento rigoroso de qualquer alteração, exclusão ou movimentação não autorizada de dados sensíveis.
+Normas internacionais de governança da informação, legislações de proteção de dados e frameworks de cibersegurança incentivam o **Monitoramento Contínuo de Integridade de Arquivos (FIM - File Integrity Monitoring)**, a manutenção de trilhas estruturadas de auditoria e o rastreamento de alterações, exclusões ou movimentações incomuns de dados sensíveis.
 
-O **Linceu Lighthouse** cumpre esse papel operacional como uma plataforma soberana **100% Local-First**, assegurando que os dados periciados e os registros de auditoria jamais deixem os limites da estação de trabalho ou do servidor local.
+O **Linceu Lighthouse** atua como **ferramenta auxiliar de apoio operacional e auditoria técnica** sob arquitetura **100% Local-First**, garantindo que os registros locais e relatórios exportados permaneçam sob controle do operador na estação de trabalho.
 
 ---
 
@@ -53,7 +53,7 @@ O **Linceu Lighthouse** cumpre esse papel operacional como uma plataforma sobera
 - **Controle 8 — Gerenciamento de Logs de Auditoria:**
   - Coleta, análise e retenção de logs detalhados de atividades em estações e servidores.
 - **Controle 10 — Recursos de Recuperação de Dados:**
-  - O subsistema de quarentena e recuperação do Linceu Lighthouse permite isolar arquivos suspeitos e restabelecê-los com conferência criptográfica rigorosa antes de qualquer gravação no disco.
+  - O subsistema de **quarentena lógica** e recuperação do Linceu Lighthouse armazena snapshots binários de arquivos sinalizados no banco SQLite local (com proteção em repouso via **Windows DPAPI** para novos registros), sem apagar, bloquear ou sequestrar o arquivo original em disco, realizando conferência criptográfica SHA-256 antes de qualquer gravação na restauração.
 
 ### 2.4. LGPD (Lei nº 13.709/2018) & GDPR (Regulamento UE 2016/679)
 - **LGPD Art. 46 / GDPR Artigo 32 — Segurança do Tratamento:**
@@ -69,7 +69,12 @@ O Linceu Lighthouse gera relatórios técnicos e pacotes probatórios estruturad
 1. **Planilhas Estruturadas em Excel (.xlsx):** Relatórios completos com formatação executiva, metadados detalhados e totalização de eventos por tipo e diretório.
 2. **Formato JSON / XML Estruturado:** Ideal para ingestão e correlação em plataformas SIEM corporativas (Splunk, Microsoft Sentinel, Elastic, Graylog).
 3. **Planilhas CSV Padronizadas (UTF-8 BOM):** Prontas para abertura direta no Microsoft Excel, LibreOffice Calc e Power BI sem corrupção de acentuação.
-4. **Base Relacional SQLite (.db):** Banco de dados independente que serve como evidência forense digital custodiada e imutável do período auditado.
+4. **Base Relacional SQLite (.db):** Banco de dados local estruturado para consultas técnicas, auditoria interna e preservação auxiliar de registros operacionais durante o período analisado (sem garantia de imutabilidade física WORM ou certificação pericial judicial automática).
+
+## 4. Escopo Auxiliar e Limitações Legais/Periciais
+
+- **Uso Corporativo e Controlador de Dados:** Quando utilizado por organizações ou administradores de TI em dispositivos gerenciados, a respectiva organização atua como única **Controladora de Dados** (LGPD Art. 5º, VI / GDPR Art. 4(7)), sendo responsável pela base legal, transparência perante colaboradores, retenção e descarte dos bancos locais e relatórios.
+- **Limitação Forense e de Segurança:** O Linceu Lighthouse não é antivírus, EDR nem suite de perícia judicial certificada (CPP Arts. 158-A a 158-F / ISO/IEC 27037). Os logs SQLite, timestamps do sistema e pacotes exportados fornecem subsídio técnico auxiliar e não constituem prova pericial autônoma ou cadeia de custódia oficial imutável sem validação técnica especializada externa.
 
 </details>
 
@@ -82,17 +87,17 @@ O Linceu Lighthouse gera relatórios técnicos e pacotes probatórios estruturad
 
 # Linceu Lighthouse — Regulatory Compliance Mapping
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Frameworks:** ISO/IEC 27001:2022 | NIST SP 800-53 | CIS Controls v8 | GDPR / LGPD | SOX  
 
 ---
 
 ## 1. Compliance Overview
 
-International cybersecurity standards, privacy laws, and corporate governance frameworks mandate that organizations establish continuous **File Integrity Monitoring (FIM)**, maintain immutable audit trails, and actively detect unauthorized modifications, deletions, or exfiltration of sensitive organizational assets.
+International cybersecurity standards, privacy frameworks, and data-protection regulations encourage continuous **File Integrity Monitoring (FIM)**, structured audit logging, and operational tracking of unexpected modifications, deletions, or movements of sensitive organizational assets.
 
-**Linceu Lighthouse** addresses these requirements through its **Sovereign Privacy (Local-First)** architecture, ensuring that all audited records, hashes, and forensics remain strictly localized on the host machine without external data transmission.
+**Linceu Lighthouse** serves as an **auxiliary operational support and technical auditing utility** built on a **Local-First** architecture, keeping local monitoring logs and exported reports under the operator's direct control on the host machine.
 
 ---
 
@@ -121,7 +126,7 @@ International cybersecurity standards, privacy laws, and corporate governance fr
 - **Control 8 — Audit Log Management:**
   - Collection, review, and retention of detailed event logs across monitored server and desktop endpoints.
 - **Control 10 — Data Recovery Capabilities:**
-  - The built-in quarantine and recovery subsystem isolates suspected files and enforces cryptographic SHA-256 validation prior to restoring files to active directories.
+  - The built-in **logical quarantine** and recovery subsystem captures binary snapshots of flagged files inside the local SQLite vault (encrypted at rest via **Windows DPAPI** for newly stored blobs) without deleting or blocking the original on-disk file, while enforcing cryptographic SHA-256 validation prior to writing restored copies to disk.
 
 ### 2.4. GDPR (EU 2016/679) & LGPD (Brazilian Law 13.709/2018)
 - **GDPR Article 32 / LGPD Art. 46 — Security of Processing:**
@@ -131,12 +136,17 @@ International cybersecurity standards, privacy laws, and corporate governance fr
 
 ---
 
-## 3. Executive & Forensic Audit Deliverables
+## 3. Executive & Auxiliary Audit Deliverables
 
 Linceu Lighthouse produces standardized compliance evidence packages:
 1. **Executive Microsoft Excel Spreadsheets (.xlsx):** Detailed workbooks featuring executive summaries, event distribution metrics, and chronological logs.
 2. **Structured JSON / XML:** Ready for direct ingestion into enterprise SIEM and SOAR platforms (Splunk, Microsoft Sentinel, Elastic, Graylog).
 3. **Structured CSV (UTF-8 BOM):** Optimized for pivot tables and analytics in Microsoft Excel and Power BI without character encoding issues.
-4. **Relational SQLite Database (.db):** Standalone, queryable database file that serves as an immutable digital chain of custody for external audits and forensic investigations.
+4. **Relational SQLite Database (.db):** Standalone, queryable local database supporting technical reviews, internal audits, and structured history preservation (not hardware/WORM immutable storage and not a certified judicial chain of custody).
+
+## 4. Auxiliary Scope & Legal/Forensic Disclaimer
+
+- **Corporate Deployment & Data Controller Boundary:** When deployed or operated by employers or IT administrators on managed devices, that organization is the sole **Data Controller** (LGPD Art. 5 VI / GDPR Art. 4(7)) responsible for lawful basis, employee notice, retention limits, and disposal of local SQLite vaults and exports.
+- **Forensic & Security Boundary:** Linceu Lighthouse is neither an antivirus/EDR solution nor a certified legal forensics suite (such as statutory judicial chain-of-custody tooling or ISO/IEC 27037 evidence acquisition hardware). Local SQLite logs and exported reports provide auxiliary technical evidence that requires independent validation before legal or disciplinary reliance.
 
 </details>

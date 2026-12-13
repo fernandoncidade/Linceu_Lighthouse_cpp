@@ -1,3 +1,34 @@
+NOTAS DE LANÇAMENTO: Versão 2026.12.1.0
+
+RESUMO GERAL DAS MELHORIAS E NOVIDADES
+
+A versão 2026.12.1.0 traz mais transparência e segurança para o uso diário do aplicativo: introduz uma janela inicial obrigatória para leitura e aceite dos Termos de Uso e da Política de Privacidade nos seis idiomas, reforça a proteção das cópias salvas na quarentena vinculando-as à sua conta do Windows, esclarece o funcionamento auxiliar do programa na interface, nos manuais e na ferramenta de terminal, atualiza as traduções dinâmicas em tempo de execução e torna os pacotes distribuídos mais limpos e organizados.
+
+
+1. TELA INICIAL DE ACEITE DE TERMOS E PRIVACIDADE (SEIS IDIOMAS)
+- Revisão Clara Antes do Uso: Na primeira abertura do aplicativo, ou sempre que houver atualização relevante das condições, uma janela dedicada apresenta os Termos de Uso e a Política de Privacidade em abas separadas antes do início do monitoramento.
+- Troca Instantânea de Idioma e Confirmação Local: Você pode escolher seu idioma diretamente na tela de boas-vindas com tradução imediata de todos os textos visíveis; ao marcar a caixa de confirmação e aceitar, tanto o idioma quanto o aceite ficam salvos localmente no computador.
+
+
+2. MAIS PROTEÇÃO E CLAREZA NA QUARENTENA E RECUPERAÇÃO
+- Proteção Vinculada à Conta do Windows: Novas cópias de segurança salvas na quarentena passam a ser protegidas automaticamente com a segurança nativa da sua conta de usuário no Windows, ajudando a impedir o acesso indevido a partir de outras contas ou equipamentos.
+- Compatibilidade com Registros Anteriores e Conferência na Restauração: Itens gravados por versões anteriores continuam acessíveis sem perda de compatibilidade, e toda restauração confere rigorosamente a integridade do conteúdo antes de gravá-lo na pasta escolhida.
+- Aviso Explícito sobre Cópias Preservadas: Tanto a tela de Quarentena e Restauração quanto a ferramenta de terminal agora explicam com clareza que a quarentena guarda cópias locais preservadas para análise sem apagar nem bloquear automaticamente os arquivos originais no disco.
+
+
+3. POLÍTICA DE PRIVACIDADE, AVISOS, MANUAIS E TERMINAL MAIS CLAROS
+- Funcionamento Offline e Dados da Loja: A Política de Privacidade foi ampliada para detalhar o processamento totalmente local sem telemetria própria do aplicativo, esclarecendo também como funcionam os relatórios opcionais do sistema quando instalado pela Microsoft Store e a responsabilidade de controle de dados em empresas.
+- Papel Auxiliar Esclarecido em Todos os Guias: A janela Sobre, os avisos de direitos autorais, as informações de componentes de terceiros, a Política de Privacidade e os manuais em seis idiomas foram revisados para deixar claro que o programa atua como ferramenta auxiliar de auditoria e segurança, sem substituir antivírus nem perícia judicial oficial.
+- Ferramenta de Terminal Alinhada: O utilitário de linha de comando foi atualizado para a edição vigente e passa a exibir avisos objetivos de escopo e de quarentena lógica no modo de texto, mantendo as saídas estruturadas limpas para automação.
+
+
+4. PACOTES MAIS LIMPOS, TRADUÇÕES DINÂMICAS E COMPILAÇÕES INDEPENDENTES
+- Informações de Licenças Atualizadas e Sem Sobras: Textos antigos de licenças que não fazem mais parte do programa foram removidos dos pacotes, e os avisos sobre componentes reutilizados passaram a orientar de forma prática sobre substituição e recompilação.
+- Tradução Dinâmica Fiel e Modo Neutro em Compilações Independentes: Todas as novas mensagens da interface passaram a responder à troca de idioma em tempo real com total fidelidade entre Português, Inglês, Espanhol, Francês, Italiano e Alemão; compilações abertas que não incluam documentos oficiais de loja exibem automaticamente avisos neutros claros.
+- Fluxo de Apoio Simplificado: Estruturas auxiliares antigas de apoio ao desenvolvimento foram removidas após a unificação externa das rotinas de atualização de versões, datas e traduções.
+
+_________________________________________________
+
 NOTAS DE LANÇAMENTO: Versão 2026.11.22.0
 
 RESUMO GERAL DAS MELHORIAS E NOVIDADES

@@ -97,7 +97,7 @@ O Linceu Lighthouse suporta atualmente 6 idiomas (Português, Inglês, Espanhol,
 - **Conteúdo:**
 ```markdown
 ### Resumo
-Ao enviar uma tag de versão (ex: `v2026.11.22.0`), o GitHub Actions deve compilar o projeto, empacotar o instalador `Linceu_Lighthouse-x64-Setup.exe` (via Inno Setup) e o pacote `Linceu_Lighthouse-x64-Portable.zip`, calcular os hashes SHA-256 e criar a Release oficial no GitHub.
+Ao enviar uma tag de versão (ex: `v2026.12.1.0`), o GitHub Actions deve compilar o projeto, empacotar o instalador `Linceu_Lighthouse-x64-Setup.exe` (via Inno Setup) e o pacote `Linceu_Lighthouse-x64-Portable.zip`, calcular os hashes SHA-256 e criar a Release oficial no GitHub.
 
 ### Critérios de Aceite
 - [ ] Disparo automatizado em tags `v*`.
@@ -238,7 +238,7 @@ Linceu Lighthouse natively supports 6 languages (Portuguese, English, Spanish, F
 - **Body:**
 ```markdown
 ### Summary
-Pushing a version tag (e.g., `v2026.11.22.0`) should trigger a GitHub Actions workflow to build the project, package the Inno Setup installer (`Linceu_Lighthouse-x64-Setup.exe`), package `Linceu_Lighthouse-x64-Portable.zip`, compute SHA-256 checksums, and publish an official GitHub Release.
+Pushing a version tag (e.g., `v2026.12.1.0`) should trigger a GitHub Actions workflow to build the project, package the Inno Setup installer (`Linceu_Lighthouse-x64-Setup.exe`), package `Linceu_Lighthouse-x64-Portable.zip`, compute SHA-256 checksums, and publish an official GitHub Release.
 
 ### Acceptance Criteria
 - [ ] Automatic workflow trigger on `v*` tags.

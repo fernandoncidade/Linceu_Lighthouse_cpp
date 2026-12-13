@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "gbank_17_atualizar_interface_apos_exclusao.h"
 
 #include "source/services/GerenciamentoBaseEvento/gbank_07_atualizar_interface_apos_evento.h"

@@ -31,19 +31,19 @@ Sua proposta de valor central responde diretamente à pergunta mais frequente de
 O produto atua como uma solução soberana **100% Local-First** (sem nuvem, sem telemetria, sem contas e sem IA externa), estruturada em 3 camadas integradas (Monitoramento Contínuo com detecção correta de Move/Rename, Histórico Pesquisável com 17 gráficos nativos e Segurança/Auditoria Local).
 
 Versão consolidada observada nos assets e na documentação embarcada:
-- `v2026.11.22.0`
+- `v2026.12.1.0`
 Autor identificado no projeto:
 - `Fernando Nillsson Cidade`
 
 Licença do repositório:
 - `GNU AGPLv3 (GNU Affero General Public License v3)`
 
-## Atualização funcional observada na versão 2026.11.22.0
+## Atualização funcional observada na versão 2026.12.1.0
 
 Esta versão consolida a migração técnica para **C++23 e Qt 6.12.0**, novos mecanismos determinísticos de segurança por entropia e avanços estruturais na estabilidade, usabilidade e desempenho do sistema:
 
 - **Núcleo C++23 e Qt 6.12.0 (`Cpp23ModernCore.h` & `LogManager.h`):** Adoção de `C++23` (`CXX_STANDARD 23`, `CXX_EXTENSIONS OFF`), CMake `3.28...4.5`, flags estritas do MSVC (`14.52.37025` / runtime `v145` / Windows SDK `10.0.28000.0` / Ninja `1.13.2`), núcleo compartilhado (`ExpectedQ`, `consteval`, tabelas `constexpr`, acumulador de Welford, calculadora de entropia de Shannon) e sobrecargas tipadas com `std::format_string` em `LogManager.h`;
-- **Padronização Exclusiva MSVC x64, Deploy Completo e Compatibilidade (`v2026.11.22.0`):** Migração definitiva para **Qt 6.12.0 (`msvc2022_64`)** com descontinuação do MinGW, validação de deploy mínimo e autônomo (12 DLLs Qt `6.12.0` necessárias, `opengl32sw.dll`, plugins essenciais `platforms`/`styles`/`sqldrivers`/`imageformats`, traduções `qtbase_*.qm`, assets mínimos de runtime e 6 DLLs obrigatórias do runtime MSVC `v145`, incluindo `msvcp140_atomic_wait.dll`), correção de inclusão completa em `ObserverRegistry.h` (`#include "source/services/ob_01_Observador.h"`), migração de `mocks/` para MSVC x64 e atualização de `repo/AppxManifest.xml` (`10.0.28000.0`) e instaladores Inno Setup (`Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`; `Linceu_Lighthouse_mingw.iss` removido);
+- **Padronização Exclusiva MSVC x64, Deploy Completo e Compatibilidade (`v2026.12.1.0`):** Migração definitiva para **Qt 6.12.0 (`msvc2022_64`)** com descontinuação do MinGW, validação de deploy mínimo e autônomo (12 DLLs Qt `6.12.0` necessárias, `opengl32sw.dll`, plugins essenciais `platforms`/`styles`/`sqldrivers`/`imageformats`, traduções `qtbase_*.qm`, assets mínimos de runtime e 6 DLLs obrigatórias do runtime MSVC `v145`, incluindo `msvcp140_atomic_wait.dll`), correção de inclusão completa em `ObserverRegistry.h` (`#include "source/services/ob_01_Observador.h"`), universalização externa de versão/traduções em `Version_Compiler_Editor_cpp` (com remoção de `mocks/`) e atualização de `repo/AppxManifest.xml` (`10.0.28000.0`) e instaladores Inno Setup (`Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`; `Linceu_Lighthouse_mingw.iss` removido);
 - **Entropia de Shannon e Detecção de Anomalias (`base_01`, `agre_01`, `risk_01`):** Cálculo simultâneo em passagem única de SHA-256 e entropia de Shannon (leitura integral até 64 MB; amostragem em 3 janelas de 4 MB acima de 64 MB); sinalização `high_entropy_binary` (`≥ 7,25 bits/byte`, mínimo de 256 bytes), nova regra `entropia_anomala_payload` e acréscimo de **+15** pontos no risco (`alta_entropia_shannon`), além de janela de exclusões em `std::deque` (`O(log n)`) e APIs tipadas `std::expected` no `SecurityManager`;
 - **CLI e Estatísticas Ampliadas (`main_cli.cpp`, `st_01`, `gst_01`):** `linceu-lighthouse-cli.exe metadata` passa a exibir entropia de Shannon em texto, JSON e CSV; `scan` e os boxplots incorporam métricas em passagem única via `WelfordAccumulator` (`iqr`, `mean`, `std_dev`, `skewness`, `kurtosis`), e `criar_resumo_por_coluna` ordena com `<=>` e desempate alfabético;
 - **Concorrência Cooperativa e Otimizações de Pipeline:** `Observador` e `DatabaseWriter` migram para `std::jthread` com `std::stop_token`/`std::stop_callback`, re-enfileiramento e mesclagem via `std::move`, varredura paralela em lotes de 16 itens (`gscanner_02`), classificação por tabelas `constexpr` ordenadas (`gmet_19`, CLI e segurança), caminhos rápidos de data/número em `EventTableModel`, busca com `QStringView`/busca binária em `gadmfil_02` e captura explícita em `ui_10_GerenciadorLimpeza`;
@@ -120,10 +120,9 @@ Diretórios principais sob `source/`:
 
 ## Build, toolchain e dependências reais
 
-Dados validados em `CMakeLists.txt` e `mocks/CMakeLists.txt`:
+Dados validados em `CMakeLists.txt`:
 
 - `cmake_minimum_required(VERSION 3.28...4.5)` no build principal
-- `cmake_minimum_required(VERSION 3.28...4.5)` no build auxiliar de `mocks/`
 - padrão de linguagem: `C++23` (Qt `6.12.0`, MSVC x64 `14.52.37025` / runtime `v145`, Windows SDK `10.0.28000.0`, Ninja `1.13.2`)
 - `CMAKE_AUTOMOC ON`
 - `CMAKE_AUTORCC ON` no build principal
@@ -147,31 +146,22 @@ Bibliotecas nativas adicionais no Windows:
 - `version`
 - `crypt32`
 
-No build auxiliar de `mocks/find_VersionEditor`, os componentes Qt requeridos são:
-
-- `Qt::Core`
-- `Qt::Gui`
-- `Qt::Widgets`
-
 Executáveis definidos por CMake:
 
 - `Linceu_Lighthouse_cpp` (`Linceu_Lighthouse.exe`) e `linceu-lighthouse-cli` (`linceu-lighthouse-cli.exe`) no `CMakeLists.txt` raiz
-- `find_VersionEditor` e `compile_translations` em `mocks/CMakeLists.txt`
 
 Observações:
 
 - O `CMakeLists.txt` utiliza exclusivamente a instalação Qt6 MSVC x64 em `C:/Qt/6.12.0/msvc2022_64` no Windows (suporte a MinGW descontinuado).
-- O utilitário `find_VersionEditor` foi isolado em `mocks/`, com `CMakePresets.json` próprio, diretório de build em `build/build_mocks` e distribuição limpa em `D:/MISCELANEAS/VSCode/LinceuLighthouse/mocks`.
 - O projeto atual não depende de runtime Python para a aplicação principal.
-- A ferramenta `compile_translations` (`mocks/compile_translations.cpp` / `source/locale/compile_translations.cpp`) existe no repositório como utilitário para `.ts`/`.qm`, mas não é o ponto de entrada principal da aplicação.
+- A atualização de datas/versões e a compilação de arquivos `.ts`/`.qm` passaram a ser gerenciadas externamente pelo projeto unificado `Version_Compiler_Editor_cpp`.
 
 ## Diretórios auxiliares fora de `source/`
 
 Além da árvore principal em `source/`, o repositório atual também contém:
 
-- `cmake/`, com `gerar_distribuicoes_limpas.ps1` para geração e validação de distribuições limpas;
+- `cmake/`, com `gerar_distribuicoes_limpas.cmake` para geração e validação de distribuições limpas;
 - `repo/`, com `Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`, `AppxManifest.xml` (`MaxVersionTested="10.0.28000.0"`) e arquivos de apoio sobre o uso de `cmake --build`;
-- `mocks/`, com `find_VersionEditor.cpp/.h`, `compile_translations.cpp/.h`, `CMakeLists.txt`, `CMakePresets.json` e `limpar_build_qt6_regeneravel.ps1` para os utilitários auxiliares;
 - `.vscode/`, com `cmake-kits.json`, `c_cpp_properties.json`, `settings.json` e `tasks.json` para a configuração local de IDE;
 - `.github/workflows/`, com `update-readme-version.yml` para automação de atualização documental.
 
@@ -691,7 +681,6 @@ Com base na árvore atual, alguns diretórios antes descritos nesta observação
 Em contrapartida, a estrutura explicitamente presente e relevante que entrou no desenho atual é:
 
 - `source/data/Charts/`, com a infraestrutura de renderização e adaptação gráfica reutilizável do projeto;
-- `mocks/`, com um `CMake` auxiliar próprio para `find_VersionEditor`;
 - `repo/`, `.vscode/` e `.github/workflows/` como diretórios auxiliares de empacotamento, IDE e automação.
 
 Portanto, este arquivo não deve mais tratar desempenho e árvore de diretórios como subsistemas ativos com diretórios próprios dentro de `source/gui`; a árvore atual documenta essas responsabilidades de forma diferente e concentra a infraestrutura gráfica em `source/data/Charts/`.
@@ -819,8 +808,7 @@ Fluxo funcional consolidado:
 5. O projeto usa persistência local como centro da arquitetura.
    A base SQLite não é apenas exportação: ela é parte da operação do produto.
 
-6. O utilitário auxiliar `find_VersionEditor`
-   foi isolado em `mocks/`, com `CMakeLists.txt` e `CMakePresets.json` próprios, e serve para atualizar versões e datas em assets e documentação multilíngue.
+6. A manutenção de versões, datas e compilação `.ts`/`.qm` passou a ser centralizada externamente no projeto `Version_Compiler_Editor_cpp`.
 
 ## Conclusão
 
@@ -857,19 +845,19 @@ Its core value proposition directly answers the most frequent question of any us
 The product operates as a sovereign **100% Local-First** solution (no cloud, no telemetry, no accounts, and no external AI), structured around 3 integrated layers (Continuous Monitoring with accurate Move/Rename detection, Searchable History with 17 native charts, and Local Security/Auditing).
 
 Consolidated version observed in assets and embedded documentation:
-- `v2026.11.22.0`
+- `v2026.12.1.0`
 Identified author in the project:
 - `Fernando Nillsson Cidade`
 
 Repository license:
 - `GNU AGPLv3 (GNU Affero General Public License v3)`
 
-## Functional Update Observed in Version 2026.11.22.0
+## Functional Update Observed in Version 2026.12.1.0
 
 This release consolidates the technical migration to **C++23 and Qt 6.12.0**, new deterministic entropy-based security checks, and major architectural advancements in stability, usability, and performance:
 
 - **C++23 & Qt 6.12.0 Core (`Cpp23ModernCore.h` & `LogManager.h`):** Adoption of `C++23` (`CXX_STANDARD 23`, `CXX_EXTENSIONS OFF`), CMake `3.28...4.5`, strict MSVC flags (`14.52.37025` / `v145` runtime / Windows SDK `10.0.28000.0` / Ninja `1.13.2`), shared C++23 core (`ExpectedQ`, `consteval`, `constexpr` sorted tables, Welford accumulator, Shannon entropy calculator), and type-safe `std::format_string` logging overloads in `LogManager.h`;
-- **Exclusive MSVC x64 Standardization, Complete Deployment & Compatibility (`v2026.11.22.0`):** Definitive migration to **Qt 6.12.0 (`msvc2022_64`)** with MinGW discontinued, minimal standalone deployment validation (12 required Qt `6.12.0` DLLs, `opengl32sw.dll`, essential `platforms`/`styles`/`sqldrivers`/`imageformats` plugins, `qtbase_*.qm` translations, strictly required runtime assets, plus 6 required MSVC `v145` runtime DLLs including `msvcp140_atomic_wait.dll`), full definition include fix in `ObserverRegistry.h` (`#include "source/services/ob_01_Observador.h"`), `mocks/` migration to MSVC x64, and updated `repo/AppxManifest.xml` (`10.0.28000.0`) and Inno Setup scripts (`Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`; `Linceu_Lighthouse_mingw.iss` removed);
+- **Exclusive MSVC x64 Standardization, Complete Deployment & Compatibility (`v2026.12.1.0`):** Definitive migration to **Qt 6.12.0 (`msvc2022_64`)** with MinGW discontinued, minimal standalone deployment validation (12 required Qt `6.12.0` DLLs, `opengl32sw.dll`, essential `platforms`/`styles`/`sqldrivers`/`imageformats` plugins, `qtbase_*.qm` translations, strictly required runtime assets, plus 6 required MSVC `v145` runtime DLLs including `msvcp140_atomic_wait.dll`), full definition include fix in `ObserverRegistry.h` (`#include "source/services/ob_01_Observador.h"`), external unification of version/translation tooling into `Version_Compiler_Editor_cpp` (removing `mocks/`), and updated `repo/AppxManifest.xml` (`10.0.28000.0`) and Inno Setup scripts (`Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`; `Linceu_Lighthouse_mingw.iss` removed);
 - **Single-Pass Shannon Entropy & Anomaly Detection (`base_01`, `agre_01`, `risk_01`):** Single-pass calculation of SHA-256 and Shannon entropy (full read ≤ 64 MB; deterministic 3-window 4 MB sampling > 64 MB); flags `high_entropy_binary` (`≥ 7.25 bits/byte`, minimum 256 bytes), adds heuristic rule `entropia_anomala_payload` and **+15** risk points (`alta_entropia_shannon`), plus `O(log n)` `std::deque` deletion window pruning and typed `std::expected` APIs in `SecurityManager`;
 - **Expanded CLI & Chart Statistics (`main_cli.cpp`, `st_01`, `gst_01`):** `linceu-lighthouse-cli.exe metadata` outputs Shannon entropy across text, JSON, and CSV; `scan` and boxplots report single-pass `WelfordAccumulator` metrics (`iqr`, `mean`, `std_dev`, `skewness`, `kurtosis`), while `criar_resumo_por_coluna` uses three-way comparison (`<=>`) with alphabetical tie-breaking;
 - **Cooperative Concurrency & Pipeline Optimizations:** `Observador` and `DatabaseWriter` migrate to `std::jthread` with `std::stop_token`/`std::stop_callback`, move-based (`std::move`) queue draining and batch merging, 16-item chunked parallel scanning (`gscanner_02`), compile-time `constexpr` file classification (`gmet_19`, CLI, security), datetime/numeric fast-paths in `EventTableModel`, `QStringView`/binary-search filtering (`gadmfil_02`), and explicit lambda capture in `ui_10_GerenciadorLimpeza`;
@@ -946,10 +934,9 @@ Primary directories under `source/`:
 
 ## Build, Toolchain, and Actual Dependencies
 
-Data validated in root `CMakeLists.txt` and `mocks/CMakeLists.txt`:
+Data validated in root `CMakeLists.txt`:
 
 - `cmake_minimum_required(VERSION 3.28...4.5)` in primary build
-- `cmake_minimum_required(VERSION 3.28...4.5)` in auxiliary `mocks/` build
 - Language standard: `C++23` (Qt `6.12.0`, MSVC x64 `14.52.37025` / `v145` runtime, Windows SDK `10.0.28000.0`, Ninja `1.13.2`)
 - `CMAKE_AUTOMOC ON`
 - `CMAKE_AUTORCC ON` in primary build
@@ -973,31 +960,22 @@ Additional native Windows libraries:
 - `version`
 - `crypt32`
 
-In the auxiliary build of `mocks/find_VersionEditor`, required Qt components are:
-
-- `Qt::Core`
-- `Qt::Gui`
-- `Qt::Widgets`
-
 Executables defined by CMake:
 
 - `Linceu_Lighthouse_cpp` (`Linceu_Lighthouse.exe`) and `linceu-lighthouse-cli` (`linceu-lighthouse-cli.exe`) in root `CMakeLists.txt`
-- `find_VersionEditor` and `compile_translations` in `mocks/CMakeLists.txt`
 
 Observations:
 
 - `CMakeLists.txt` targets exclusively the Qt6 MSVC x64 installation under `C:/Qt/6.12.0/msvc2022_64` on Windows (MinGW support discontinued).
-- The `find_VersionEditor` tool was isolated under `mocks/`, with its own `CMakePresets.json`, build directory `build/build_mocks`, and clean distribution under `D:/MISCELANEAS/VSCode/LinceuLighthouse/mocks`.
 - The current application does not depend on a Python runtime.
-- The `compile_translations` utility (`mocks/compile_translations.cpp` / `source/locale/compile_translations.cpp`) compiles `.ts`/`.qm` files, but is not the main application entry point.
+- Date/version updates and `.ts`/`.qm` translation compilation are managed externally by the unified `Version_Compiler_Editor_cpp` project.
 
 ## Auxiliary Directories Outside `source/`
 
 Beyond the main codebase under `source/`, the repository contains:
 
-- `cmake/`, with `gerar_distribuicoes_limpas.ps1` for clean distribution generation and validation;
+- `cmake/`, with `gerar_distribuicoes_limpas.cmake` for clean distribution generation and validation;
 - `repo/`, with `Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`, `AppxManifest.xml` (`MaxVersionTested="10.0.28000.0"`), and CMake build helpers;
-- `mocks/`, with `find_VersionEditor.cpp/.h`, `compile_translations.cpp/.h`, `CMakeLists.txt`, `CMakePresets.json`, and `limpar_build_qt6_regeneravel.ps1` for auxiliary utilities;
 - `.vscode/`, with `cmake-kits.json`, `c_cpp_properties.json`, `settings.json`, and `tasks.json` for local IDE setup;
 - `.github/workflows/`, with `update-readme-version.yml` for documentation automation.
 
@@ -1515,7 +1493,6 @@ Based on the current tree, several components previously documented in legacy no
 Conversely, significant new structures have been added:
 
 - `source/data/Charts/`, containing the project's native C++/Qt rendering infrastructure;
-- `mocks/`, containing an isolated CMake project for `find_VersionEditor`;
 - `repo/`, `.vscode/`, and `.github/workflows/` for packaging, IDE configurations, and CI automation.
 
 ## Internationalization (i18n)
@@ -1640,8 +1617,7 @@ Consolidated functional flow:
 5. The project relies on local persistence as the architectural core.
    The SQLite database is not merely for export: it is an active component of product operation.
 
-6. The auxiliary utility `find_VersionEditor`
-   was isolated under `mocks/`, with its own `CMakeLists.txt` and `CMakePresets.json`, and serves to update versions and dates across multilingual assets and documentation.
+6. Date/version synchronization and `.ts`/`.qm` compilation are centralized externally in `Version_Compiler_Editor_cpp`.
 
 ## Conclusion
 
@@ -1678,19 +1654,19 @@ Su propuesta de valor central responde directamente a la pregunta más frecuente
 El producto actúa como una solución soberana **100% Local-First** (sin nube, sin telemetría, sin cuentas y sin IA externa), estructurada en 3 capas integradas (Monitorización Continua con detección correcta de Move/Rename, Historial Consultable con 17 gráficos nativos y Seguridad/Auditoría Local).
 
 Versión consolidada observada en los recursos y en la documentación integrada:
-- `v2026.11.22.0`
+- `v2026.12.1.0`
 Autor identificado en el proyecto:
 - `Fernando Nillsson Cidade`
 
 Licencia del repositorio:
 - `GNU AGPLv3 (GNU Affero General Public License v3)`
 
-## Actualización funcional observada en la versión 2026.11.22.0
+## Actualización funcional observada en la versión 2026.12.1.0
 
 Esta versión consolida la migración técnica a **C++23 y Qt 6.12.0**, nuevos mecanismos deterministas de seguridad basados en entropía y mejoras estructurales esenciales en estabilidad, usabilidad y rendimiento:
 
 - **Núcleo C++23 y Qt 6.12.0 (`Cpp23ModernCore.h` y `LogManager.h`):** Adopción de `C++23` (`CXX_STANDARD 23`, `CXX_EXTENSIONS OFF`), CMake `3.28...4.5`, flags estrictos de MSVC (`14.52.37025` / runtime `v145` / Windows SDK `10.0.28000.0` / Ninja `1.13.2`), núcleo compartido (`ExpectedQ`, `consteval`, tablas `constexpr`, acumulador de Welford, calculadora de entropía de Shannon) y sobrecargas tipadas con `std::format_string` en `LogManager.h`;
-- **Estandarización Exclusiva en MSVC x64, Despliegue Completo y Compatibilidad (`v2026.11.22.0`):** Migración definitiva a **Qt 6.12.0 (`msvc2022_64`)** con discontinuación de MinGW, validación de despliegue mínimo autónomo (12 DLLs Qt `6.12.0` necesarias, `opengl32sw.dll`, plugins esenciales `platforms`/`styles`/`sqldrivers`/`imageformats`, traducciones `qtbase_*.qm`, assets mínimos de ejecución y 6 DLLs obligatorias del runtime MSVC `v145`, incluida `msvcp140_atomic_wait.dll`), corrección de inclusión completa en `ObserverRegistry.h` (`#include "source/services/ob_01_Observador.h"`), migración de `mocks/` a MSVC x64 y actualización de `repo/AppxManifest.xml` (`10.0.28000.0`) e instaladores Inno Setup (`Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`; `Linceu_Lighthouse_mingw.iss` eliminado);
+- **Estandarización Exclusiva en MSVC x64, Despliegue Completo y Compatibilidad (`v2026.12.1.0`):** Migración definitiva a **Qt 6.12.0 (`msvc2022_64`)** con discontinuación de MinGW, validación de despliegue mínimo autónomo (12 DLLs Qt `6.12.0` necesarias, `opengl32sw.dll`, plugins esenciales `platforms`/`styles`/`sqldrivers`/`imageformats`, traducciones `qtbase_*.qm`, assets mínimos de ejecución y 6 DLLs obligatorias del runtime MSVC `v145`, incluida `msvcp140_atomic_wait.dll`), corrección de inclusión completa en `ObserverRegistry.h` (`#include "source/services/ob_01_Observador.h"`), unificación externa de herramientas de versiones/traducciones en `Version_Compiler_Editor_cpp` (eliminando `mocks/`) y actualización de `repo/AppxManifest.xml` (`10.0.28000.0`) e instaladores Inno Setup (`Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`; `Linceu_Lighthouse_mingw.iss` eliminado);
 - **Entropía de Shannon y Detección de Anomalías (`base_01`, `agre_01`, `risk_01`):** Cálculo simultáneo en una sola pasada de SHA-256 y entropía de Shannon (lectura íntegra hasta 64 MB; muestreo en 3 ventanas de 4 MB por encima de 64 MB); marca `high_entropy_binary` (`≥ 7,25 bits/byte`, mínimo de 256 bytes), añade la regla `entropia_anomala_payload` y suma **+15** puntos al riesgo (`alta_entropia_shannon`), además de poda en `std::deque` (`O(log n)`) y APIs tipadas `std::expected` en `SecurityManager`;
 - **CLI y Estadísticas Ampliadas (`main_cli.cpp`, `st_01`, `gst_01`):** `linceu-lighthouse-cli.exe metadata` informa entropía de Shannon en texto, JSON y CSV; `scan` y los diagramas de caja incorporan métricas en una sola pasada mediante `WelfordAccumulator` (`iqr`, `mean`, `std_dev`, `skewness`, `kurtosis`), y `criar_resumo_por_coluna` ordena con `<=>` y desempate alfabético;
 - **Concurrencia Cooperativa y Optimizaciones del Pipeline:** `Observador` y `DatabaseWriter` migran a `std::jthread` con `std::stop_token`/`std::stop_callback`, reencolado y fusión por lotes con `std::move`, escaneo paralelo en bloques de 16 elementos (`gscanner_02`), clasificación mediante tablas `constexpr` ordenadas (`gmet_19`, CLI y seguridad), rutas rápidas de fecha/número en `EventTableModel`, búsqueda con `QStringView`/búsqueda binaria en `gadmfil_02` y captura explícita en `ui_10_GerenciadorLimpeza`;
@@ -1760,10 +1736,9 @@ Directorios principales bajo `source/`:
 
 ## Compilación, toolchain y dependencias reales
 
-Datos validados en `CMakeLists.txt` y `mocks/CMakeLists.txt`:
+Datos validados en `CMakeLists.txt`:
 
 - `cmake_minimum_required(VERSION 3.28...4.5)` en la compilación principal
-- `cmake_minimum_required(VERSION 3.28...4.5)` en la compilación auxiliar de `mocks/`
 - Estándar de lenguaje: `C++23` (Qt `6.12.0`, MSVC x64 `14.52.37025` / runtime `v145`, Windows SDK `10.0.28000.0`, Ninja `1.13.2`)
 - `CMAKE_AUTOMOC ON`
 - `CMAKE_AUTORCC ON` en la compilación principal
@@ -1787,31 +1762,22 @@ Bibliotecas nativas adicionales de Windows:
 - `version`
 - `crypt32`
 
-En la compilación auxiliar de `mocks/find_VersionEditor`, los componentes de Qt requeridos son:
-
-- `Qt::Core`
-- `Qt::Gui`
-- `Qt::Widgets`
-
 Ejecutables definidos por CMake:
 
 - `Linceu_Lighthouse_cpp` (`Linceu_Lighthouse.exe`) y `linceu-lighthouse-cli` (`linceu-lighthouse-cli.exe`) en el `CMakeLists.txt` raíz
-- `find_VersionEditor` y `compile_translations` en `mocks/CMakeLists.txt`
 
 Observaciones:
 
 - `CMakeLists.txt` utiliza exclusivamente la instalación Qt6 MSVC x64 en `C:/Qt/6.12.0/msvc2022_64` al ejecutarse en Windows (soporte a MinGW discontinuado).
-- La utilidad `find_VersionEditor` se aisló en `mocks/`, con su propio `CMakePresets.json`, directorio de compilación en `build/build_mocks` y distribución limpia en `D:/MISCELANEAS/VSCode/LinceuLighthouse/mocks`.
 - El proyecto actual no depende del entorno de ejecución de Python.
-- La herramienta `compile_translations` (`mocks/compile_translations.cpp` / `source/locale/compile_translations.cpp`) existe en el repositorio como utilidad para `.ts`/`.qm`, pero no es el punto de entrada principal.
+- La sincronización de fechas/versiones y la compilación de archivos `.ts`/`.qm` se gestionan externamente mediante el proyecto unificado `Version_Compiler_Editor_cpp`.
 
 ## Directorios auxiliares fuera de `source/`
 
 Además del árbol principal en `source/`, el repositorio contiene:
 
-- `cmake/`, con `gerar_distribuicoes_limpas.ps1` para la generación y validación de distribuciones limpias;
+- `cmake/`, con `gerar_distribuicoes_limpas.cmake` para la generación y validación de distribuciones limpias;
 - `repo/`, con `Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`, `AppxManifest.xml` (`MaxVersionTested="10.0.28000.0"`) y archivos de soporte sobre el uso de `cmake --build`;
-- `mocks/`, con `find_VersionEditor.cpp/.h`, `compile_translations.cpp/.h`, `CMakeLists.txt`, `CMakePresets.json` y `limpar_build_qt6_regeneravel.ps1` para las utilidades auxiliares;
 - `.vscode/`, con `cmake-kits.json`, `c_cpp_properties.json`, `settings.json` y `tasks.json` para el entorno de desarrollo local;
 - `.github/workflows/`, con `update-readme-version.yml` para la automatización documental.
 
@@ -2316,7 +2282,6 @@ En comparación con notas técnicas previas, varios elementos ya no existen como
 Por otro lado, se añadieron componentes estratégicos:
 
 - `source/data/Charts/`, que centraliza el motor de renderizado gráfico C++/Qt del proyecto;
-- `mocks/`, con proyecto CMake aislado para `find_VersionEditor`;
 - `repo/`, `.vscode/` y `.github/workflows/` para empaquetado, configuración de IDE y CI.
 
 ## Internacionalización (i18n)
@@ -2417,7 +2382,7 @@ Flujo funcional consolidado:
 3. La aplicación está fuertemente orientada a Windows (`ReadDirectoryChangesW`, `CreateFileW`, `WinVerifyTrust`, `GetFileVersionInfoW`, `wintrust`, `version`, `crypt32`).
 4. La migración a model/view continúa de forma progresiva (`QTableView`/`EventTableModel` conviviendo con `QTableWidget`).
 5. La persistencia local en SQLite es el núcleo operativo de la plataforma.
-6. La utilidad `find_VersionEditor` se mantiene aislada bajo `mocks/` para la sincronización de versiones y fechas en la documentación.
+6. La sincronización de versiones, fechas y compilación `.ts`/`.qm` se gestiona externamente mediante `Version_Compiler_Editor_cpp`.
 
 ## Conclusión
 
@@ -2452,19 +2417,19 @@ Sa proposition de valeur fondamentale répond directement à la question la plus
 Le produit fonctionne comme une solution souveraine **100% Local-First** (sans cloud, sans télémétrie, sans comptes et sans IA externe), structurée en 3 couches intégrées (Surveillance Continue avec détection précise des opérations Move/Rename, Historique Consultable avec 17 graphiques natifs et Sécurité/Audit Local).
 
 Version consolidée observée dans les ressources et la documentation intégrée :
-- `v2026.11.22.0`
+- `v2026.12.1.0`
 Auteur identifié dans le projet :
 - `Fernando Nillsson Cidade`
 
 Licence du référentiel :
 - `GNU AGPLv3 (GNU Affero General Public License v3)`
 
-## Mise à jour fonctionnelle observée dans la version 2026.11.22.0
+## Mise à jour fonctionnelle observée dans la version 2026.12.1.0
 
 Cette version consolide la migration technique vers **C++23 et Qt 6.12.0**, de nouveaux mécanismes déterministes de sécurité par entropie ainsi que des avancées majeures en stabilité, ergonomie et performance :
 
 - **Noyau C++23 et Qt 6.12.0 (`Cpp23ModernCore.h` & `LogManager.h`) :** Adoption de `C++23` (`CXX_STANDARD 23`, `CXX_EXTENSIONS OFF`), CMake `3.28...4.5`, drapeaux stricts MSVC (`14.52.37025` / runtime `v145` / Windows SDK `10.0.28000.0` / Ninja `1.13.2`), noyau partagé (`ExpectedQ`, `consteval`, tables `constexpr`, accumulateur de Welford, calculateur d'entropie de Shannon) et surcharges typées `std::format_string` dans `LogManager.h` ;
-- **Standardisation Exclusive MSVC x64, Déploiement Complet et Compatibilité (`v2026.11.22.0`) :** Migration définitive vers **Qt 6.12.0 (`msvc2022_64`)** avec abandon de MinGW, validation du déploiement minimal autonome (12 DLLs Qt `6.12.0` requises, `opengl32sw.dll`, plugins essentiels `platforms`/`styles`/`sqldrivers`/`imageformats`, traductions `qtbase_*.qm`, ressources minimales d'exécution et 6 DLLs obligatoires du runtime MSVC `v145`, incluant `msvcp140_atomic_wait.dll`), correction d'inclusion complète dans `ObserverRegistry.h` (`#include "source/services/ob_01_Observador.h"`), migration de `mocks/` vers MSVC x64 et mise à jour de `repo/AppxManifest.xml` (`10.0.28000.0`) ainsi que des scripts Inno Setup (`Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss` ; `Linceu_Lighthouse_mingw.iss` supprimé) ;
+- **Standardisation Exclusive MSVC x64, Déploiement Complet et Compatibilité (`v2026.12.1.0`) :** Migration définitive vers **Qt 6.12.0 (`msvc2022_64`)** avec abandon de MinGW, validation du déploiement minimal autonome (12 DLLs Qt `6.12.0` requises, `opengl32sw.dll`, plugins essentiels `platforms`/`styles`/`sqldrivers`/`imageformats`, traductions `qtbase_*.qm`, ressources minimales d'exécution et 6 DLLs obligatoires du runtime MSVC `v145`, incluant `msvcp140_atomic_wait.dll`), correction d'inclusion complète dans `ObserverRegistry.h` (`#include "source/services/ob_01_Observador.h"`), unification externe des utilitaires de version/traduction dans `Version_Compiler_Editor_cpp` (avec suppression de `mocks/`) et mise à jour de `repo/AppxManifest.xml` (`10.0.28000.0`) ainsi que des scripts Inno Setup (`Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss` ; `Linceu_Lighthouse_mingw.iss` supprimé) ;
 - **Entropie de Shannon et Détection d'Anomalies (`base_01`, `agre_01`, `risk_01`) :** Calcul en une seule passe de SHA-256 et de l'entropie de Shannon (lecture complète jusqu'à 64 Mo ; échantillonnage en 3 fenêtres de 4 Mo au-delà de 64 Mo) ; marquage `high_entropy_binary` (`≥ 7,25 bits/octet`, minimum 256 octets), nouvelle règle `entropia_anomala_payload` et ajout de **+15** points de risque (`alta_entropia_shannon`), accompagnés d'un élagage en `O(log n)` sur `std::deque` et d'APIs typées `std::expected` dans `SecurityManager` ;
 - **CLI et Statistiques Enrichies (`main_cli.cpp`, `st_01`, `gst_01`) :** `linceu-lighthouse-cli.exe metadata` affiche l'entropie de Shannon en texte, JSON et CSV ; `scan` et les boîtes à moustaches intègrent les métriques de `WelfordAccumulator` en une passe (`iqr`, `mean`, `std_dev`, `skewness`, `kurtosis`), et `criar_resumo_por_coluna` trie via `<=>` avec départage alphabétique ;
 - **Concurrence Coopérative et Optimisations du Pipeline :** `Observador` et `DatabaseWriter` migrent vers `std::jthread` avec `std::stop_token`/`std::stop_callback`, ré-empilement et fusion par lots via `std::move`, analyse parallèle par blocs de 16 éléments (`gscanner_02`), classification par tables `constexpr` triées (`gmet_19`, CLI et sécurité), chemins rapides date/nombre dans `EventTableModel`, filtrage via `QStringView`/recherche binaire (`gadmfil_02`) et capture explicite dans `ui_10_GerenciadorLimpeza` ;
@@ -2534,10 +2499,9 @@ Principaux répertoires sous `source/` :
 
 ## Chaîne de compilation, build et dépendances réelles
 
-Informations validées dans `CMakeLists.txt` et `mocks/CMakeLists.txt` :
+Informations validées dans `CMakeLists.txt` :
 
 - `cmake_minimum_required(VERSION 3.28...4.5)` dans le build principal
-- `cmake_minimum_required(VERSION 3.28...4.5)` dans le build auxiliaire de `mocks/`
 - Standard C++ : `C++23` (Qt `6.12.0`, MSVC x64 `14.52.37025` / runtime `v145`, Windows SDK `10.0.28000.0`, Ninja `1.13.2`)
 - `CMAKE_AUTOMOC ON`
 - `CMAKE_AUTORCC ON` dans le build principal
@@ -2561,31 +2525,22 @@ Bibliothèques natives Windows complémentaires :
 - `version`
 - `crypt32`
 
-Dans le build auxiliaire de `mocks/find_VersionEditor`, les modules Qt nécessaires sont :
-
-- `Qt::Core`
-- `Qt::Gui`
-- `Qt::Widgets`
-
 Exécutables définis via CMake :
 
 - `Linceu_Lighthouse_cpp` (`Linceu_Lighthouse.exe`) et `linceu-lighthouse-cli` (`linceu-lighthouse-cli.exe`) dans le `CMakeLists.txt` racine
-- `find_VersionEditor` et `compile_translations` dans `mocks/CMakeLists.txt`
 
 Remarques :
 
 - Le fichier `CMakeLists.txt` cible exclusivement l'installation Qt6 MSVC x64 sous `C:/Qt/6.12.0/msvc2022_64` sous Windows (prise en charge de MinGW abandonnée).
-- L'utilitaire `find_VersionEditor` a été isolé dans `mocks/`, avec son propre `CMakePresets.json`, un répertoire de build dans `build/build_mocks` et une distribution propre dans `D:/MISCELANEAS/VSCode/LinceuLighthouse/mocks`.
 - L'application actuelle ne requiert aucun interpréteur Python.
-- L'outil `compile_translations` (`mocks/compile_translations.cpp` / `source/locale/compile_translations.cpp`) permet de compiler les fichiers `.ts`/`.qm`, mais ne constitue pas le point d'entrée de l'application.
+- La synchronisation des dates/versions et la compilation des fichiers `.ts`/`.qm` sont gérées en externe par le projet unifié `Version_Compiler_Editor_cpp`.
 
 ## Répertoires auxiliaires hors de `source/`
 
 Outre le code source applicatif sous `source/`, le référentiel contient :
 
-- `cmake/`, avec `gerar_distribuicoes_limpas.ps1` pour la génération et la validation de distributions propres ;
+- `cmake/`, avec `gerar_distribuicoes_limpas.cmake` pour la génération et la validation de distributions propres ;
 - `repo/`, avec `Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`, `AppxManifest.xml` (`MaxVersionTested="10.0.28000.0"`) et des guides d'utilisation de `cmake --build` ;
-- `mocks/`, avec `find_VersionEditor.cpp/.h`, `compile_translations.cpp/.h`, `CMakeLists.txt`, `CMakePresets.json` et `limpar_build_qt6_regeneravel.ps1` pour les utilitaires auxiliaires ;
 - `.vscode/`, avec `cmake-kits.json`, `c_cpp_properties.json`, `settings.json` et `tasks.json` pour l'environnement de développement ;
 - `.github/workflows/`, avec `update-readme-version.yml` pour l'automatisation des documentations.
 
@@ -3035,7 +2990,6 @@ Certains modules anciens ne sont plus présents :
 En contrepartie, de nouveaux piliers ont été intégrés :
 
 - `source/data/Charts/` (moteur graphique C++/Qt du projet) ;
-- `mocks/` (projet CMake pour `find_VersionEditor`) ;
 - `repo/`, `.vscode/` et `.github/workflows/` (empaquetage, IDE et intégration continue).
 
 ## Internationalisation (i18n)
@@ -3095,7 +3049,7 @@ Journalisation :
 3. L'application est nativement orientée Windows (`ReadDirectoryChangesW`, `CreateFileW`, `WinVerifyTrust`, `GetFileVersionInfoW`, `wintrust`, `version`, `crypt32`).
 4. La transition vers l'architecture model/view est progressive (`EventTableModel` et `QTableView`).
 5. La base SQLite locale est le cœur opérationnel du produit.
-6. L'utilitaire `find_VersionEditor` est isolé sous `mocks/` pour assurer la cohérence des versions dans la documentation.
+6. La synchronisation des versions, dates et la compilation `.ts`/`.qm` sont centralisées en externe dans `Version_Compiler_Editor_cpp`.
 
 ## Conclusion
 
@@ -3130,19 +3084,19 @@ La sua proposta di valore fondamentale risponde in modo diretto alla domanda pi�
 Il prodotto opera come soluzione sovrana **100% Local-First** (senza cloud, senza telemetria, senza account e senza IA esterna), articolata in 3 livelli integrati (Monitoraggio Continuo con rilevamento corretto di Move/Rename, Cronologia Consultabile con 17 grafici nativi e Sicurezza/Audit Locale).
 
 Versione consolidata presente negli asset e nella documentazione integrata:
-- `v2026.11.22.0`
+- `v2026.12.1.0`
 Autore identificato nel progetto:
 - `Fernando Nillsson Cidade`
 
 Licenza del repository:
 - `GNU AGPLv3 (GNU Affero General Public License v3)`
 
-## Aggiornamento funzionale osservato nella versione 2026.11.22.0
+## Aggiornamento funzionale osservato nella versione 2026.12.1.0
 
 Questa versione consolida la migrazione tecnica a **C++23 e Qt 6.12.0**, nuovi meccanismi deterministici di sicurezza basati sull'entropia e progressi strutturali in termini di stabilità, usabilità e prestazioni:
 
 - **Nucleo C++23 e Qt 6.12.0 (`Cpp23ModernCore.h` e `LogManager.h`):** Adozione di `C++23` (`CXX_STANDARD 23`, `CXX_EXTENSIONS OFF`), CMake `3.28...4.5`, flag rigorosi MSVC (`14.52.37025` / runtime `v145` / Windows SDK `10.0.28000.0` / Ninja `1.13.2`), nucleo condiviso (`ExpectedQ`, `consteval`, tabelle `constexpr`, accumulatore di Welford, calcolatore di entropia di Shannon) e overload tipizzati con `std::format_string` in `LogManager.h`;
-- **Standardizzazione Esclusiva MSVC x64, Deploy Completo e Compatibilità (`v2026.11.22.0`):** Migrazione definitiva a **Qt 6.12.0 (`msvc2022_64`)** con dismissione di MinGW, validazione del deploy minimo autonomo (12 DLL Qt `6.12.0` necessarie, `opengl32sw.dll`, plugin essenziali `platforms`/`styles`/`sqldrivers`/`imageformats`, traduzioni `qtbase_*.qm`, asset minimi di runtime e 6 DLL obbligatorie del runtime MSVC `v145`, inclusa `msvcp140_atomic_wait.dll`), correzione dell'inclusione completa in `ObserverRegistry.h` (`#include "source/services/ob_01_Observador.h"`), migrazione di `mocks/` a MSVC x64 e aggiornamento di `repo/AppxManifest.xml` (`10.0.28000.0`) e degli installer Inno Setup (`Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`; `Linceu_Lighthouse_mingw.iss` rimosso);
+- **Standardizzazione Esclusiva MSVC x64, Deploy Completo e Compatibilità (`v2026.12.1.0`):** Migrazione definitiva a **Qt 6.12.0 (`msvc2022_64`)** con dismissione di MinGW, validazione del deploy minimo autonomo (12 DLL Qt `6.12.0` necessarie, `opengl32sw.dll`, plugin essenziali `platforms`/`styles`/`sqldrivers`/`imageformats`, traduzioni `qtbase_*.qm`, asset minimi di runtime e 6 DLL obbligatorie del runtime MSVC `v145`, inclusa `msvcp140_atomic_wait.dll`), correzione dell'inclusione completa in `ObserverRegistry.h` (`#include "source/services/ob_01_Observador.h"`), unificazione esterna degli strumenti di versione/traduzione in `Version_Compiler_Editor_cpp` (rimuovendo `mocks/`) e aggiornamento di `repo/AppxManifest.xml` (`10.0.28000.0`) e degli installer Inno Setup (`Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`; `Linceu_Lighthouse_mingw.iss` rimosso);
 - **Entropia di Shannon e Rilevamento Anomalie (`base_01`, `agre_01`, `risk_01`):** Calcolo in un solo passaggio di SHA-256 ed entropia di Shannon (lettura integrale fino a 64 MB; campionamento su 3 finestre da 4 MB oltre 64 MB); segnalazione `high_entropy_binary` (`≥ 7,25 bit/byte`, minimo 256 byte), nuova regola `entropia_anomala_payload` e **+15** punti di rischio (`alta_entropia_shannon`), con potatura `O(log n)` su `std::deque` e API tipizzate `std::expected` in `SecurityManager`;
 - **CLI e Statistiche Ampliate (`main_cli.cpp`, `st_01`, `gst_01`):** `linceu-lighthouse-cli.exe metadata` mostra l'entropia di Shannon in testo, JSON e CSV; `scan` e i boxplot integrano le metriche a passaggio singolo tramite `WelfordAccumulator` (`iqr`, `mean`, `std_dev`, `skewness`, `kurtosis`), mentre `criar_resumo_por_coluna` ordina con `<=>` e spareggio alfabetico;
 - **Concorrenza Cooperativa e Ottimizzazioni della Pipeline:** `Observador` e `DatabaseWriter` migrano a `std::jthread` con `std::stop_token`/`std::stop_callback`, riaccodamento e fusione batch tramite `std::move`, scansione parallela in blocchi da 16 elementi (`gscanner_02`), classificazione tramite tabelle `constexpr` ordinate (`gmet_19`, CLI e sicurezza), percorsi rapidi data/numero in `EventTableModel`, filtri con `QStringView`/ricerca binaria (`gadmfil_02`) e cattura esplicita in `ui_10_GerenciadorLimpeza`;
@@ -3212,10 +3166,9 @@ Directory principali sotto `source/`:
 
 ## Compilazione, toolchain e dipendenze effettive
 
-Dati verificati in `CMakeLists.txt` e `mocks/CMakeLists.txt`:
+Dati verificati in `CMakeLists.txt`:
 
 - `cmake_minimum_required(VERSION 3.28...4.5)` nel build principale
-- `cmake_minimum_required(VERSION 3.28...4.5)` nel build ausiliario di `mocks/`
 - Standard di linguaggio: `C++23` (Qt `6.12.0`, MSVC x64 `14.52.37025` / runtime `v145`, Windows SDK `10.0.28000.0`, Ninja `1.13.2`)
 - `CMAKE_AUTOMOC ON`
 - `CMAKE_AUTORCC ON` nel build principale
@@ -3239,31 +3192,22 @@ Librerie native Windows aggiuntive:
 - `version`
 - `crypt32`
 
-Nel build ausiliario di `mocks/find_VersionEditor`, i componenti Qt richiesti sono:
-
-- `Qt::Core`
-- `Qt::Gui`
-- `Qt::Widgets`
-
 Eseguibili definiti in CMake:
 
 - `Linceu_Lighthouse_cpp` (`Linceu_Lighthouse.exe`) e `linceu-lighthouse-cli` (`linceu-lighthouse-cli.exe`) nel `CMakeLists.txt` principale
-- `find_VersionEditor` e `compile_translations` in `mocks/CMakeLists.txt`
 
 Note:
 
 - `CMakeLists.txt` utilizza esclusivamente l'installazione Qt6 MSVC x64 in `C:/Qt/6.12.0/msvc2022_64` in ambiente Windows (supporto MinGW dismesso).
-- L'utility `find_VersionEditor` è isolata in `mocks/`, con proprio `CMakePresets.json`, directory di build in `build/build_mocks` e distribuzione pulita in `D:/MISCELANEAS/VSCode/LinceuLighthouse/mocks`.
 - L'applicazione attuale non richiede alcun interprete Python.
-- Lo strumento `compile_translations` (`mocks/compile_translations.cpp` / `source/locale/compile_translations.cpp`) compila i file `.ts`/`.qm`, ma non costituisce il punto di ingresso dell'applicazione.
+- La sincronizzazione di date/versioni e la compilazione dei file `.ts`/`.qm` sono gestite esternamente dal progetto unificato `Version_Compiler_Editor_cpp`.
 
 ## Directory ausiliarie esterne a `source/`
 
 Oltre al codice applicativo sotto `source/`, il repository comprende:
 
-- `cmake/`, con `gerar_distribuicoes_limpas.ps1` per la generazione e validazione delle distribuzioni pulite;
+- `cmake/`, con `gerar_distribuicoes_limpas.cmake` per la generazione e validazione delle distribuzioni pulite;
 - `repo/`, con `Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`, `AppxManifest.xml` (`MaxVersionTested="10.0.28000.0"`) e file di supporto su `cmake --build`;
-- `mocks/`, con `find_VersionEditor.cpp/.h`, `compile_translations.cpp/.h`, `CMakeLists.txt`, `CMakePresets.json` e `limpar_build_qt6_regeneravel.ps1` per le utility ausiliarie;
 - `.vscode/`, con `cmake-kits.json`, `c_cpp_properties.json`, `settings.json` e `tasks.json` per la configurazione dell'IDE;
 - `.github/workflows/`, con `update-readme-version.yml` per l'automazione della documentazione.
 
@@ -3714,7 +3658,6 @@ Rispetto a precedenti note tecniche, alcuni moduli sono stati rimossi:
 Sono stati invece introdotti:
 
 - `source/data/Charts/` (motore grafico nativo C++/Qt del progetto);
-- `mocks/` (progetto CMake per `find_VersionEditor`);
 - `repo/`, `.vscode/` e `.github/workflows/` (packaging, configurazione IDE e CI).
 
 ## Internazionalizzazione (i18n)
@@ -3774,7 +3717,7 @@ Log:
 3. L'applicazione è nativamente integrata con Windows (`ReadDirectoryChangesW`, `CreateFileW`, `WinVerifyTrust`, `GetFileVersionInfoW`, `wintrust`, `version`, `crypt32`).
 4. L'evoluzione verso il modello model/view è progressiva (`EventTableModel` e `QTableView`).
 5. Il database SQLite locale è il nucleo operativo dell'applicazione.
-6. L'utility `find_VersionEditor` è isolata in `mocks/` per la sincronizzazione delle versioni nella documentazione.
+6. La sincronizzazione di versioni, date e compilazione `.ts`/`.qm` è gestita esternamente dal progetto `Version_Compiler_Editor_cpp`.
 
 ## Conclusione
 
@@ -3809,19 +3752,19 @@ Sein zentrales Wertversprechen beantwortet direkt die häufigste Frage jedes Ben
 Das Produkt fungiert als souveräne **100% Local-First**-Lösung (ohne Cloud, ohne Telemetrie, ohne Konten und ohne externe KI), gegliedert in 3 integrierte Schichten (Kontinuierliche Überwachung mit präziser Move/Rename-Erkennung, Durchsuchbarer Verlauf mit 17 nativen Diagrammen und Lokale Sicherheit/Audit).
 
 Konsolidierte Version gemäß Assets und integrierter Dokumentation:
-- `v2026.11.22.0`
+- `v2026.12.1.0`
 Identifizierter Autor im Projekt:
 - `Fernando Nillsson Cidade`
 
 Lizenz des Repositorys:
 - `GNU AGPLv3 (GNU Affero General Public License v3)`
 
-## Funktionale Aktualisierungen der Version 2026.11.22.0
+## Funktionale Aktualisierungen der Version 2026.12.1.0
 
 Diese Version konsolidiert die technische Migration auf **C++23 und Qt 6.12.0**, neue deterministische Sicherheitsprüfungen auf Entropiebasis sowie bedeutende architektonische Fortschritte bei Stabilität, Bedienung und Leistung:
 
 - **C++23- und Qt 6.12.0-Kern (`Cpp23ModernCore.h` & `LogManager.h`):** Umstellung auf `C++23` (`CXX_STANDARD 23`, `CXX_EXTENSIONS OFF`), CMake `3.28...4.5`, strikte MSVC-Compiler-Flags (`14.52.37025` / Runtime `v145` / Windows SDK `10.0.28000.0` / Ninja `1.13.2`), gemeinsamer C++23-Kern (`ExpectedQ`, `consteval`, sortierte `constexpr`-Tabellen, Welford-Akkumulator, Shannon-Entropie-Rechner) sowie typsichere `std::format_string`-Überladungen in `LogManager.h`;
-- **Ausschließliche MSVC-x64-Standardisierung, Vollständiges Deploy & Kompatibilität (`v2026.11.22.0`):** Endgültige Migration auf **Qt 6.12.0 (`msvc2022_64`)** bei Einstellung von MinGW, Validierung der minimalen eigenständigen Bereitstellung (12 benötigte Qt-`6.12.0`-DLLs, `opengl32sw.dll`, essenzielle Plugins `platforms`/`styles`/`sqldrivers`/`imageformats`, Übersetzungen `qtbase_*.qm`, minimal benötigte Laufzeit-Assets sowie 6 erforderliche MSVC-`v145`-Laufzeit-DLLs einschließlich `msvcp140_atomic_wait.dll`), vollständige Header-Einbindung in `ObserverRegistry.h` (`#include "source/services/ob_01_Observador.h"`), Migration von `mocks/` auf MSVC x64 sowie Aktualisierung von `repo/AppxManifest.xml` (`10.0.28000.0`) und den Inno-Setup-Skripten (`Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`; `Linceu_Lighthouse_mingw.iss` entfernt);
+- **Ausschließliche MSVC-x64-Standardisierung, Vollständiges Deploy & Kompatibilität (`v2026.12.1.0`):** Endgültige Migration auf **Qt 6.12.0 (`msvc2022_64`)** bei Einstellung von MinGW, Validierung der minimalen eigenständigen Bereitstellung (12 benötigte Qt-`6.12.0`-DLLs, `opengl32sw.dll`, essenzielle Plugins `platforms`/`styles`/`sqldrivers`/`imageformats`, Übersetzungen `qtbase_*.qm`, minimal benötigte Laufzeit-Assets sowie 6 erforderliche MSVC-`v145`-Laufzeit-DLLs einschließlich `msvcp140_atomic_wait.dll`), vollständige Header-Einbindung in `ObserverRegistry.h` (`#include "source/services/ob_01_Observador.h"`), externe Vereinheitlichung der Versions-/Übersetzungswerkzeuge in `Version_Compiler_Editor_cpp` (mit Entfernung von `mocks/`) sowie Aktualisierung von `repo/AppxManifest.xml` (`10.0.28000.0`) und den Inno-Setup-Skripten (`Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`; `Linceu_Lighthouse_mingw.iss` entfernt);
 - **Single-Pass-Shannon-Entropie und Anomalieerkennung (`base_01`, `agre_01`, `risk_01`):** Berechnung von SHA-256 und Shannon-Entropie in einem einzigen Lesedurchgang (vollständig bis 64 MB; deterministische 3-Fenster-4-MB-Stichprobe über 64 MB); Markierung `high_entropy_binary` (`≥ 7,25 Bit/Byte`, mindestens 256 Bytes), neue Regel `entropia_anomala_payload` und **+15** Risikopunkte (`alta_entropia_shannon`), ergänzt um `O(log n)`-Bereinigung über `std::deque` und typsichere `std::expected`-APIs im `SecurityManager`;
 - **Erweiterte CLI- und Diagrammstatistiken (`main_cli.cpp`, `st_01`, `gst_01`):** `linceu-lighthouse-cli.exe metadata` liefert Shannon-Entropie für Text, JSON und CSV; `scan` und Boxplots integrieren Single-Pass-Metriken über `WelfordAccumulator` (`iqr`, `mean`, `std_dev`, `skewness`, `kurtosis`), während `criar_resumo_por_coluna` deterministisch mit `<=>` und alphabetischem Tie-Breaking sortiert;
 - **Kooperative Nebenläufigkeit und Pipeline-Optimierungen:** `Observador` und `DatabaseWriter` nutzen `std::jthread` mit `std::stop_token`/`std::stop_callback`, Move-Semantik (`std::move`) beim Queue- und Batch-Merge, parallele Verzeichnisscans in 16er-Blöcken (`gscanner_02`), `constexpr`-Dateiklassifizierung (`gmet_19`, CLI und Sicherheit), direkte Datums-/Zahlenpfade im `EventTableModel`, `QStringView`/Binärsuche in `gadmfil_02` sowie explizite Lambda-Erfassung in `ui_10_GerenciadorLimpeza`;
@@ -3891,10 +3834,9 @@ Hauptverzeichnisse unter `source/`:
 
 ## Build, Toolchain und tatsächliche Abhängigkeiten
 
-Validierte Daten aus `CMakeLists.txt` und `mocks/CMakeLists.txt`:
+Validierte Daten aus `CMakeLists.txt`:
 
 - `cmake_minimum_required(VERSION 3.28...4.5)` im Haupt-Build
-- `cmake_minimum_required(VERSION 3.28...4.5)` im Hilfs-Build unter `mocks/`
 - Sprachstandard: `C++23` (Qt `6.12.0`, MSVC x64 `14.52.37025` / Runtime `v145`, Windows SDK `10.0.28000.0`, Ninja `1.13.2`)
 - `CMAKE_AUTOMOC ON`
 - `CMAKE_AUTORCC ON` im Haupt-Build
@@ -3918,31 +3860,22 @@ Zusätzliche native Windows-Bibliotheken:
 - `version`
 - `crypt32`
 
-Im Hilfs-Build von `mocks/find_VersionEditor` benötigte Qt-Komponenten:
-
-- `Qt::Core`
-- `Qt::Gui`
-- `Qt::Widgets`
-
 Über CMake definierte ausführbare Dateien:
 
 - `Linceu_Lighthouse_cpp` (`Linceu_Lighthouse.exe`) und `linceu-lighthouse-cli` (`linceu-lighthouse-cli.exe`) in der Wurzel-`CMakeLists.txt`
-- `find_VersionEditor` und `compile_translations` in `mocks/CMakeLists.txt`
 
 Anmerkungen:
 
 - `CMakeLists.txt` verwendet unter Windows ausschließlich die Qt6-MSVC-x64-Installation unter `C:/Qt/6.12.0/msvc2022_64` (MinGW-Unterstützung eingestellt).
-- Das Hilfsprogramm `find_VersionEditor` wurde unter `mocks/` isoliert, mit eigener `CMakePresets.json`, Build-Verzeichnis unter `build/build_mocks` und bereinigter Distribution unter `D:/MISCELANEAS/VSCode/LinceuLighthouse/mocks`.
 - Das Projekt benötigt keine Python-Laufzeitumgebung.
-- Das Hilfswerkzeug `compile_translations` (`mocks/compile_translations.cpp` / `source/locale/compile_translations.cpp`) dient der Übersetzungskompilierung (`.ts`/`.qm`), ist jedoch nicht der Haupteinstiegspunkt.
+- Die Aktualisierung von Daten und Versionen sowie die Kompilierung der `.ts`/`.qm`-Dateien werden extern vom vereinheitlichten Projekt `Version_Compiler_Editor_cpp` verwaltet.
 
 ## Externe Hilfsverzeichnisse außerhalb von `source/`
 
 Neben dem Quellcode unter `source/` enthält das Repository:
 
-- `cmake/`, mit `gerar_distribuicoes_limpas.ps1` zur Erstellung und Validierung bereinigter Distributionen;
+- `cmake/`, mit `gerar_distribuicoes_limpas.cmake` zur Erstellung und Validierung bereinigter Distributionen;
 - `repo/`, mit `Linceu_Lighthouse.iss`, `Linceu_Lighthouse_msvc.iss`, `AppxManifest.xml` (`MaxVersionTested="10.0.28000.0"`) und Hinweisen zu `cmake --build`;
-- `mocks/`, mit `find_VersionEditor.cpp/.h`, `compile_translations.cpp/.h`, `CMakeLists.txt`, `CMakePresets.json` und `limpar_build_qt6_regeneravel.ps1` für Hilfsprogramme;
 - `.vscode/`, mit `cmake-kits.json`, `c_cpp_properties.json`, `settings.json` und `tasks.json` für die IDE-Konfiguration;
 - `.github/workflows/`, mit `update-readme-version.yml` für Dokumentations-Workflows.
 
@@ -4392,7 +4325,6 @@ Mehrere frühere Module wurden entfernt:
 Eingeführte neue Kernbereiche:
 
 - `source/data/Charts/` (natives C++/Qt-Grafik-Rendering);
-- `mocks/` (isoliertes CMake-Projekt für `find_VersionEditor`);
 - `repo/`, `.vscode/` und `.github/workflows/` (Packaging, IDE-Setup und CI).
 
 ## Internationalisierung (i18n)
@@ -4452,7 +4384,7 @@ Protokollierung:
 3. Die Anwendung ist tief in Windows integriert (`ReadDirectoryChangesW`, `CreateFileW`, `WinVerifyTrust`, `GetFileVersionInfoW`, `wintrust`, `version`, `crypt32`).
 4. Der Übergang zum Model/View-Muster erfolgt schrittweise (`EventTableModel` und `QTableView`).
 5. Die lokale SQLite-Datenbank ist der operative Kern des Produkts.
-6. Das Hilfswerkzeug `find_VersionEditor` ist unter `mocks/` isoliert, um Versionen und Daten in der Dokumentation konsistent zu halten.
+6. Die Pflege von Versionen, Daten und `.ts`/`.qm`-Kompilierung ist extern im Projekt `Version_Compiler_Editor_cpp` zentralisiert.
 
 ## Fazit
 
@@ -4474,8 +4406,24 @@ Das **Linceu Lighthouse** in diesem Workspace ist eine native Windows-Desktop-An
 <details>
 <summary>Clique para expandir a Árvore de Arquivos / Click to expand File Tree</summary>
 
-# LINCEU LIGHTHOUSE: source
-**Root Path:** `./source`
+**Root Path:** `Linceu_Lighthouse_cpp`
+
+```
+SECURITY.md
+README.md
+OBSERVACAO.md
+MANUAL.md
+main.cpp
+LICENSE
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+CMakeLists.txt
+AdvancedDocumentation.qml
+.gitignore
+.gitattributes
+```
+
+**Root Path:** `Linceu_Lighthouse_cpp\source`
 
 ```
 ├── 📁 assets
@@ -4500,12 +4448,12 @@ Das **Linceu Lighthouse** in diesem Workspace ist eine native Windows-Desktop-An
 │   │   ├── 📄 CLC_it_IT - Linceu Lighthouse.txt
 │   │   └── 📄 CLC_pt_BR - Linceu Lighthouse.txt
 │   ├── 📁 COPYRIGHT
-│   │   ├── 📄 AVIS DE COPYRIGHT ET DE MARQUE DÉPOSÉE_fr_FR.txt
-│   │   ├── 📄 AVISO DE COPYRIGHT E MARCA REGISTRA_pt_BR.txt
-│   │   ├── 📄 AVISO DE DERECHOS DE AUTOR Y MARCA REGISTRADA_es_ES.txt
-│   │   ├── 📄 AVVISO SU COPYRIGHT E MARCHIO REGISTRATO_it_IT.txt
-│   │   ├── 📄 COPYRIGHT AND TRADEMARK NOTICE_en_US.txt
-│   │   └── 📄 HINWEIS ZU URHEBERRECHT UND MARKENZEICHEN_de_DE.txt
+│   │   ├── 📄 AVIS DE COPYRIGHT ET DE SIGNE DISTINCTIF_fr_FR.txt
+│   │   ├── 📄 AVISO DE COPYRIGHT E SINAL DISTINTIVO_pt_BR.txt
+│   │   ├── 📄 AVISO DE DERECHOS DE AUTOR Y SIGNO DISTINTIVO_es_ES.txt
+│   │   ├── 📄 AVVISO SU COPYRIGHT E SEGNO DISTINTIVO_it_IT.txt
+│   │   ├── 📄 COPYRIGHT AND DISTINCTIVE SIGN NOTICE_en_US.txt
+│   │   └── 📄 HINWEIS ZU URHEBERRECHT UND KENNZEICHEN_de_DE.txt
 │   ├── 📁 EULA
 │   │   ├── 📄 EULA_de_DE - Linceu Lighthouse.txt
 │   │   ├── 📄 EULA_en_US - Linceu Lighthouse.txt
@@ -4519,11 +4467,8 @@ Das **Linceu Lighthouse** in diesem Workspace ist eine native Windows-Desktop-An
 │   │   ├── 📄 BSD License Clause-3.txt
 │   │   ├── 📄 GNU AFFERO GENERAL PUBLIC LICENSE Version3.txt
 │   │   ├── 📄 GNU GENERAL PUBLIC LICENSE Version 3.txt
-│   │   ├── 📄 GNU LESSER GENERAL PUBLIC LICENSE Version 2.1.txt
 │   │   ├── 📄 GNU LESSER GENERAL PUBLIC LICENSE Version 3.txt
-│   │   ├── 📄 ISC LICENSE.txt
 │   │   ├── 📄 MIT License.txt
-│   │   ├── 📄 PYTHON SOFTWARE FOUNDATION LICENSE.txt
 │   │   └── 📄 SQLite Is Public Domain.txt
 │   ├── 📁 NOTICES
 │   │   ├── 📄 NOTICE_de_DE.txt
@@ -5329,7 +5274,9 @@ Das **Linceu Lighthouse** in diesem Workspace ist eine native Windows-Desktop-An
 │   │   ├── ⚡ gmui_26_criar_submenu_ordem_linhas.cpp
 │   │   ├── ⚡ gmui_26_criar_submenu_ordem_linhas.h
 │   │   ├── ⚡ gmui_27_DialogoOrdemLinhas.cpp
-│   │   └── ⚡ gmui_27_DialogoOrdemLinhas.h
+│   │   ├── ⚡ gmui_27_DialogoOrdemLinhas.h
+│   │   ├── ⚡ gmui_28_EulaConsentDialog.cpp
+│   │   └── ⚡ gmui_28_EulaConsentDialog.h
 │   ├── 📁 GerenciamentoTradutorMetadadosQt
 │   │   ├── ⚡ gtmqt_01_verificar_idioma_cache.cpp
 │   │   ├── ⚡ gtmqt_01_verificar_idioma_cache.h
@@ -5417,105 +5364,23 @@ Das **Linceu Lighthouse** in diesem Workspace ist eine native Windows-Desktop-An
 └── ⚡ src_02_SplashAppStarter.h
 ```
 
-# LINCEU LIGHTHOUSE: .github
-
-**Root Path:** `./.github`
+**Root Path:** `Linceu_Lighthouse_cpp\tests`
 
 ```
-└── 📁 workflows
-    └── ⚙️ update-readme-version.yml
-```
-
-# LINCEU LIGHTHOUSE: mocks
-
-**Root Path:** `./mocks`
-
-```
+├── 📁 common
+│   └── ⚡ test_helpers.h
 ├── 📄 CMakeLists.txt
-├── ⚙️ CMakePresets.json
-├── ⚡ compile_translations.cpp
-├── ⚡ compile_translations.h
-├── ⚡ find_VersionEditor.cpp
-├── ⚡ find_VersionEditor.h
-└── 📄 limpar_build_qt6_regeneravel.ps1
+├── ⚡ test_cli_e2e_security.cpp
+├── ⚡ test_core_algorithms_cxx23.cpp
+├── ⚡ test_performance_benchmarks.cpp
+├── ⚡ test_persistence_concurrency.cpp
+├── ⚡ test_repo_integrity_compliance.cpp
+├── ⚡ test_security_crypto_dpapi.cpp
+├── ⚡ test_services_metadata_charts.cpp
+└── ⚡ test_ui_i18n_consent_headless.cpp
 ```
 
-# LINCEU LIGHTHOUSE: images
-
-**Root Path:** `./images/interfaces`
-
-```
-├── 📁 de_DE
-│   ├── 🖼️ Captura de tela 2026-08-25 131219.png
-│   ├── 🖼️ Captura de tela 2026-08-25 131236.png
-│   ├── 🖼️ Captura de tela 2026-08-25 131253.png
-│   ├── 🖼️ Captura de tela 2026-08-25 131314.png
-│   ├── 🖼️ Captura de tela 2026-08-25 131333.png
-│   ├── 🖼️ Captura de tela 2026-08-25 131352.png
-│   ├── 🖼️ Captura de tela 2026-08-25 131411.png
-│   ├── 🖼️ Captura de tela 2026-08-25 131430.png
-│   ├── 🖼️ Captura de tela 2026-08-25 131450.png
-│   └── 🖼️ Captura de tela 2026-08-25 131517.png
-├── 📁 en_US
-│   ├── 🖼️ Captura de tela 2026-08-25 125717.png
-│   ├── 🖼️ Captura de tela 2026-08-25 125736.png
-│   ├── 🖼️ Captura de tela 2026-08-25 125753.png
-│   ├── 🖼️ Captura de tela 2026-08-25 125809.png
-│   ├── 🖼️ Captura de tela 2026-08-25 125827.png
-│   ├── 🖼️ Captura de tela 2026-08-25 125846.png
-│   ├── 🖼️ Captura de tela 2026-08-25 125904.png
-│   ├── 🖼️ Captura de tela 2026-08-25 125923.png
-│   ├── 🖼️ Captura de tela 2026-08-25 125941.png
-│   └── 🖼️ Captura de tela 2026-08-25 130002.png
-├── 📁 es_ES
-│   ├── 🖼️ Captura de tela 2026-08-25 130104.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130127.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130143.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130201.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130224.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130242.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130302.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130319.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130340.png
-│   └── 🖼️ Captura de tela 2026-08-25 130400.png
-├── 📁 fr_FR
-│   ├── 🖼️ Captura de tela 2026-08-25 130451.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130510.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130527.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130546.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130603.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130620.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130641.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130659.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130719.png
-│   └── 🖼️ Captura de tela 2026-08-25 130740.png
-├── 📁 it_IT
-│   ├── 🖼️ Captura de tela 2026-08-25 130824.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130842.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130859.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130917.png
-│   ├── 🖼️ Captura de tela 2026-08-25 130953.png
-│   ├── 🖼️ Captura de tela 2026-08-25 131018.png
-│   ├── 🖼️ Captura de tela 2026-08-25 131036.png
-│   ├── 🖼️ Captura de tela 2026-08-25 131055.png
-│   ├── 🖼️ Captura de tela 2026-08-25 131115.png
-│   └── 🖼️ Captura de tela 2026-08-25 131136.png
-└── 📁 pt_BR
-    ├── 🖼️ Captura de tela 2026-08-25 123724.png
-    ├── 🖼️ Captura de tela 2026-08-25 123745.png
-    ├── 🖼️ Captura de tela 2026-08-25 123803.png
-    ├── 🖼️ Captura de tela 2026-08-25 123821.png
-    ├── 🖼️ Captura de tela 2026-08-25 123839.png
-    ├── 🖼️ Captura de tela 2026-08-25 123859.png
-    ├── 🖼️ Captura de tela 2026-08-25 123916.png
-    ├── 🖼️ Captura de tela 2026-08-25 123933.png
-    ├── 🖼️ Captura de tela 2026-08-25 123952.png
-    └── 🖼️ Captura de tela 2026-08-25 124030.png
-```
-
-# LINCEU LIGHTHOUSE: docs
-
-**Root Path:** `./docs`
+**Root Path:** `Linceu_Lighthouse_cpp\docs`
 
 ```
 ├── 📁 images
@@ -5525,8 +5390,88 @@ Das **Linceu Lighthouse** in diesem Workspace ist eine native Windows-Desktop-An
 ├── 📝 cli-reference.md
 ├── 📝 compliance.md
 ├── 📝 licensing.md
-├── 📝 release-v2026.11.22.0.md
+├── 📝 privacy-policy.md
+├── 📝 release-v2026.12.1.0.md
 ├── 📝 security-model.md
 ├── 📝 suggested-issues.md
 └── 📝 user-guide.md
+```
+
+**Root Path:** `Linceu_Lighthouse_cpp\images`
+
+```
+└── 📁 interfaces
+    ├── 📁 de_DE
+    │   ├── 🖼️ Captura de tela 2026-08-25 131219.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 131236.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 131253.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 131314.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 131333.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 131352.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 131411.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 131430.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 131450.png
+    │   └── 🖼️ Captura de tela 2026-08-25 131517.png
+    ├── 📁 en_US
+    │   ├── 🖼️ Captura de tela 2026-08-25 125717.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 125736.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 125753.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 125809.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 125827.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 125846.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 125904.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 125923.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 125941.png
+    │   └── 🖼️ Captura de tela 2026-08-25 130002.png
+    ├── 📁 es_ES
+    │   ├── 🖼️ Captura de tela 2026-08-25 130104.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130127.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130143.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130201.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130224.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130242.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130302.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130319.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130340.png
+    │   └── 🖼️ Captura de tela 2026-08-25 130400.png
+    ├── 📁 fr_FR
+    │   ├── 🖼️ Captura de tela 2026-08-25 130451.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130510.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130527.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130546.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130603.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130620.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130641.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130659.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130719.png
+    │   └── 🖼️ Captura de tela 2026-08-25 130740.png
+    ├── 📁 it_IT
+    │   ├── 🖼️ Captura de tela 2026-08-25 130824.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130842.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130859.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130917.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 130953.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 131018.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 131036.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 131055.png
+    │   ├── 🖼️ Captura de tela 2026-08-25 131115.png
+    │   └── 🖼️ Captura de tela 2026-08-25 131136.png
+    └── 📁 pt_BR
+        ├── 🖼️ Captura de tela 2026-08-25 123724.png
+        ├── 🖼️ Captura de tela 2026-08-25 123745.png
+        ├── 🖼️ Captura de tela 2026-08-25 123803.png
+        ├── 🖼️ Captura de tela 2026-08-25 123821.png
+        ├── 🖼️ Captura de tela 2026-08-25 123839.png
+        ├── 🖼️ Captura de tela 2026-08-25 123859.png
+        ├── 🖼️ Captura de tela 2026-08-25 123916.png
+        ├── 🖼️ Captura de tela 2026-08-25 123933.png
+        ├── 🖼️ Captura de tela 2026-08-25 123952.png
+        └── 🖼️ Captura de tela 2026-08-25 124030.png
+```
+
+**Root Path:** `Linceu_Lighthouse_cpp\.github`
+
+```
+└── 📁 workflows
+    └── ⚙️ update-readme-version.yml
 ```

@@ -21,8 +21,8 @@
 
 # Manual do Usuário — Linceu Lighthouse
 
-Versão documentada: `2026.11.22.0`
-Data: `22 de novembro de 2026`
+Versão documentada: `2026.12.1.0`
+Data: `1 de dezembro de 2026`
 ---
 
 <details>
@@ -361,7 +361,7 @@ Esta versão adiciona detecção automática de entropia anômala de Shannon na 
 
 ## Recursos da versão 2026.10.21.0
 
-Esta versão consolida a introdução da ferramenta autônoma de linha de comando (`linceu-lighthouse-cli`), o suporte aprimorado a parâmetros de console na aplicação gráfica, a otimização de recursos gráficos com imagens em alta definição mais leves e a formalização dos termos de uso sob licença MIT.
+Esta versão consolida a introdução da ferramenta autônoma de linha de comando (`linceu-lighthouse-cli`), o suporte aprimorado a parâmetros de console na aplicação gráfica, a otimização de recursos gráficos com imagens em alta definição mais leves e a formalização inicial de termos (código-fonte aberto atualmente regido pela GNU AGPLv3-only).
 
 ### Utilitário Autônomo de Linha de Comando (`linceu-lighthouse-cli.exe`)
 
@@ -422,7 +422,7 @@ O pacote de instalação do aplicativo foi aliviado com a remoção de ativos gr
 
 ### Licenciamento e Garantia de Direitos
 
-O projeto formaliza sua governança sob a Licença MIT para todo o código-fonte, scripts e recursos, assegurando liberdade irrestrita para uso pessoal, comercial, modificação e criação de versões derivadas. É estabelecido um esclarecimento protetivo que resguarda os binários oficiais assinados e empacotados pelo autor nas lojas oficiais contra redistribuição comercial não autorizada por terceiros.
+O código-fonte deste projeto é distribuído atualmente sob a **GNU AGPLv3-only** (`LICENSE`), assegurando liberdade para uso, estudo, modificação e redistribuição sob copyleft, enquanto os pacotes oficiais assinados distribuídos pelo autor nas lojas seguem EULA comercial próprio (resguardada a exceção da GNU LGPL v3 § 4 sobre as bibliotecas Qt).
 
 ## Recursos da versão 2026.9.28.0
 
@@ -437,7 +437,7 @@ Esta versão consolida melhorias estruturais no monitoramento em tempo real, car
 
 ### Quarentena e restauração inteligente
 1. Acesse **Configurações > Segurança > Quarentena e restauração**.
-2. Alterne entre as abas **Quarentena** (arquivos isolados) e **Versões monitoradas** (histórico criptográfico da linha de base).
+2. Alterne entre as abas **Quarentena** (snapshots lógicos capturados em SQLite com DPAPI, sem apagar ou bloquear o arquivo original) e **Versões monitoradas** (histórico criptográfico da linha de base).
 3. A sincronização da tabela é estritamente diferencial: novas adições ou alterações não desfazem sua seleção atual nem reiniciam a barra de rolagem ou ordenação.
 4. Selecione uma linha e clique em **Abrir pasta selecionada** para inspecionar o arquivo no Explorador de Arquivos do Windows.
 5. Clique em **Restaurar cópia selecionada** (ou **Restaurar versão monitorada**) para abrir o diálogo de escolha de destino: restaure no caminho original ou selecione uma pasta segura de teste.
@@ -446,7 +446,7 @@ Esta versão consolida melhorias estruturais no monitoramento em tempo real, car
 ### Central de alertas em tempo real
 1. Acesse **Configurações > Segurança > Central de alertas**.
 2. Revise a lista de alertas classificados por níveis de risco objetivos: Baixo, Médio, Alto e Crítico.
-3. Identifique imediatamente quais regras do motor local foram violadas, o caminho afetado e a referência de evidência forense vinculada.
+3. Identifique imediatamente quais regras do motor local foram violadas, o caminho afetado e a referência de pacote de auditoria auxiliar vinculada.
 4. Priorize incidentes de risco crítico ou alto antes de avaliar modificações de rotina na tabela principal.
 5. Use **Atualizar** para acompanhar novos alertas detectados em tempo real sem interrupção.
 
@@ -570,11 +570,11 @@ Use **Configurações > Segurança > Sessões em tempo real** para acompanhar bl
 
 ### Quarentena e restauração
 
-Use **Configurações > Segurança > Quarentena e restauração** para revisar itens isolados e versões monitoradas.
+Use **Configurações > Segurança > Quarentena e restauração** para revisar snapshots lógicos capturados e versões monitoradas.
 
 1. Abra a janela e navegue entre as abas **Quarentena** e **Versões monitoradas**.
 2. A tabela utiliza sincronização diferencial estável: seleção, rolagem e ordenação permanecem inalteradas durante as atualizações.
-3. Na aba **Quarentena**, selecione uma linha e use **Abrir pasta selecionada** para inspecionar o arquivo isolado no Explorador.
+3. Na aba **Quarentena**, selecione uma linha e use **Abrir pasta selecionada** para abrir o caminho original no Explorador.
 4. Clique em **Restaurar cópia selecionada** para abrir o diálogo de destino: escolha restaurar no caminho original ou em uma pasta alternativa de teste.
 5. Na aba **Versões monitoradas**, selecione uma versão histórica e clique em **Restaurar versão monitorada**.
 6. A integridade dos dados recuperados é validada automaticamente por hash SHA-256 antes da confirmação final.
@@ -667,8 +667,8 @@ Antes de salvar dados, configure **Configurações > Opções de exportação**.
 
 # User Manual — Linceu Lighthouse
 
-Documented version: `2026.11.22.0`  
-Date: `November 22, 2026`
+Documented version: `2026.12.1.0`  
+Date: `December 1, 2026`
 ---
 
 <details>
@@ -1001,7 +1001,7 @@ This release adds automatic anomalous Shannon entropy detection to the security 
 
 ## Version 2026.10.21.0 Features
 
-This release consolidates the introduction of the standalone command-line interface tool (`linceu-lighthouse-cli`), enhanced console parameter support in the graphical desktop application, visual asset optimization with lighter high-definition graphics, and formalized open-source licensing terms under the MIT License.
+This release consolidates the introduction of the standalone command-line interface tool (`linceu-lighthouse-cli`), enhanced console parameter support in the graphical desktop application, visual asset optimization with lighter high-definition graphics, and initial licensing formalization (source code currently licensed under GNU AGPLv3-only).
 
 ### Standalone Command-Line Tool (`linceu-lighthouse-cli.exe`)
 
@@ -1062,7 +1062,7 @@ The application distribution package has been streamlined by retiring obsolete l
 
 ### Licensing and Rights Governance
 
-The project formalizes governance under the permissive MIT License for all source code, scripts, and assets, granting complete freedom for personal and commercial use, modification, and derivation. It incorporates clear protective terms safeguarding official binaries distributed by the author against unauthorized commercial resale by third parties.
+The repository source code is currently licensed under **GNU AGPLv3-only** (`LICENSE`), guaranteeing freedom to use, inspect, modify, and redistribute under copyleft, while official Store packages signed by the author remain governed by their commercial EULA (preserving GNU LGPL v3 § 4 library-replacement rights for Qt).
 
 ## Version 2026.9.28.0 Features
 
@@ -1077,7 +1077,7 @@ This version delivers significant stability, local security, and usability enhan
 
 ### Smart Quarantine and Recovery
 1. Open **Settings > Security > Quarantine and restoration**.
-2. Switch between the **Quarantine** (isolated files) and **Monitored versions** (cryptographic baseline history) tabs.
+2. Switch between the **Quarantine** (logical SQLite snapshots protected with DPAPI, without deleting or blocking the original on-disk file) and **Monitored versions** (cryptographic baseline history) tabs.
 3. Table synchronization is strictly differential: updates do not reset row selection, scroll position, or column sorting.
 4. Select a row and click **Open selected folder** to inspect the file in Windows File Explorer.
 5. Click **Restore selected copy** (or **Restore monitored version**) to open the destination chooser dialog: restore to the original path or choose a safe inspection folder.
@@ -1196,11 +1196,11 @@ Use **Settings > Security > Real-time sessions** to track blocks of filesystem a
 
 ### Quarantine and restoration
 
-Use **Settings > Security > Quarantine and restoration** to inspect isolated files and cryptographic baselines.
+Use **Settings > Security > Quarantine and restoration** to inspect logical-quarantine snapshots and cryptographic baselines.
 
 1. Open the window and switch between the **Quarantine** and **Monitored versions** tabs.
 2. Tables utilize anti-flicker differential updates: row selection, scroll position, and sorting remain stable during updates.
-3. On the **Quarantine** tab, select a row and click **Open selected folder** to inspect the isolated file in Windows Explorer.
+3. On the **Quarantine** tab, select a row and click **Open selected folder** to open the original directory in Windows Explorer.
 4. Click **Restore selected copy** to open the destination chooser: restore to the original path or select an alternative safe directory.
 5. On the **Monitored versions** tab, select a row and click **Restore monitored version** to recover a previous baseline copy.
 6. The file integrity is verified via SHA-256 cryptographic hashes upon restoration, providing immediate confirmation.
@@ -1293,8 +1293,8 @@ Before saving data, configure **Settings > Export Options**.
 
 # Manual del Usuario — Linceu Lighthouse
 
-Versión documentada: `2026.11.22.0`
-Fecha: `22 de noviembre de 2026`
+Versión documentada: `2026.12.1.0`
+Fecha: `1 de diciembre de 2026`
 ---
 
 <details>
@@ -1633,7 +1633,7 @@ Esta versión incorpora la detección automática de entropía anómala de Shann
 
 ## Recursos de la versión 2026.10.21.0
 
-Esta versión consolida la incorporación de la herramienta autónoma de línea de comandos (`linceu-lighthouse-cli`), la compatibilidad mejorada con parámetros de consola en la aplicación gráfica, la optimización de recursos gráficos con imágenes ligeras en alta definición y la formalización de los términos de uso bajo la Licencia MIT.
+Esta versión consolida la incorporación de la herramienta autónoma de línea de comandos (`linceu-lighthouse-cli`), la compatibilidad mejorada con parámetros de consola en la aplicación gráfica, la optimización de recursos gráficos con imágenes ligeras en alta definición y la formalización inicial de licencia (código fuente actualmente bajo GNU AGPLv3-only).
 
 ### Herramienta Autónoma de Línea de Comandos (`linceu-lighthouse-cli.exe`)
 
@@ -1694,7 +1694,7 @@ El paquete de instalación ha sido optimizado mediante la eliminación de iconos
 
 ### Licenciamiento y Derechos de Uso
 
-El proyecto formaliza su distribución bajo la Licencia MIT para todo el código fuente, guiones y recursos, otorgando plena libertad de uso personal, comercial, modificación e integración. Se establece un aviso de protección que resguarda las versiones binarias oficiales firmadas por el autor en las tiendas frente a la comercialización no autorizada por terceros.
+El código fuente del proyecto está licenciado actualmente bajo **GNU AGPLv3-only** (`LICENSE`), asegurando libertad de uso, estudio y redistribución copyleft, mientras que los binarios oficiales distribuidos en la tienda se rigen por su EULA comercial (resguardando la excepción GNU LGPL v3 § 4 para las DLLs de Qt).
 
 ## Recursos de la versión 2026.9.28.0
 
@@ -1709,16 +1709,16 @@ Esta versión consolida mejoras estructurales de estabilidad, seguridad local y 
 
 ### Cuarentena y restauración inteligente
 1. Acceda a **Configuración > Seguridad > Cuarentena y restauración**.
-2. Alterne entre las pestañas **Cuarentena** (archivos aislados) y **Versiones monitorizadas** (historial criptográfico).
+2. Alterne entre las pestañas **Cuarentena** (instantáneas lógicas en SQLite con DPAPI, sin eliminar ni bloquear el archivo original) y **Versiones monitorizadas** (historial criptográfico).
 3. La sincronización de la tabla es estrictamente diferencial: las actualizaciones automáticas no restablecen la selección de fila, la barra de desplazamiento ni el orden de columnas.
-4. Seleccione una fila y haga clic en **Abrir carpeta seleccionada** para inspeccionar el archivo en el Explorador de Windows.
+4. Seleccione una fila y haga clic en **Abrir carpeta seleccionada** para examinar la ruta original en el Explorador de Windows.
 5. Haga clic en **Restaurar copia seleccionada** (o **Restaurar versión monitorizada**) para abrir el diálogo de elección de destino: restaure en la ruta original o seleccione una carpeta segura de prueba.
 6. La integridad del archivo se comprueba automáticamente mediante el cálculo de hash SHA-256, mostrando una confirmación inmediata de éxito.
 
 ### Centro de alertas en tiempo real
 1. Acceda a **Configuración > Seguridad > Centro de alertas**.
 2. Revise los incidentes clasificados por niveles de riesgo objetivos: Bajo, Medio, Alto y Crítico.
-3. Identifique inmediatamente las reglas infringidas, la ruta afectada y la referencia de paquete de evidencia forense vinculada.
+3. Identifique inmediatamente las reglas infringidas, la ruta afectada y la referencia de paquete de auditoría auxiliar vinculada.
 4. Priorice los incidentes de riesgo Alto o Crítico antes de revisar modificaciones rutinarias del sistema de archivos.
 5. Use **Actualizar** para consultar nuevas alertas detectadas sin interrumpir el monitoreo activo.
 
@@ -1939,8 +1939,8 @@ Antes de guardar datos, configure **Configuración > Opciones de exportación**.
 
 # Manuel de l'Utilisateur — Linceu Lighthouse
 
-Version documentée : `2026.11.22.0`
-Date: `22 novembre 2026`
+Version documentée : `2026.12.1.0`
+Date: `1 décembre 2026`
 ---
 
 <details>
@@ -2279,7 +2279,7 @@ Cette version ajoute la détection automatique d'entropie anormale de Shannon au
 
 ## Fonctionnalités de la version 2026.10.21.0
 
-Cette version consolide l'introduction de l'outil autonome en ligne de commande (`linceu-lighthouse-cli`), la prise en charge enrichie des paramètres en console pour l'application graphique, l'optimisation des ressources visuelles avec des graphismes haute définition allégés et la formalisation des conditions d'utilisation sous licence MIT.
+Cette version consolide l'introduction de l'outil autonome en ligne de commande (`linceu-lighthouse-cli`), la prise en charge enrichie des paramètres en console pour l'application graphique, l'optimisation des ressources visuelles avec des graphismes haute définition allégés et la formalisation initiale de la licence (code source désormais sous GNU AGPLv3-only).
 
 ### Outil Autonome en Ligne de Commande (`linceu-lighthouse-cli.exe`)
 
@@ -2340,7 +2340,7 @@ Le paquet de distribution a été allégé grâce au retrait des anciennes icôn
 
 ### Licenciement et Protection des Utilisateurs
 
-Le projet est régi par la licence permissive MIT pour l'ensemble du code source, des scripts et des ressources, garantissant une liberté totale d'utilisation, d'adaptation et de distribution. Une mention protectrice réserve la diffusion des binaires officiels signés par l'auteur sur les boutiques afin de prévenir toute revente commerciale non autorisée par des tiers.
+Le code source du projet est actuellement distribué sous **GNU AGPLv3-only** (`LICENSE`), garantissant la liberté d'utilisation, d'adaptation et de redistribution copyleft, tandis que les paquets officiels signés sur les boutiques relèvent de leur CLUF commercial (sous réserve de la Section 4 de la GNU LGPL v3 pour Qt).
 
 ## Fonctionnalités de la version 2026.9.28.0
 
@@ -2355,7 +2355,7 @@ Cette version consolide des améliorations structurelles en matière de stabilit
 
 ### Quarantaine et restauration intelligente
 1. Accédez à **Paramètres > Sécurité > Quarantaine et restauration**.
-2. Basculez entre les onglets **Quarantaine** (fichiers isolés) et **Versions surveillées** (historique de la ligne de base cryptographique).
+2. Basculez entre les onglets **Quarantaine** (instantanés logiques dans SQLite avec DPAPI, sans supprimer ni bloquer le fichier d'origine) et **Versions surveillées** (historique de la ligne de base cryptographique).
 3. La synchronisation du tableau est strictement différentielle : les actualisations automatiques ne réinitialisent ni la ligne sélectionnée, ni la position de défilement, ni le tri.
 4. Sélectionnez une ligne et cliquez sur **Ouvrir le dossier sélectionné** pour localiser le fichier dans l'Explorateur Windows.
 5. Cliquez sur **Restaurer la copie sélectionnée** (ou **Restaurer la version surveillée**) pour ouvrir la boîte de dialogue de choix de destination : restaurez vers l'emplacement d'origine ou sélectionnez un dossier sécurisé de test.
@@ -2585,8 +2585,8 @@ Avant d'enregistrer des données, configurez **Paramètres > Options d'exportati
 
 # Manuale dell'Utente — Linceu Lighthouse
 
-Versione documentata: `2026.11.22.0`
-Data: `22 novembre 2026`
+Versione documentata: `2026.12.1.0`
+Data: `1 dicembre 2026`
 ---
 
 <details>
@@ -2925,7 +2925,7 @@ Questa versione aggiunge il rilevamento automatico dell'entropia anomala di Shan
 
 ## Funzionalità della versione 2026.10.21.0
 
-Questa versione consolida l'introduzione dello strumento autonomo a riga di comando (`linceu-lighthouse-cli`), il supporto avanzato ai parametri di console nell'applicazione grafica, l'ottimizzazione delle risorse visive con grafiche ad alta definizione più leggere e la formalizzazione dei termini d'uso sotto Licenza MIT.
+Questa versione consolida l'introduzione dello strumento autonomo a riga di comando (`linceu-lighthouse-cli`), il supporto avanzato ai parametri di console nell'applicazione grafica, l'ottimizzazione delle risorse visive con grafiche ad alta definizione più leggere e la formalizzazione iniziale della licenza (codice sorgente attualmente sotto GNU AGPLv3-only).
 
 ### Strumento Autonomo a Riga di Comando (`linceu-lighthouse-cli.exe`)
 
@@ -2986,7 +2986,7 @@ Il pacchetto dell'applicazione è stato snellito rimuovendo le grafiche e icone 
 
 ### Licenza e Tutela dei Diritti
 
-Il progetto formalizza la propria distribuzione sotto Licenza MIT per tutto il codice sorgente, script e risorse, garantendo piena libertà di utilizzo personale, commerciale, modifica e integrazione. Viene inserito un avviso a tutela dei file binari ufficiali firmati e distribuiti dall'autore sugli store contro qualsiasi redistribuzione commerciale non autorizzata da parte di terzi.
+Il codice sorgente del progetto è attualmente distribuito sotto **GNU AGPLv3-only** (`LICENSE`), garantendo libertà d'uso, modifica e ridistribuzione copyleft, mentre i pacchetti ufficiali dello Store restano disciplinati dal rispettivo EULA commerciale (fatta salva l'eccezione GNU LGPL v3 § 4 per le librerie Qt).
 
 ## Funzionalità della versione 2026.9.28.0
 
@@ -3001,7 +3001,7 @@ Questa versione consolida importanti miglioramenti strutturali di stabilità, si
 
 ### Quarantena e ripristino intelligente
 1. Accedi a **Impostazioni > Sicurezza > Quarantena e ripristino**.
-2. Passa tra le schede **Quarantena** (file isolati) e **Versioni monitorate** (storico della baseline crittografica).
+2. Passa tra le schede **Quarantena** (snapshot logici in SQLite con DPAPI, senza eliminare né bloccare il file originale) e **Versioni monitorate** (storico della baseline crittografica).
 3. La sincronizzazione della tabella è strettamente differenziale: gli aggiornamenti non reimpostano la riga selezionata, la posizione di scorrimento né l'ordinamento delle colonne.
 4. Seleziona una riga e fai clic su **Apri cartella selezionata** per ispezionare il file in Esplora file di Windows.
 5. Fai clic su **Ripristina copia selezionata** (o **Ripristina versione monitorata**) per aprire la finestra di scelta della destinazione: ripristina nel percorso originale o seleziona una cartella sicura di test.
@@ -3010,7 +3010,7 @@ Questa versione consolida importanti miglioramenti strutturali di stabilità, si
 ### Centro avvisi in tempo reale
 1. Accedi a **Impostazioni > Sicurezza > Centro avvisi**.
 2. Esamina gli eventi classificati in base a livelli di rischio oggettivi: Basso, Medio, Alto e Critico.
-3. Individua tempestivamente le regole violate dal motore locale, il percorso interessato e il riferimento al pacchetto di prove forensi collegato.
+3. Individua tempestivamente le regole violate dal motore locale, il percorso interessato e il riferimento al pacchetto di audit ausiliario collegato.
 4. Dai priorità agli avvisi di rischio Alto o Critico prima di valutare le normali modifiche al file system.
 5. Usa **Aggiorna** per monitorare nuovi avvisi rilevati in tempo reale senza interrompere la sorveglianza attiva.
 
@@ -3101,7 +3101,7 @@ Dopo aver aperto **File > Statistiche** o premuto **Ctrl+G**, usa la finestra st
 
 ## 14) Menu Impostazioni > Sicurezza
 
-Il sottomenu **Impostazioni > Sicurezza** raggruppa funzionalità di audit, prove forensi, avvisi, sessioni in tempo reale e recupero.
+Il sottomenu **Impostazioni > Sicurezza** raggruppa funzionalità di audit ausiliario, avvisi, sessioni in tempo reale e recupero.
 
 ### Profili e multi-directory
 
@@ -3231,8 +3231,8 @@ Prima di salvare i dati, configura **Impostazioni > Opzioni di esportazione**.
 
 # Benutzerhandbuch — Linceu Lighthouse
 
-Dokumentierte Version: `2026.11.22.0`
-Datum: `22. November 2026`
+Dokumentierte Version: `2026.12.1.0`
+Datum: `1. Dezember 2026`
 ---
 
 <details>
@@ -3571,7 +3571,7 @@ Diese Version ergänzt die Sicherheits-Engine um die automatische Erkennung anom
 
 ## Funktionen der Version 2026.10.21.0
 
-Diese Version führt das eigenständige Befehlszeilenwerkzeug (`linceu-lighthouse-cli`) ein, bietet erweiterte Konsolenparameter für die grafische Desktop-Anwendung, optimiert visuelle Ressourcen durch leichtere High-Definition-Grafiken und formalisiert die Nutzungsbedingungen unter der MIT-Lizenz.
+Diese Version führt das eigenständige Befehlszeilenwerkzeug (`linceu-lighthouse-cli`) ein, bietet erweiterte Konsolenparameter für die grafische Desktop-Anwendung, optimiert visuelle Ressourcen durch leichtere High-Definition-Grafiken und formalisierte erstmals die Lizenzbedingungen (Quellcode aktuell unter GNU AGPLv3-only).
 
 ### Eigenständiges Befehlszeilenwerkzeug (`linceu-lighthouse-cli.exe`)
 
@@ -3632,7 +3632,7 @@ Das Anwendungspaket wurde durch Entfernen veralteter Grafiken und Icons mit nied
 
 ### Lizenzierung und Rechtsschutz
 
-Das Projekt formalisiert seine Distribution unter der MIT-Lizenz für den gesamten Quellcode, Skripte und Assets und garantiert volle Freiheit für private sowie kommerzielle Nutzung, Modifikation und Integration. Ein ausdrücklicher Schutzhinweis schützt die offiziell vom Autor signierten und in App Stores verteilten Binärdateien vor unbefugter Weiterverbreitung durch Dritte.
+Der Quellcode des Projekts steht derzeit unter **GNU AGPLv3-only** (`LICENSE`) und garantiert freie Nutzung, Prüfung und Weitergabe unter Copyleft-Bedingungen, während offizielle Store-Pakete ihrem kommerziellen EULA unterliegen (unter Wahrung von Abschnitt 4 der GNU LGPL v3 für Qt-Bibliotheken).
 
 ## Funktionen der Version 2026.9.28.0
 
@@ -3656,7 +3656,7 @@ Diese Version bietet wesentliche strukturelle Verbesserungen bei Stabilität, lo
 ### Echtzeit-Warnzentrale
 1. Öffnen Sie **Einstellungen > Sicherheit > Warnzentrale**.
 2. Prüfen Sie Vorfälle geordnet nach objektiven Risikostufen: Niedrig, Mittel, Hoch und Kritisch.
-3. Erkennen Sie umgehend verletzte lokale Regeln, betroffene Pfade und verknüpfte forensische Beweispaket-Referenzen.
+3. Erkennen Sie umgehend verletzte lokale Regeln, betroffene Pfade und verknüpfte Hilfs-Auditpaket-Referenzen.
 4. Priorisieren Sie Warnungen der Stufen Hoch und Kritisch vor der Analyse routinemäßiger Dateisystemänderungen.
 5. Nutzen Sie **Aktualisieren**, um neu erkannte Warnungen während der aktiven Überwachung ohne Unterbrechung nachzuladen.
 

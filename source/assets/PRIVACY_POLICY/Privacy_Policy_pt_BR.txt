@@ -1,66 +1,70 @@
 Política de Privacidade do Linceu Lighthouse
-Última atualização: 22 de novembro de 2026
-Versão: 2026.11.22.0
+Última atualização: 1 de dezembro de 2026
+Versão: 2026.12.1.0
+URL canônica: https://github.com/fernandoncidade/Linceu_Lighthouse_cpp/blob/main/docs/privacy-policy.md
 
-A sua privacidade é fundamental para nós. Esta Política de Privacidade explica quais informações o Linceu Lighthouse ("Software") utiliza e, mais importante, como elas permanecem sob seu controle.
+Sua privacidade é fundamental para nós. Esta Política de Privacidade explica quais informações o Linceu Lighthouse ("Software") processa localmente e, mais importante, como elas permanecem sob seu controle.
 
-Ao usar o Linceu Lighthouse, você concorda com as práticas aqui descritas.
+Ao aceitar os termos no aplicativo ou utilizar o Linceu Lighthouse, você concorda com as práticas descritas neste documento.
 
-1. Princípio Fundamental: Privacidade Local
+1. Princípio Fundamental: Privacidade Local (Local-First)
 
-O Linceu Lighthouse foi projetado com a privacidade como pilar central. Todas as informações e dados gerados pelo monitoramento são processados e armazenados exclusivamente no seu computador local. Nenhuma informação é transmitida para nossos servidores ou para terceiros.
+O Linceu Lighthouse foi projetado com a privacidade local como pilar central. Todas as informações, metadados, hashes e registros gerados pelo monitoramento são processados e armazenados exclusivamente no seu computador local. O código do Software não realiza conexões de saída e nenhuma informação é transmitida por iniciativa do aplicativo aos servidores do desenvolvedor ou a terceiros.
 
-2. Informações Processadas pelo Software
+2. Informações Processadas Localmente pelo Software
 
-Para executar suas funções, o Software acessa e processa os seguintes tipos de dados:
+Para executar suas funções, o Software acessa e armazena localmente (em %LOCALAPPDATA%\LinceuLighthouse ou pasta definida por você) os seguintes tipos de dados:
 
- - Dados de Monitoramento de Arquivos: O Software lê metadados dos arquivos e pastas nos diretórios que você escolhe monitorar. Isso inclui nomes de arquivos, caminhos de diretório, datas de criação/modificação, tamanho e tipo. Essas informações são necessárias para detectar e registrar as operações de criação, modificação, exclusão e renomeação.
- - Dados de Diagnóstico e Sistema: Para garantir o funcionamento correto e otimizar a experiência, o Software pode verificar informações básicas do seu sistema, como a versão do sistema operacional e as configurações de idioma. Ele também pode gerar logs de erro locais para ajudar a diagnosticar problemas técnicos.
+ - Dados de Monitoramento de Arquivos: O Software lê metadados de arquivos e pastas nos diretórios que você escolhe monitorar, incluindo nomes, caminhos completos, datas de criação/modificação, tamanho, tipo/MIME e hashes criptográficos (SHA-256), para detectar operações de criação, modificação, exclusão e renomeação.
+ - Snapshots de Quarentena Lógica: Quando capturados na tabela local security_quarantine_blobs, novos conteúdos binários são criptografados em repouso por usuário e por máquina por meio da Windows DPAPI (CryptProtectData). Registros legados gravados antes da adoção da DPAPI permanecem legíveis até sua exclusão pelo usuário.
+ - Preferências, Consentimento e Diagnósticos Locais: O Software armazena configurações locais (como preferência de idioma em language_config.json, registro local de aceite dos termos em legal_consent.json) e logs de erro locais para diagnóstico técnico pessoal.
 
-Embora o Software acesse caminhos de arquivos que possam conter informações pessoais (ex: "C:\Usuários\SeuNome\Documentos"), ele não coleta nem transmite essa informação para fora do seu dispositivo.
+Embora os caminhos monitorados possam conter nomes pessoais de usuário (ex: "C:\Users\SeuNome\Documentos"), o Software não coleta nem transmite essas informações para fora do dispositivo.
 
 3. Uso das Informações
 
-As informações processadas pelo Linceu Lighthouse são usadas exclusivamente para:
+As informações processadas localmente pelo Linceu Lighthouse são utilizadas exclusivamente para:
 
- - Fornecer a funcionalidade principal de monitoramento de arquivos e pastas.
- - Exibir o registro de atividades na interface gráfica do programa.
- - Permitir que você filtre, pesquise e analise os eventos monitorados.
- - Gerar gráficos e estatísticas para visualização local.
- - Permitir que você exporte os dados para formatos de arquivo de sua escolha.
+ - Fornecer o monitoramento contínuo de arquivos e pastas no dispositivo;
+ - Exibir o registro de atividades na interface gráfica e na linha de comando (CLI);
+ - Permitir filtragem, busca, verificação de integridade e análise de eventos históricos;
+ - Gerar gráficos e estatísticas para visualização local;
+ - Permitir a exportação manual de dados e relatórios nos formatos escolhidos por você.
 
-4. Armazenamento, Segurança e Compartilhamento de Dados
+4. Armazenamento, Segurança, Compartilhamento e Ambientes Corporativos
 
- - Armazenamento: Todos os dados de monitoramento são armazenados em um banco de dados local no seu computador. Você tem controle total sobre esse arquivo.
- - Segurança: A segurança dos seus dados depende da segurança do seu próprio computador. Como o Software não transmite dados pela internet, o risco de acesso externo é minimizado.
- - Compartilhamento: O Linceu Lighthouse não coleta, transmite ou compartilha nenhuma das suas informações de monitoramento com o desenvolvedor ou com terceiros. Qualquer compartilhamento de dados, como a exportação de um relatório, é uma ação realizada e controlada exclusivamente por você.
+ - Armazenamento e Segurança: Todos os dados permanecem no banco SQLite e nos arquivos locais do usuário. Novos blobs em quarentena lógica são cifrados em repouso via Windows DPAPI, sendo altamente recomendável proteger a conta do Windows e utilizar criptografia de disco (como BitLocker).
+ - Compartilhamento: O Linceu Lighthouse não envia dados para fora do dispositivo. Qualquer envio ou compartilhamento externo ocorre exclusivamente quando você exporta manualmente um relatório e decide transmiti-lo.
+ - Uso Corporativo e Delimitação de Controlador (LGPD Art. 5º, VI / GDPR Art. 4(7)): Quando instalado ou operado por empresas, empregadores ou administradores de TI em dispositivos gerenciados, a respectiva organização é a única Controladora dos dados coletados localmente, cabendo a ela definir base legal, aviso prévio a titulares e retenção. O desenvolvedor do Software não atua como Controlador nem como Operador sobre dados armazenados ou exportados pelos usuários.
 
-5. Seus Direitos e Controle Total
+5. Seus Direitos e Controle Total (LGPD Art. 18 / GDPR Arts. 15–22)
 
-Você tem controle absoluto sobre seus dados. A qualquer momento, você pode:
+Você possui controle direto e permanente sobre seus dados locais e pode, a qualquer momento:
 
- - Escolher exatamente quais diretórios monitorar.
- - Iniciar e parar o monitoramento quando desejar.
- - Visualizar, filtrar e pesquisar todos os dados registrados.
- - Exportar os dados para um local de sua escolha no seu computador.
- - Limpar todo o histórico de monitoramento diretamente na interface do Software.
- - Desinstalar o Software, o que removerá o aplicativo e seus componentes do seu sistema. Os arquivos de banco de dados e logs podem ser excluídos manualmente por você para garantir a remoção completa.
+ - Escolher exatamente quais diretórios monitorar e iniciar ou interromper o monitoramento;
+ - Visualizar, filtrar, pesquisar ou exportar registros locais para o formato desejado;
+ - Limpar o histórico de monitoramento e a quarentena lógica diretamente na interface ou via CLI;
+ - Excluir manualmente os arquivos em %LOCALAPPDATA%\LinceuLighthouse e desinstalar o Software;
+ - Em estações corporativas gerenciadas, exercer seus direitos de titular perante o Controlador da sua organização.
 
-6. Ausência de Telemetria e Diagnósticos Locais
+6. Zero Telemetria Aplicativa e Diagnósticos Opcionais da Plataforma Microsoft Store
 
-O Linceu Lighthouse opera sob a premissa de Privacidade Local e Zero Telemetria da aplicação. O Software não implementa mecanismos próprios de telemetria, analytics remoto, rastreamento de uso ou envio automatizado de relatórios de falhas para a internet. Quaisquer logs de erro ou diagnósticos são estritamente gerados e mantidos em arquivos locais na máquina do usuário para fins de depuração pessoal, sem qualquer transmissão para servidores remotos.
+O Linceu Lighthouse opera sob o princípio de Zero Telemetria Aplicativa: o binário do aplicativo não possui telemetria proprietária, rastreamento remoto, publicidade ou envio automatizado de crash reports. Todos os logs gerados pelo Software ficam exclusivamente em arquivos locais.
+
+Contudo, caso você utilize o pacote oficial distribuído pela Microsoft Store (https://apps.microsoft.com/detail/9NN8Z5Z700TM), o sistema operacional Windows e a Microsoft Store podem coletar e disponibilizar ao publicador dados agregados e anonimizados de App Analytics e Error Reporting Data (Windows Error Reporting), estritamente conforme as configurações de privacidade e diagnóstico escolhidas por você no Windows e em sua Conta Microsoft (ADA Seção 9.b). Compilações abertas geradas fora da Microsoft Store não participam dessa coleta da plataforma.
 
 7. Privacidade de Crianças
 
-O Linceu Lighthouse não se destina a crianças menores de 13 anos e não coletamos intencionalmente nenhuma informação pessoal.
+O Linceu Lighthouse é uma ferramenta técnica de auditoria e segurança que não se destina a crianças menores de 13 anos (ou idade mínima legal equivalente), e não coletamos intencionalmente dados pessoais de menores.
 
 8. Alterações nesta Política
 
-Esta Política de Privacidade pode ser atualizada ocasionalmente. Notificaremos você sobre quaisquer alterações, atualizando a data no topo deste documento e, quando apropriado, através de uma notificação dentro do Software.
+Esta Política de Privacidade pode ser atualizada periodicamente. Alterações relevantes serão refletidas na data e versão indicadas no topo deste documento e, quando aplicável, reapresentadas no fluxo de consentimento dentro do Software.
 
 9. Contato
 
-Se você tiver alguma dúvida sobre esta Política de Privacidade, entre em contato:
+Se você tiver dúvidas sobre esta Política de Privacidade ou sobre o pacote oficial do Linceu Lighthouse, entre em contato:
 
 Fernando Nillsson Cidade
 E-mail: linceu_lighthouse@outlook.com
+Repositório: https://github.com/fernandoncidade/Linceu_Lighthouse_cpp

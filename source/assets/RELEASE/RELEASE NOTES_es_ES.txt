@@ -1,3 +1,34 @@
+NOTAS DE LANZAMIENTO: Versión 2026.12.1.0
+
+RESUMEN GENERAL DE MEJORAS Y NOVEDADES
+
+La versión 2026.12.1.0 aporta mayor transparencia y seguridad de datos locales en el uso diario: incorpora una ventana inicial obligatoria para revisar y aceptar las Condiciones de Uso y la Política de Privacidad en los seis idiomas, refuerza la protección de las copias guardadas en cuarentena vinculándolas a su cuenta de Windows, aclara el alcance auxiliar del programa en la interfaz, los manuales y la consola, amplía la traducción dinámica en tiempo real y optimiza los paquetes distribuidos.
+
+
+1. PANTALLA INICIAL DE ACEPTACIÓN DE TÉRMINOS Y PRIVACIDAD (SEIS IDIOMAS)
+- Revisión Clara Antes del Uso: Al abrir la aplicación por primera vez, o cuando se actualizan las condiciones, una ventana dedicada muestra las Condiciones de Uso y la Política de Privacidad en pestañas separadas antes de iniciar la supervisión.
+- Cambio Inmediato de Idioma y Confirmación Local: Puede seleccionar el idioma directamente en la pantalla de bienvenida con traducción instantánea de todos los textos visibles; al marcar la casilla de confirmación y aceptar, tanto el idioma como la aceptación se guardan localmente en su equipo.
+
+
+2. MAYOR PROTECCIÓN Y CLARIDAD EN CUARENTENA Y RECUPERACIÓN
+- Protección Vinculada a la Cuenta de Windows: Las nuevas copias de respaldo guardadas en cuarentena pasan a protegerse automáticamente con la seguridad nativa de su cuenta de usuario de Windows, ayudando a impedir accesos indebidos desde otras cuentas o dispositivos.
+- Compatibilidad con Registros Previos y Comprobación al Restaurar: Las copias guardadas por versiones anteriores siguen siendo accesibles sin pérdida de compatibilidad, y cada restauración verifica estrictamente la integridad del contenido antes de grabarlo en la carpeta de destino.
+- Aviso Explícito sobre Copias Conservadas: Tanto la ventana de Cuarentena y Restauración como la herramienta de consola explican ahora claramente que la cuarentena almacena copias locales conservadas para análisis sin eliminar ni bloquear automáticamente los archivos originales en el disco.
+
+
+3. POLÍTICA DE PRIVACIDAD, AVISOS, MANUALES Y CONSOLA MÁS CLAROS
+- Funcionamiento Offline y Diagnósticos de la Tienda: La Política de Privacidad detalla ahora el procesamiento totalmente local sin telemetría propia de la aplicación, aclara el funcionamiento de los diagnósticos opcionales del sistema cuando se instala desde Microsoft Store y define la responsabilidad del controlador de datos en entornos empresariales.
+- Alcance Auxiliar Aclarado en Todas las Guías: La ventana Acerca de, los avisos de derechos de autor, la información sobre componentes de terceros, la Política de Privacidad y los manuales en seis idiomas fueron revisados para dejar claro que el programa actúa como herramienta auxiliar de auditoría y seguridad, sin sustituir a un antivirus ni a una pericia judicial oficial.
+- Herramienta de Consola Alineada: La utilidad de línea de comandos se alineó con la edición actual y muestra avisos breves de alcance y cuarentena lógica en modo de texto, manteniendo limpias las salidas estructuradas para automatización.
+
+
+4. PAQUETES MÁS LIMPIOS, TRADUCCIONES DINÁMICAS Y COMPILACIONES INDEPENDIENTES
+- Información de Licencias Actualizada y Depurada: Se retiraron de los paquetes los archivos de licencias antiguos que ya no utiliza el programa, y los avisos sobre componentes reutilizados orientan ahora claramente sobre sustitución y recompilación.
+- Traducción Dinámica Fiel y Modo Neutro en Compilaciones Independientes: Todos los nuevos mensajes de la interfaz cambian de idioma dinámicamente en tiempo de ejecución con estricta fidelidad entre Portugués, Inglés, Español, Francés, Italiano y Alemán; las compilaciones abiertas que no incluyan documentos oficiales de la tienda muestran automáticamente avisos neutros claros.
+- Flujo de Trabajo Simplificado: Se eliminaron herramientas auxiliares internas heredadas tras la unificación externa de la actualización de versiones, fechas y traducciones.
+
+_________________________________________________
+
 NOTAS DE LANZAMIENTO: Versión 2026.11.22.0
 
 RESUMEN GENERAL DE MEJORAS Y NOVEDADES

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "gdc_06_traduzir_dialogo_cores.h"
 
 #include <QGroupBox>

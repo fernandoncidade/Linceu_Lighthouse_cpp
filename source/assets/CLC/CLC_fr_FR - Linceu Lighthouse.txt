@@ -1,85 +1,57 @@
-CONDITIONS DE LICENCE COMMERCIALE ET DE DISTRIBUTION MICROSOFT STORE — LINCEU LIGHTHOUSE
-Version 2026.11.22.0, 22 novembre 2026
-Auteur et Titulaire : Fernando Nillsson Cidade (Développeur Indépendant, Personne Physique)
-Canal Officiel d'Assistance : linceu_lighthouse@outlook.com
+NOTE DE DOUBLE LICENCE ET DISTRIBUTION COMMERCIALE (MICROSOFT STORE) — LINCEU LIGHTHOUSE
+Version 2026.12.1.0, 1 décembre 2026
+Auteur et Titulaire : Fernando Nillsson Cidade
+Canal Officiel de Support : linceu_lighthouse@outlook.com
 Canal Officiel de Distribution Commerciale : Microsoft Store
 
 ================================================================================
-1. TITULARITÉ ET NATURE DU DÉVELOPPEMENT
+1. TITULARITÉ, DOUBLE LICENCE ET RÉSERVE PROSPECTIVE SUR LA DOCUMENTATION
 ================================================================================
 
-1.1. Le logiciel Linceu Lighthouse est une œuvre intellectuelle de la titularité exclusive de Fernando 
-     Nillsson Cidade, personne physique et développeur indépendant, protégé par la Loi sur le 
-     Logiciel (Loi Fédérale nº 9.609/1998) et la Loi sur le Droit d'Auteur (Loi nº 9.610/1998).
+1.1. Le logiciel Linceu Lighthouse est une œuvre intellectuelle dont Fernando Nillsson Cidade est le titulaire exclusif, protégée par les lois applicables relatives aux logiciels et au droit d'auteur (Loi brésilienne n° 9.609/1998 et Loi n° 9.610/1998).
 
-1.2. Le développeur agit en tant que personne physique, ne constituant pas un institut financier 
-     ou une société commerciale. Aucun intérêt moratoire, pénalité ou facturation directe 
-     par des moyens bancaires externes (tels que PIX ou traites émises par l'auteur) n'est appliqué.
+1.2. Ce document complète le CLUF (EULA) officiel en précisant l'articulation entre le code source communautaire (GNU AGPLv3) et la distribution commerciale du binaire officiel sur le Microsoft Store.
+
+1.3. Alors que le code source du dépôt est fourni sous licence GNU AGPLv3 (sous réserve du maintien irrévocable des versions antérieures au titre de la Section 2), la documentation technique et institutionnelle ainsi que les signes distinctifs officiels restent sous réserve exclusive prospective du titulaire (Tous droits réservés ; GNU AGPLv3 Section 7(e)).
 
 ================================================================================
-2. DISTRIBUTION COMMERCIALE VIA LE MICROSOFT STORE
+2. DISTRIBUTION MICROSOFT STORE ET SUBSTITUTION DES SALT
 ================================================================================
 
-2.1. La commercialisation officielle de la version compilée (binaire exécutable) de Linceu Lighthouse est 
-     réalisée prioritairement à travers la plateforme numérique Microsoft Store.
+2.1. La commercialisation officielle du binaire compilé de Linceu Lighthouse s'effectue via le Microsoft Store, dont l'infrastructure de Microsoft Corporation gère les paiements, remboursements et appareils associés.
 
-2.2. Le traitement des paiements, encaissements, remboursements, conversions de devises et la 
-     gestion des droits d'installation sur de multiples appareils Windows liés au compte 
-     de l'utilisateur sont opérés et garantis directement par l'infrastructure de 
-     Microsoft Corporation, conformément aux Conditions de Vente du Microsoft Store et aux 
-     Conditions Générales de Licence d'Application Standard (Standard Application License Terms - SALT).
+2.2. SUBSTITUTION FORMELLE DES SALT (ADA SECTION 4.i) ET CONFORMITÉ GNU LGPLv3 :
+     Conformément à la Section 4.i du Microsoft Store App Developer Agreement (ADA), le CLUF propre à Linceu Lighthouse REMPLACE les Conditions Standard de Licence d'Application (SALT) du Microsoft Store.
+     En stricte conformité avec la Section 4 de la GNU LGPLv3, les droits de l'utilisateur de modifier, remplacer, relier et déboguer ses modifications (y compris via extraction du paquet MSIX ou recompilation ouverte sous AGPLv3) demeurent intégralement préservés pour les 10 bibliothèques dynamiques Qt 6.12.0 (Core, Gui, Widgets, Sql, Xml, Concurrent, OpenGL, OpenGLWidgets, Quick et Qml).
 
-2.3. L'acquisition commerciale via le Microsoft Store garantit à l'acquéreur le droit 
-     d'utiliser l'application conformément au CLUF commercial, incluant les mises à jour 
-     automatiques du Store et l'exemption des obligations copyleft de GNU AGPLv3 pour usage interne.
+2.3. L'acquisition commerciale via le Microsoft Store dispense l'utilisation interne du binaire officiel des obligations réciproques de divulgation de code de la Section 13 de la GNU AGPLv3.
 
 ================================================================================
 3. COEXISTENCE AVEC L'ÉDITION OPEN SOURCE (GNU AGPLv3)
 ================================================================================
 
-3.1. La distribution commerciale sur le Microsoft Store coexiste avec la mise à disposition publique 
-     du code source sur le dépôt GitHub sous licence GNU Affero General Public License v3.
-
-3.2. Les utilisateurs et développeurs qui ne souhaitent pas acquérir la version commerciale sur le 
-     Microsoft Store ont le plein droit légal d'obtenir le code source, de l'auditer, de compiler 
-     leurs propres versions et de les utiliser gratuitement, devant maintenir une stricte 
-     observation des clauses de partage et de réciprocité de la GNU AGPLv3.
+3.1. L'édition commerciale coexiste avec le code source public sous GNU AGPLv3. Tout tiers peut auditer, modifier et compiler ses propres versions en respectant la réciprocité de la GNU AGPLv3 et sans utiliser le signe distinctif officiel pour désigner des produits dérivés (Section 7(e)).
 
 ================================================================================
-4. PORTÉE ET LIMITES DU SUPPORT TECHNIQUE
+4. PÉRIMÈTRE TECHNIQUE, VALIDITÉ TECHNIQUE ET SUPPORT (LOI N° 9.609/1998)
 ================================================================================
 
-4.1. S'agissant d'un projet maintenu individuellement par le développeur, le support 
-     technique aux acquéreurs du Microsoft Store et aux utilisateurs est assuré 
-     exclusivement via l'e-mail officiel : linceu_lighthouse@outlook.com.
+4.1. Durée de Validité Technique : Conformément aux Arts. 7 et 8 de la loi brésilienne n° 9.609/1998, la durée de validité technique de cette version commerciale est de 12 (douze) mois à compter de sa publication/acquisition, garantissant des éclaircissements techniques complémentaires par courriel officiel (linceu_lighthouse@outlook.com) selon une obligation de moyens (sans support téléphonique, accès à distance ni SLA 24/7).
 
-4.2. LIMITATIONS EXPRESSES DE PRISE EN CHARGE :
-     - AUCUN support téléphonique n'est fourni ;
-     - AUCUN accès à distance aux ordinateurs ou serveurs d'utilisateurs n'est fourni ;
-     - AUCUN engagement de SLA commercial continu de 24 heures n'est souscrit ;
-     - L'assistance est assurée selon le principe du meilleur effort raisonnable (best-effort), en 
-       temps opportun compatible avec la disponibilité du mainteneur.
+4.2. Limites Judiciaires et Quarantaine Logique : Linceu Lighthouse (GUI et CLI) est un outil technique auxiliaire d'audit local (il NE remplace PAS un antivirus/EDR certifié et NE constitue PAS une expertise judiciaire ni une chaîne de conservation autonome). La fonction Quarantaine effectue une capture logique d'instantané dans SQLite local (chiffrée via Windows DPAPI pour les nouvelles captures) sans supprimer ni bloquer le fichier d'origine sur disque.
 
 ================================================================================
-5. PROTECTION DES DONNÉES PERSONNELLES ET VIE PRIVÉE (LGPD - LOI Nº 13.709/2018)
+5. CONFIDENTIALITÉ, RESPONSABLE DE TRAITEMENT ET DIAGNOSTICS STORE
 ================================================================================
 
-5.1. Linceu Lighthouse a été structuré selon le concept de Confidentialité Locale (Local-First). L'auteur 
-     ne collecte, ne stocke et ne traite aucune donnée personnelle, télémétrique ou de facturation.
+5.1. L'application fonctionne en mode Local-First sans télémétrie propre. La distribution sur le Microsoft Store peut impliquer la collecte optionnelle de rapports d'erreur et statistiques de plateforme (Error Reporting Data / App Analytics — ADA Section 9.b) selon les paramètres de confidentialité Windows de l'utilisateur.
 
-5.2. Les données d'inscription et financières collectées lors de l'acte d'achat sur le Microsoft Store 
-     relèvent de la responsabilité exclusive de Microsoft Corporation, s'appliquant la Politique 
-     de Confidentialité de ladite plateforme.
+5.2. En milieu professionnel, le client agit en qualité de Responsable de Traitement exclusif (RGPD Art. 4(7) / LGPD Art. 5, VI) concernant les métadonnées et chemins locaux. Les données de facturation sont traitées exclusivement par Microsoft Corporation.
 
 ================================================================================
-6. EXONÉRATION DE RESPONSABILITÉ CIVILE (LOI SUR LE LOGICIEL ET CODE CIVIL)
+6. LIMITES DE RESPONSABILITÉ ET CLAUSE DE SAUVEGARDE IMPÉRATIVE (FRANCE, UE ET BRÉSIL)
 ================================================================================
 
-6.1. Aux termes des articles 7 et 8 de la Loi nº 9.609/1998 et du Code Civil Brésilien, 
-     le logiciel est fourni « en l'état » (as-is). Le développeur décline toute responsabilité 
-     pour les incompatibilités de fonctionnement avec des systèmes tiers, pannes matérielles, 
-     manques à gagner, pertes d'exploitation ou corruptions de fichiers.
+6.1. Uniquement dans les contrats B2B paritaires (Code civil brésilien Art. 421-A et droit commercial équivalent), la responsabilité de l'auteur pour dommages directs imputables exclusivement au binaire officiel est plafonnée au montant payé au cours des 12 derniers mois, hors dol ou faute lourde.
 
-6.2. La responsabilité du développeur envers l'utilisateur acquéreur de la version commerciale, 
-     en cas de condamnation judiciaire définitive, sera strictement limitée au montant payé 
-     pour l'acquisition de la licence sur le Microsoft Store.
+6.2. SAUVEGARDE IMPÉRATIVE : Aucune clause de cette Note ou du CLUF n'exclut ni ne limite les droits d'ordre public non susceptibles de renonciation des consommateurs ou victimes prévus par le Code de la consommation Art. R.212-1(6) et le Code civil Art. 1641 (France), les Directives 2011/83/UE, (UE) 2019/770 et (UE) 2024/2853 Art. 15, le BGB §§ 305/307/309 Nr. 7 (Allemagne), le Codice del Consumo Arts. 33/36 (Italie), le TRLGDCU Art. 86 (Espagne), le CDC (Brésil) ou les règles impératives de compétence (Bruxelles I bis Arts. 17-19 ; CDC Art. 101, I).

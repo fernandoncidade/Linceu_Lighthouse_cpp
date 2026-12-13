@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "geui_25_atualizar_dados_graficos_com_novos_titulos.h"
 
 #include <QVariantMap>

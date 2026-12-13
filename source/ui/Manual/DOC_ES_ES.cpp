@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "DOC_ES_ES.h"
 
 namespace source::ui::manual {
@@ -11,7 +14,7 @@ std::vector<ManualSection> doc_es_es() {
             {
                 QStringLiteral("La versión 2026.11.18.0 añade detección automática de entropía anómala de Shannon para señalar archivos posiblemente cifrados, empaquetados u ofuscados en el Centro de alertas y en la puntuación de riesgo, enriquece la herramienta CLI con entropía en 'metadata' y estadísticas de tamaño en 'scan', y acelera la clasificación, ordenación, filtros y detención cooperativa."),
                 QStringLiteral("La versión 2026.11.2.0 introduce un salto masivo en el rendimiento de procesamiento, logrando un escaneo de directorios y monitoreo en tiempo real más de 30 veces más rápido, además de incorporar el Panel de Filtros Resumido integrado en la ventana principal, personalización completa del orden de inserción de filas y redimensionamiento visual inteligente sin espacios vacíos."),
-                QStringLiteral("La versión 2026.10.21.0 introdujo la herramienta dedicada de consola (linceu-lighthouse-cli), nuevos parámetros de línea de comandos para la aplicación gráfica, optimización de recursos visuales para pantallas de alta definición y formalización de términos bajo Licencia MIT."),
+                QStringLiteral("La versión 2026.10.21.0 introdujo la herramienta dedicada de consola (linceu-lighthouse-cli), nuevos parámetros de línea de comandos para la aplicación gráfica, optimización de recursos visuales para pantallas de alta definición y la formalización inicial del licenciamiento (código abierto actualmente bajo GNU AGPLv3-only)."),
                 QStringLiteral("Las siguientes instrucciones detallan cómo utilizar estas capacidades de manera segura, predecible y eficiente en la operación diaria."),
             },
             {
@@ -104,7 +107,7 @@ std::vector<ManualSection> doc_es_es() {
                     QStringLiteral("Cómo utilizar la Cuarentena y Restauración Inteligente"),
                     {
                         QStringLiteral("Abra Configuraciones > Seguridad > Cuarentena y restauración."),
-                        QStringLiteral("Navegue entre las pestañas Cuarentena (archivos sospechosos aislados) y Versiones monitorizadas (instantáneas de línea de base criptográfica)."),
+                        QStringLiteral("Navegue entre las pestañas Cuarentena (instantáneas lógicas en SQLite con DPAPI, sin eliminar ni bloquear el archivo original) y Versiones monitorizadas (instantáneas de línea de base criptográfica)."),
                         QStringLiteral("La actualización de la tabla es diferencial: los nuevos registros no alteran su selección activa ni la posición de desplazamiento."),
                         QStringLiteral("Seleccione un archivo y use Abrir carpeta seleccionada para localizarlo en el Explorador de archivos de Windows."),
                         QStringLiteral("Pulse Restaurar copia seleccionada (o Restaurar versión monitorada) para elegir una carpeta segura de destino y recuperar el archivo verificado con integridad criptográfica."),
@@ -126,7 +129,7 @@ std::vector<ManualSection> doc_es_es() {
                 QStringLiteral("Opciones globales: --format <text|json|csv>, --depth <n>, --risks-only, --duration <segundos>, --no-banner, --help y --version."),
                 QStringLiteral("Parámetros en la interfaz gráfica: Linceu_Lighthouse.exe [ruta], --dir <ruta>, --profile <nombre>, --scan-only y --export <formato> <archivo>."),
                 QStringLiteral("Optimización gráfica: inicio ágil y menor consumo de memoria al retirar iconos heredados de baja resolución a favor de gráficos High-DPI."),
-                QStringLiteral("Licencia MIT: libertad de uso e integración para el código fuente, preservando los derechos de distribución de binarios oficiales."),
+                QStringLiteral("Licencia GNU AGPLv3-only (código abierto): libertad para estudiar, modificar y redistribuir el código fuente bajo GNU AGPLv3 (con paquetes oficiales de la tienda regidos por su EULA comercial)."),
             },
             {
                 {
@@ -170,8 +173,8 @@ std::vector<ManualSection> doc_es_es() {
                     QStringLiteral("Cómo gestionar alertas y cuarentena por terminal (alerts y quarantine)"),
                     {
                         QStringLiteral("Consultar incidentes de seguridad: linceu-lighthouse-cli.exe alerts --format json"),
-                        QStringLiteral("Listar archivos aislados en cuarentena: linceu-lighthouse-cli.exe quarantine list"),
-                        QStringLiteral("Restaurar archivo con validación criptográfica: linceu-lighthouse-cli.exe quarantine restore <id> \"C:\\DestinoSeguro\""),
+                        QStringLiteral("Listar instantáneas en cuarentena lógica: linceu-lighthouse-cli.exe quarantine list"),
+                        QStringLiteral("Restaurar instantánea de cuarentena lógica con validación SHA-256: linceu-lighthouse-cli.exe quarantine restore <id> \"C:\\DestinoSeguro\""),
                     },
                     {}
                 },
@@ -433,7 +436,7 @@ std::vector<ManualSection> doc_es_es() {
                     {
                         QStringLiteral("Abra Configuraciones > Seguridad > Cuarentena y restauración para acceder a las pestañas Cuarentena y Versiones monitorizadas."),
                         QStringLiteral("Las tablas utilizan sincronización diferencial sin parpadeos: su selección activa, ordenación y posición de desplazamiento permanecen intactas."),
-                        QStringLiteral("En la pestaña Cuarentena, seleccione un archivo aislado y use Abrir carpeta seleccionada para examinar su ubicación en el Explorador de Windows."),
+                        QStringLiteral("En la pestaña Cuarentena, seleccione una instantánea en cuarentena lógica y use Abrir carpeta seleccionada para examinar su ruta original en el Explorador de Windows."),
                         QStringLiteral("Pulse Restaurar copia seleccionada para abrir el cuadro de diálogo de destino: restaure en la ruta original o elija una carpeta segura para análisis."),
                         QStringLiteral("En la pestaña Versiones monitorizadas, seleccione una instantánea de la línea de base criptográfica y use Restaurar versión monitorizada para recuperarla."),
                         QStringLiteral("El sistema valida la integridad criptográfica SHA-256 y muestra una confirmación inmediata de éxito tras el restablecimiento."),

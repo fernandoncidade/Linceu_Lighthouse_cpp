@@ -1,15 +1,15 @@
 Projekt: LINCEU LIGHTHOUSE
-Version: 2026.11.22.0
+Version: 2026.12.1.0
 Autoren: Fernando Nillsson Cidade
 
 Beschreibung: Lokale Plattform für Datei-Intelligenz, Verlauf und Audit
 „Erfahren Sie genau, was mit Ihren Dateien geschehen ist — lokal, visuell und mit durchsuchbarem Verlauf.“
 
-Linceu Lighthouse ist eine native C++23-Desktopanwendung mit Qt 6.11.1, die entwickelt wurde, um vollständige Transparenz, einen strukturierten Verlauf und deterministische Audits für das Windows-Dateisystem bereitzustellen. Anstatt als einfacher flüchtiger Monitor oder als eingeschränktes Sicherheitswerkzeug zu agieren, vereint Linceu Lighthouse drei wesentliche Ebenen in einem einzigen, nahtlosen und modernen Benutzererlebnis:
+Linceu Lighthouse ist eine native C++23-Desktopanwendung mit Qt 6.12.0, die entwickelt wurde, um vollständige Transparenz, einen strukturierten Verlauf und deterministische Audits für das Windows-Dateisystem bereitzustellen. Anstatt als einfacher flüchtiger Monitor oder als eingeschränktes Sicherheitswerkzeug zu agieren, vereint Linceu Lighthouse drei wesentliche Ebenen in einem einzigen, nahtlosen und modernen Benutzererlebnis:
 
 1. Kontinuierliche Dateiaktivitätsüberwachung: Echtzeit-Erfassung von Dateisystemereignissen (Erstellung, Bearbeitung, Löschung, Umbenennung, Verschiebung und Initialscan) mit präziser semantischer Korrelation komplexer Ereignisse (wie der tatsächlichen Erkennung von RENAMED und MOVED ohne fälschliche Löscheinträge).
 2. Durchsuchbarer Verlauf und Datei-Intelligenz ohne KI: Automatischer Aufbau einer lokalen historischen SQLite-Datenbank, angereichert mit über 30 Metadatenkategorien vor und nach jeder Änderung, begleitet von 17 nativen Diagrammvisualisierungen und detaillierten Statistiken.
-3. Sicherheit, Audit und Beweissicherung: Kryptografische Baseline, deterministische Risikobewertungsberechnung, lokale Regel-Engine, Quarantäne, Wiederherstellung und Export forensischer Beweispakete sowie Managementberichte (XLSX, CSV, JSON, XML, TXT und SQLite).
+3. Sicherheit, Audit und Hilfsexport: Kryptografische Baseline, deterministische Risikobewertungsberechnung, lokale Regel-Engine, logische Quarantäne (DPAPI-geschützte Snapshots in lokalem SQLite ohne Löschen oder Sperren der Originaldatei), Wiederherstellung und Export technischer Hilfsberichte (XLSX, CSV, JSON, XML, TXT und SQLite) — als unterstützendes Werkzeug konzipiert, nicht als Antivirus, EDR oder zertifizierte forensische Gutachtersuite.
 
 Absolutes Bekenntnis zum Datenschutz (Local-First):
 Ihre Daten verlassen niemals Ihren Computer. Linceu Lighthouse arbeitet zu 100% offline, ohne Cloud-Abhängigkeit, ohne Erfassung von Telemetriedaten, ohne Erstellung von Benutzerkonten und ohne Modelle für künstliche Intelligenz oder Sprachverarbeitung (LLM/RAG). Die gesamte analytische Intelligenz basiert auf deterministischen statistischen und rechnerischen Algorithmen, die direkt auf Ihrem Prozessor ausgeführt werden.
@@ -21,7 +21,7 @@ Die 5 Betriebsmodi von Linceu Lighthouse
 * Verlaufsmodus (File History / What Changed?): Zeitliche Abfrage zur Beantwortung der Frage „Was ist mit meiner Datei geschehen?“, welche den gesamten Stammbaum von Bearbeitungen, Umbenennungen und Verschiebungen nachzeichnet.
 * Intelligenz- & Analytics-Modus: Erkennung betrieblicher Muster, von Spitzenzeiten der Aktivität, der am häufigsten geänderten Dateitypen und zeitlicher Heatmaps.
 * Sicherheits- & Integritätsmodus: Deterministische Anomalieerkennung, Prüfung kryptografischer Hashes, Integritätswahrung und Sitzungsverwaltung.
-* Beweissicherungsmodus: Erstellung konsolidierter Berichte und exportierter Datenbanken für Compliance-Zwecke, interne Audits oder Vorfallanalysen.
+* Berichts- und Hilfsnachweismodus: Erstellung konsolidierter technischer Berichte und exportierter Datenbanken für Compliance-Unterstützung, interne Audits oder Vorfallanalysen (kein Ersatz für gerichtsfeste forensische Gutachten).
 
 
 Wichtigste Anwendungsfälle und Zielgruppen

@@ -1,9 +1,19 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #pragma once
 
+#include <QByteArray>
 #include <QString>
 #include <QVariantMap>
 
+#include <expected>
+
 namespace source::security {
+
+[[nodiscard]] bool is_quarantine_blob_protected(const QByteArray& data);
+[[nodiscard]] std::expected<QByteArray, QString> protect_quarantine_blob(const QByteArray& plain_data);
+[[nodiscard]] std::expected<QByteArray, QString> unprotect_quarantine_blob(const QByteArray& stored_data);
 
 class QuarentenaManager {
 public:

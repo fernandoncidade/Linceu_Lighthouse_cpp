@@ -14,8 +14,8 @@
 
 # Linceu Lighthouse — Modelo de Segurança e Análise de Ameaças
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Nível de Segurança:** 100% Local-First | Zero Telemetria | Auditoria Determinística de Integridade (Sem IA Externa)  
 **Contexto Operacional:** Windows 10 / 11 / Windows Server 2022+  
 
@@ -23,7 +23,7 @@
 
 ## 1. Modelo de Ameaças e Garantias de Design
 
-O **Linceu Lighthouse** foi concebido para atender às mais rigorosas políticas de segurança corporativa, governança de TI e perícia forense digital, operando com total isolamento do ambiente externo.
+O **Linceu Lighthouse** foi concebido para atender a políticas de segurança corporativa, governança de TI e auditoria técnica auxiliar, operando integralmente em modo offline (*Local-First*).
 
 ### 1.1. Garantias Centrais de Segurança
 1. **Privacidade Soberana e Zero Comunicação Externa:**
@@ -33,8 +33,8 @@ O **Linceu Lighthouse** foi concebido para atender às mais rigorosas políticas
 2. **Determinismo sem IA Externa ou Modelos de Linguagem:**
    - O sistema não utiliza LLMs (Large Language Models), RAG (Retrieval-Augmented Generation) ou APIs de IA na nuvem.
    - Todas as decisões de classificação de eventos, cálculo de risco e alertas derivam de lógica algorítmica pura e matemática determinística, eliminando riscos de injeção de prompt, vazamento de contexto ou alucinações.
-3. **Quarentena Não-Destrutiva e Restauração Criptograficamente Segura:**
-   - Ao enviar um arquivo suspeito para quarentena, seus bytes são isolados e uma assinatura SHA-256 via CNG (`crypt32`) é gerada e registrada no banco de dados.
+3. **Quarentena Lógica (Snapshot DPAPI) e Restauração Criptograficamente Validada:**
+   - Ao registrar um arquivo sinalizado em quarentena lógica, uma cópia snapshot é capturada no banco SQLite local (cifrada em repouso por usuário/máquina via Windows DPAPI para novos registros) e uma assinatura SHA-256 via CNG (`crypt32`) é registrada — sem apagar ou bloquear automaticamente o arquivo original no disco.
    - Qualquer rotina de recuperação exige confirmação de destino (pasta original ou diretório de teste isolado) e recalcula obrigatoriamente o hash SHA-256 antes da gravação no disco, prevenindo substituições acidentais ou restauração de dados corrompidos.
 4. **Inspeção Segura do Sistema de Arquivos:**
    - A observação de eventos utiliza notificações assíncronas nativas do Windows (`ReadDirectoryChangesW`).
@@ -93,7 +93,7 @@ O Linceu Lighthouse monitora e cataloga anomalias comportamentais no sistema de 
 
 ---
 
-## 4. Integridade Criptográfica e Cadeia de Custódia Forense
+## 4. Integridade Criptográfica e Auditoria Auxiliar de Registros
 
 Para conferir suporte probatório incontestável a laudos e relatórios de auditoria:
 - Cada linha de base (baseline) calcula hashes criptográficos **SHA-256** e **entropia de Shannon** em passagem única de leitura (leitura integral até 64 MB e amostragem determinística em 3 janelas de 4 MB para arquivos acima de 64 MB) utilizando o subsistema nativo Windows Cryptography API: Next Generation (CNG), além de propagação tipada de erros (`std::expected`) nas rotinas de restauração e limpeza.
@@ -110,8 +110,8 @@ Para conferir suporte probatório incontestável a laudos e relatórios de audit
 
 # Linceu Lighthouse — Security Model & Threat Analysis
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Security Level:** 100% Local-First | Zero Telemetry | Deterministic Integrity Auditing (No External AI)  
 **Operating Context:** Windows 10 / 11 / Windows Server 2022+  
 
@@ -119,7 +119,7 @@ Para conferir suporte probatório incontestável a laudos e relatórios de audit
 
 ## 1. Threat Model & Architectural Guarantees
 
-**Linceu Lighthouse** is engineered to satisfy the strictest corporate security policies, defense compliance standards, and digital forensic requirements, operating in complete isolation from external networks.
+**Linceu Lighthouse** is engineered as a local auxiliary auditing and security visibility utility aligned with corporate governance workflows, operating offline in complete isolation from external networks.
 
 ### 1.1. Core Security Guarantees
 1. **Sovereign Privacy & Zero External Telemetry:**
@@ -129,8 +129,8 @@ Para conferir suporte probatório incontestável a laudos e relatórios de audit
 2. **Deterministic Intelligence without External AI Models:**
    - No Large Language Models (LLMs), RAG pipelines, or cloud AI services are utilized.
    - All event classification, risk scoring, and alert generation derive from pure algorithmic heuristics and deterministic mathematics, eliminating prompt injection risks, context exfiltration, or hallucinations.
-3. **Non-Destructive Quarantine & Cryptographically Validated Recovery:**
-   - When isolating suspicious files into quarantine, their binary contents are secured and a cryptographic SHA-256 hash is generated via Windows CNG (`crypt32`).
+3. **Logical Quarantine (DPAPI Snapshot) & Cryptographically Validated Recovery:**
+   - When flagging suspicious files into logical quarantine, a binary snapshot is saved inside the local SQLite database (protected at rest per user/machine via Windows DPAPI for newly stored blobs) alongside its Windows CNG (`crypt32`) SHA-256 digest — without automatically deleting or blocking the original on-disk file.
    - Every restoration action prompts for destination confirmation (original folder or isolated test location) and strictly recalculates the file's SHA-256 hash prior to writing to disk, preventing accidental overwrites or restoring tampered artifacts.
 4. **Safe Read-Only Filesystem Observation:**
    - Filesystem activity is observed via native Windows asynchronous notifications (`ReadDirectoryChangesW`).
@@ -189,10 +189,10 @@ Linceu Lighthouse monitors and classifies filesystem behavioral anomalies mapped
 
 ---
 
-## 4. Cryptographic Integrity & Forensic Chain of Custody
+## 4. Cryptographic Integrity & Auxiliary Audit Logging
 
-To guarantee technical and legal defensibility in audits and forensic investigations:
-- Baselines and quarantine records leverage Windows Cryptography API: Next Generation (CNG) to generate tamper-evident **SHA-256** checksums alongside single-pass **Shannon entropy** analysis (full read ≤ 64 MB; deterministic 3-window 4 MB sampling > 64 MB), backed by typed `std::expected` error checking on restoration and cleanup paths.
-- Exported audit packages (.xlsx, .json, .csv, .db) capture complete operational genealogies, origin/destination paths, and exact filesystem timestamps, serving as a verifiable digital chain of custody.
+To support technical audits and internal incident reviews (without constituting WORM hardware immutability or certified legal-forensics tooling):
+- Baselines and quarantine records leverage Windows Cryptography API: Next Generation (CNG) to compute **SHA-256** checksums alongside single-pass **Shannon entropy** analysis (full read <= 64 MB; deterministic 3-window 4 MB sampling > 64 MB), backed by DPAPI rest encryption on new quarantine blobs and typed `std::expected` error checking on restoration paths.
+- Exported audit packages (.xlsx, .json, .csv, .db) preserve structured event histories, origin/destination paths, and system timestamps as auxiliary operational records.
 
 </details>

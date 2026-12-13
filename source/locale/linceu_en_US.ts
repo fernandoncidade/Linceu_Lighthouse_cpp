@@ -6991,5 +6991,91 @@ New events may be recorded again immediately if monitoring remains active.</tran
         <source>save_and_apply</source>
         <translation>Save and Apply</translation>
     </message>
+    <message>
+        <source>security_quarantine_logical_notice</source>
+        <translation>Logical Quarantine (DPAPI Snapshot): listed entries are preserved copies stored in the local SQLite database (new blobs protected via Windows DPAPI). Original on-disk files are NOT automatically deleted or blocked. Auxiliary support utility (does not replace antivirus/EDR or certified legal forensics).</translation>
+    </message>
+    <message>
+        <source>eula_consent_window_title</source>
+        <translation>Linceu Lighthouse — Terms of Use and Privacy</translation>
+    </message>
+    <message>
+        <source>eula_consent_header_title</source>
+        <translation>LINCEU LIGHTHOUSE — Required Terms Acceptance (Version %1)</translation>
+    </message>
+    <message>
+        <source>eula_consent_language_label</source>
+        <translation>Language:</translation>
+    </message>
+    <message>
+        <source>eula_consent_summary_text</source>
+        <translation>Before starting monitoring, please review the Terms of Use (EULA / License) and Privacy Policy. Linceu Lighthouse runs 100% locally as an auxiliary file auditing and security utility (new logical-quarantine snapshots are protected with Windows DPAPI without deleting original files; it does not replace antivirus/EDR or certified legal forensics).</translation>
+    </message>
+    <message>
+        <source>eula_consent_tab_terms</source>
+        <translation>Terms of Use / License</translation>
+    </message>
+    <message>
+        <source>eula_consent_tab_privacy</source>
+        <translation>Privacy Policy</translation>
+    </message>
+    <message>
+        <source>eula_consent_checkbox_text</source>
+        <translation>I have read, understood, and agree to the Terms of Use and Privacy Policy, including the auxiliary non-forensic scope of this software.</translation>
+    </message>
+    <message>
+        <source>eula_consent_decline_button</source>
+        <translation>Decline and Exit</translation>
+    </message>
+    <message>
+        <source>eula_consent_accept_button</source>
+        <translation>Accept and Continue</translation>
+    </message>
+    <message>
+        <source>fork_placeholder_eula</source>
+        <translation>Independent Community Build (GNU AGPLv3-only)
+
+The official Microsoft Store institutional agreements were omitted or removed in this build.
+This binary derives from open-source code licensed under the GNU Affero General Public License v3 (AGPL-3.0-only).
+Whoever builds or redistributes this derivative version is solely responsible for supplying their own legal terms, notices, and regulatory compliance without reusing official brand assets.
+
+Technical scope: local-first auxiliary file monitoring and audit utility (not an antivirus/EDR or certified judicial-forensics suite).</translation>
+    </message>
+    <message>
+        <source>fork_placeholder_privacy</source>
+        <translation>Privacy Notice for Independent Build
+
+Official Microsoft Store privacy documents are not bundled in this derivative build.
+By design, the upstream codebase processes files locally with zero application telemetry; however, the distributor of this build is solely responsible for issuing its own Privacy Policy and informing data subjects about data processing.</translation>
+    </message>
+    <message>
+        <source>fork_placeholder_generic</source>
+        <translation>Official institutional document not bundled in this independent build.
+Source code is licensed under GNU AGPLv3-only (AGPL-3.0-only); Qt libraries are dynamically linked under GNU LGPLv3.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_empty_content_error</source>
+        <translation>Cannot protect empty content in logical quarantine.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_size_limit_error</source>
+        <translation>Snapshot exceeds the maximum size supported by DPAPI.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_protect_error</source>
+        <translation>Failed to protect quarantine blob via Windows DPAPI (error %1).</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_invalid_size_error</source>
+        <translation>Protected quarantine blob has an invalid size.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_dpapi_unprotect_error</source>
+        <translation>Failed to decrypt quarantine blob via Windows DPAPI (error %1). Verify that restoration runs on the same Windows user/machine.</translation>
+    </message>
+    <message>
+        <source>security_quarantine_sha256_mismatch_error</source>
+        <translation>Cryptographic SHA-256 verification failed for the quarantined snapshot.</translation>
+    </message>
 </context>
 </TS>

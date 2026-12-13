@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "secore_05_SecurityDbWriter.h"
 
 #include <chrono>
@@ -8,6 +11,7 @@
 #include <QSqlDatabase>
 #include <QSqlQuery>
 
+#include "source/security/quar_01_quarentena.h"
 #include "source/security/secore_01_postgres_utils.h"
 #include "source/utils/LogManager.h"
 
@@ -688,30 +692,37 @@ bool SecurityDbWriter::persist_heavy_operation(const Operation& operation) {
                 source_file.close();
             }
 
-            const QString blob_state = (opened && !content.isEmpty()) ? QStringLiteral("ready")
-                                                                      : QStringLiteral("missing");
-            const QString status = (opened && !content.isEmpty()) ? QStringLiteral("captured")
-                                                                  : QStringLiteral("copy_failed");
+            QString blob_state = (opened && !content.isEmpty()) ? QStringLiteral("ready")
+                                                                : QStringLiteral("missing");
+            QString status = (opened && !content.isEmpty()) ? QStringLiteral("captured")
+                                                            : QStringLiteral("copy_failed");
             const QString updated_at = iso_now();
 
             if (opened && !content.isEmpty()) {
-                QSqlQuery insert_blob(db);
-                insert_blob.prepare(QStringLiteral(
-                    "INSERT INTO security_quarantine_blobs "
-                    "(quarantine_path, original_name, blob_content, size_b, created_at) "
-                    "VALUES (?, ?, ?, ?, ?) "
-                    "ON CONFLICT (quarantine_path) DO UPDATE SET "
-                    "original_name = excluded.original_name, "
-                    "blob_content = excluded.blob_content, "
-                    "size_b = excluded.size_b, "
-                    "created_at = excluded.created_at"));
-                insert_blob.addBindValue(quarantine_path);
-                insert_blob.addBindValue(original_name);
-                insert_blob.addBindValue(content);
-                insert_blob.addBindValue(content.size());
-                insert_blob.addBindValue(updated_at);
-                if (!insert_blob.exec()) {
-                    return false;
+                const auto protected_result = protect_quarantine_blob(content);
+                if (!protected_result.has_value()) {
+                    status = QStringLiteral("encrypt_failed");
+                    blob_state = QStringLiteral("missing");
+                    source::utils::LogManager::get_logger().warning(protected_result.error());
+                } else {
+                    QSqlQuery insert_blob(db);
+                    insert_blob.prepare(QStringLiteral(
+                        "INSERT INTO security_quarantine_blobs "
+                        "(quarantine_path, original_name, blob_content, size_b, created_at) "
+                        "VALUES (?, ?, ?, ?, ?) "
+                        "ON CONFLICT (quarantine_path) DO UPDATE SET "
+                        "original_name = excluded.original_name, "
+                        "blob_content = excluded.blob_content, "
+                        "size_b = excluded.size_b, "
+                        "created_at = excluded.created_at"));
+                    insert_blob.addBindValue(quarantine_path);
+                    insert_blob.addBindValue(original_name);
+                    insert_blob.addBindValue(protected_result.value());
+                    insert_blob.addBindValue(content.size());
+                    insert_blob.addBindValue(updated_at);
+                    if (!insert_blob.exec()) {
+                        return false;
+                    }
                 }
             }
 
